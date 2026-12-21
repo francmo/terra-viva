@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "equilibrium": [
+      {"it": "Drygalski Mountains, Antartide. Mezzanotte estiva: il sole non tramonta mai. Le ombre dei ghiacciai si estendono per chilometri.", "en": "Drygalski Mountains, Antarctica. Summer midnight: the sun never sets. Glacier shadows stretch for kilometres."},
+      {"it": "Brunt Ice Shelf, Antartide. 150 metri di ghiaccio spesso. La frattura Halloween Crack si è aperta nel 2016, separando 1.550 km quadrati.", "en": "Brunt Ice Shelf, Antarctica. 150 metres of thick ice. The Halloween Crack opened in 2016, separating 1,550 square kilometres."},
+      {"it": "Gunnbjorn Fjeld, Groenlandia. La vetta più alta dell'Artico. Un nunatak circondato da ghiaccio, la sua ombra si estende per 3 km.", "en": "Gunnbjorn Fjeld, Greenland. The highest peak in the Arctic. A nunatak surrounded by ice, its shadow stretches 3 km."},
+      {"it": "Il radar di Sentinel-1 vede attraverso le nuvole e l'oscurità. Monitora i ghiacci polari giorno e notte, estate e inverno.", "en": "Sentinel-1 radar sees through clouds and darkness. It monitors polar ice day and night, summer and winter."},
+      {"it": "L'ultima immagine senza nubi dell'anno per la Groenlandia. Poi il buio polare copre tutto per mesi.", "en": "The last cloud-free image of the year for Greenland. Then polar darkness covers everything for months."},
+      {"it": "Sandeggtind Peak, 3.055 metri. Queen Maud Land, Antartide. Catturata da Sentinel-2B alle 23:59 UTC.", "en": "Sandeggtind Peak, 3,055 metres. Queen Maud Land, Antarctica. Captured by Sentinel-2B at 23:59 UTC."}
+    ],
+    "signals": [
+      {"it": "Foresta amazzonica, Brasile. I meandri del fiume disegnano curve nell'oceano verde. Le zone rossastre ai margini: deforestazione.", "en": "Amazon rainforest, Brazil. River meanders draw curves in the green ocean. Reddish zones at the edges: deforestation."},
+      {"it": "Bolivia. Il radar Biomass penetra la chioma e vede l'intera struttura della foresta. Sentinel-2 vede solo la superficie.", "en": "Bolivia. Biomass radar penetrates the canopy and sees the entire forest structure. Sentinel-2 sees only the surface."},
+      {"it": "La Bolivia ha tra i tassi più alti al mondo di perdita di foresta primaria. Il verde diventa marrone, anno dopo anno.", "en": "Bolivia has one of the highest rates of primary forest loss in the world. Green becomes brown, year after year."},
+      {"it": "Estuario del Rio delle Amazzoni, Sentinel-3. I sedimenti marroni si espandono nell'oceano, trasportando terra dalla foresta al mare.", "en": "Amazon River estuary, Sentinel-3. Brown sediments spread into the ocean, carrying soil from the forest to the sea."},
+      {"it": "Laos, fiume Banghiang. Foreste dipterocarpee a chioma aperta. La mappa REDD+ monitora la deforestazione dallo spazio a 10 metri di risoluzione.", "en": "Laos, Banghiang River. Open-canopy dipterocarp forests. The REDD+ map monitors deforestation from space at 10-metre resolution."},
+      {"it": "Dove il radar vede foresta, l'ottico vede chioma. Due satelliti, due verità complementari sullo stesso albero.", "en": "Where radar sees forest, optics sees canopy. Two satellites, two complementary truths about the same tree."}
+    ],
+    "acceleration": [
+      {"it": "Shark Bay, Australia. 4.800 km quadrati di praterie di posidonia, le più grandi del pianeta. Immagazzinano il 18% del carbonio oceanico.", "en": "Shark Bay, Australia. 4,800 square kilometres of seagrass meadows, the largest on the planet. They store 18% of oceanic carbon."},
+      {"it": "Faial, Azzorre. La Caldeira vulcanica al centro dell'isola. A Ponta dos Capelinhos un villaggio giace sepolto sotto la cenere.", "en": "Faial, Azores. The volcanic Caldeira at the island's centre. At Ponta dos Capelinhos a village lies buried under ash."},
+      {"it": "Maldive, Oceano Indiano. Atolli corallini e acque cristalline. Tra le prime nazioni che l'innalzamento del mare sommergerà.", "en": "Maldives, Indian Ocean. Coral atolls and crystal waters. Among the first nations that rising seas will submerge."},
+      {"it": "Lighthouse Reef, Belize. Il Great Blue Hole: una dolina marina visibile dallo spazio. Sentinel-2C, risoluzione 10 metri.", "en": "Lighthouse Reef, Belize. The Great Blue Hole: an underwater sinkhole visible from space. Sentinel-2C, 10-metre resolution."},
+      {"it": "10.000 dugonghi vivono a Shark Bay: il 12,5% della popolazione mondiale. Un ecosistema patrimonio UNESCO di 2,2 milioni di ettari.", "en": "10,000 dugongs live in Shark Bay: 12.5% of the world population. A UNESCO World Heritage ecosystem of 2.2 million hectares."},
+      {"it": "Le barriere coralline sbiancano con l'acqua più calda. Lo sbiancamento è visibile dallo spazio come una perdita di colore.", "en": "Coral reefs bleach in warmer water. Bleaching is visible from space as a loss of colour."}
+    ],
+    "crisis": [
+      {"it": "Guimarães, Portogallo. Capitale Verde Europea 2026. Le azioni climatiche dei cittadini: da 193 nel 2015 a 836 nel 2023.", "en": "Guimarães, Portugal. European Green Capital 2026. Citizens' climate actions: from 193 in 2015 to 836 in 2023."},
+      {"it": "Siviglia, Spagna. Capitale spaziale d'Europa 2024. Sentinel-2 mostra la città e i campi agricoli lungo il Guadalquivir.", "en": "Seville, Spain. European Space Capital 2024. Sentinel-2 shows the city and agricultural fields along the Guadalquivir."},
+      {"it": "Tokyo, 37,2 milioni di abitanti. La città più grande del mondo. Il 68% dell'umanità vivrà in aree urbane entro il 2050.", "en": "Tokyo, 37.2 million inhabitants. The largest city in the world. 68% of humanity will live in urban areas by 2050."},
+      {"it": "Europa di notte. Le luci urbane disegnano la rete delle città. Il contrasto tra zone illuminate e buie rivela il consumo energetico.", "en": "Europe at night. Urban lights draw the network of cities. The contrast between lit and dark zones reveals energy consumption."},
+      {"it": "Quattro città fortezza europee viste dall'alto. L'infrarosso rivela la vegetazione in rosso che circonda le strutture urbane.", "en": "Four European fortress cities seen from above. Infrared reveals vegetation in red surrounding urban structures."},
+      {"it": "L'89% dei residenti di Guimarães adotta misure di risparmio idrico. 95,7 ettari di nuovi spazi verdi, 1.300 nuove specie registrate.", "en": "89% of Guimarães residents adopt water-saving measures. 95.7 hectares of new green spaces, 1,300 new species recorded."}
+    ],
+    "listening": [
+      {"it": "La Terra intera vista da 36.000 km. MTG-I1 produce un'immagine completa ogni 10 minuti. Lanciato su Ariane 5, dicembre 2022.", "en": "The entire Earth seen from 36,000 km. MTG-I1 produces a complete image every 10 minutes. Launched on Ariane 5, December 2022."},
+      {"it": "L'infrarosso rivela ciò che l'occhio non vede. Rosso scuro: regioni calde. Blu: nubi fredde ad alta quota. Temperature senza termometro.", "en": "Infrared reveals what the eye cannot see. Dark red: warm regions. Blue: cold clouds at high altitude. Temperatures without a thermometer."},
+      {"it": "NO2 sopra Johannesburg, Sentinel-5P. Dalla centrale a carbone di Matimba ai polmoni della città. L'inquinamento reso visibile dallo spazio.", "en": "NO2 over Johannesburg, Sentinel-5P. From the Matimba coal power station to the city's lungs. Pollution made visible from space."},
+      {"it": "Europa, mosaico trimestrale Sentinel-2. Quattro mesi di osservazioni fuse in una sola immagine senza nuvole.", "en": "Europe, quarterly Sentinel-2 mosaic. Four months of observations merged into a single cloud-free image."}
+    ]
+  }
+}

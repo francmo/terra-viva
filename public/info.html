@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Terra Viva - Informazioni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #0a0a0f;
+      --atmosphere: #1a2332;
+      --ice: #a8c5d6;
+      --text-primary: #c8d6e0;
+      --text-secondary: #6a7a88;
+      --font-display: 'EB Garamond', Georgia, serif;
+      --font-ui: 'DM Sans', 'Helvetica Neue', sans-serif;
+      --font-data: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--void);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+    }
+
+    /* Native page scroll: no overlay, no fixed positioning, no flex traps */
+    body {
+      min-height: 100vh;
+      padding: max(40px, env(safe-area-inset-top, 40px)) 24px max(40px, env(safe-area-inset-bottom, 40px));
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--ice);
+      letter-spacing: 0.12em;
+      text-align: center;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      text-align: center;
+      margin: 0 0 40px;
+      color: var(--text-primary);
+    }
+
+    h2 {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ice);
+      margin: 32px 0 12px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin: 0 0 16px;
+    }
+
+    .credits {
+      margin: 32px 0;
+      padding: 20px 0;
+      border-top: 1px solid rgba(168, 197, 214, 0.2);
+      border-bottom: 1px solid rgba(168, 197, 214, 0.2);
+      font-family: var(--font-data);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .credits p { margin: 6px 0; }
+    .credits a, .institution a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      display: inline-block;
+      padding: 8px 0;
+    }
+    .credits a:hover, .credits a:focus, .institution a:hover, .institution a:focus { color: #ffffff; }
+
+    .institution {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin: 32px 0;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 40px 0 0;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background: none;
+      border: 1px solid var(--atmosphere);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+
+    .btn:hover, .btn:focus {
+      background: var(--atmosphere);
+      border-color: var(--ice);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TERRA VIVA</h1>
+    <p class="subtitle">Un'opera audiovisiva interattiva di Francesco Mariano</p>
+
+    <h2 id="come-iniziare">Come iniziare</h2>
+    <p>
+      Muovi il dito o il mouse sull'immagine per esplorare i suoni
+      della Terra. Pizzica o scorri per deformare il paesaggio
+      satellitare. L'opera dura cinque minuti e avanza da sola,
+      con un viaggio sonoro che attraversa la storia climatica
+      della Terra dal 1950 a oggi.
+    </p>
+
+    <h2>L'opera</h2>
+    <p>
+      Le immagini satellitari del programma Copernicus dell'Agenzia
+      Spaziale Europea vengono trasformate in suono attraverso la
+      sonificazione dei dati climatici. Ogni pixel dell'immagine
+      genera un frammento sonoro le cui proprietà, altezza, timbro
+      e durata, dipendono dal colore e dalla luminosità del paesaggio
+      terrestre visto dallo spazio.
+    </p>
+    <p>
+      L'opera è strutturata in cinque sezioni che attraversano la
+      storia climatica della Terra dal 1950 a oggi.
+    </p>
+
+    <h2>Risonanza di Schumann</h2>
+    <p>
+      La frequenza elettromagnetica naturale della cavità Terra-ionosfera
+      (7,83 Hz) è il fondamento sonoro della composizione: modula gli
+      LFO dei droni e i filtri di sezione, e diventa udibile nella coda
+      finale a 62,64 Hz, la prima trasposizione percepibile dall'orecchio
+      umano.
+    </p>
+
+    <div class="credits">
+      <p>Dati: Copernicus Climate Change Service, NASA GISS, NOAA, NSIDC</p>
+      <p>Immagini: ESA Copernicus Sentinel</p>
+      <p>Testi: generati da Google Gemini AI</p>
+    </div>
+
+    <p class="institution">
+      Selezionata dal bando ESA - Università di Roma Tor Vergata<br />
+      ed eseguita al convegno ESA nella sede ESA-ESRIN di Frascati,<br />
+      con il Master in Sonic Arts
+    </p>
+
+    <p class="institution">
+      <a href="https://www.francescomariano.art" target="_blank" rel="noopener">francescomariano.art</a>
+      &nbsp;·&nbsp;
+      <a href="https://pwa.francescomariano.art" target="_blank" rel="noopener">Catalogo delle app</a>
+    </p>
+
+    <div class="actions">
+      <button class="btn" onclick="window.close(); history.length > 1 && history.back();">Chiudi</button>
+      <a class="btn" href="/">Torna all'opera</a>
+    </div>
+  </main>
+</body>
+</html>

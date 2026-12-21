@@ -1,0 +1,49 @@
+/* TextOverlay, poetic micro-text display */
+
+.text-overlay {
+  position: fixed;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 50;
+  max-width: 70vw;
+}
+
+.text-overlay__content {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 16px 24px;
+  border-radius: 4px;
+}
+
+.text-overlay__it {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  margin-bottom: 0.4rem;
+}
+
+.text-overlay__en {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.9vw, 1.3rem);
+  font-style: italic;
+  font-weight: 400;
+  /* Stesso bianco dell'italiano: la gerarchia la fa la dimensione,
+     non lo sbiadimento (leggibilità in proiezione) */
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+/* Performance mode: only Italian, larger */
+.performance-mode .text-overlay__it {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+}
+.performance-mode .text-overlay__en {
+  display: none;
+}

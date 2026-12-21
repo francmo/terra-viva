@@ -1,0 +1,73 @@
+/* DataHUD, minimal climate data overlay */
+
+.data-hud {
+  position: fixed;
+  bottom: calc(var(--space-unit) * 8);
+  left: calc(var(--space-unit) * 3);
+  z-index: 20;
+  pointer-events: none;
+  font-family: var(--font-data);
+  transition: opacity var(--transition-medium);
+}
+
+.data-hud--hidden {
+  opacity: 0;
+}
+
+/* Year display */
+.data-hud__year {
+  font-size: 16px;
+  color: var(--color-ice);
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.4);
+  margin-bottom: 4px;
+}
+
+/* Climate values */
+.data-hud__values {
+  font-size: 11px;
+  color: var(--color-data);
+  opacity: 0.6;
+  line-height: 1.6;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.data-hud__value {
+  transition: opacity 0.3s ease;
+}
+
+/* Section indicators */
+.data-hud__sections {
+  position: fixed;
+  bottom: calc(var(--space-unit) * 3);
+  right: calc(var(--space-unit) * 3);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.data-hud__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--color-text-secondary);
+  opacity: 0.4;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  transition: all var(--transition-medium);
+}
+
+.data-hud__dot--active {
+  background: var(--color-ice);
+  border-color: var(--color-ice);
+  opacity: 1;
+  animation: hud-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hud-pulse {
+  0%, 100% { transform: scale(1.0); }
+  50% { transform: scale(1.2); }
+}

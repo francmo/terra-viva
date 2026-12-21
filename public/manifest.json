@@ -1,0 +1,26 @@
+{
+  "name": "Terra Viva - ESA Copernicus Audiovisual Experience",
+  "short_name": "Terra Viva",
+  "description": "Opera audiovisiva interattiva basata su dati satellitari Copernicus sul cambiamento climatico",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#0a0a0f",
+  "background_color": "#0a0a0f",
+  "lang": "it",
+  "categories": ["art", "education", "science"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

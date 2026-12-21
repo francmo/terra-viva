@@ -1,0 +1,26 @@
+/* First-visit hint toast, non-blocking bottom notification */
+.hint-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  transform: translateX(-50%) translateY(20px);
+  z-index: 85;
+  background: rgba(10, 10, 15, 0.92);
+  border: 1px solid rgba(168, 197, 214, 0.25);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  padding: 14px 22px;
+  border-radius: 6px;
+  max-width: calc(100vw - 40px);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 500ms ease, transform 500ms ease;
+  pointer-events: none;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.hint-toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

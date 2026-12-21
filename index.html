@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="description" content="Terra Viva: opera audiovisiva interattiva basata su dati satellitari Copernicus sul cambiamento climatico. ESA / Università di Roma Tor Vergata.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta property="og:url" content="https://terra-viva-teal.vercel.app/">
+  <meta property="og:image" content="https://terra-viva-teal.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Terra Viva - ESA Copernicus Audiovisual Experience">
+  <meta property="og:description" content="Un'opera audiovisiva interattiva che trasforma immagini satellitari e dati climatici in suono">
+  <meta property="og:type" content="website">
+  <title>Terra Viva - ESA Copernicus</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono&family=DM+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono&family=DM+Sans:wght@400;500&display=swap">
+</head>
+<body>
+  <div id="app" role="img" aria-label="Opera audiovisiva interattiva Terra Viva: immagini satellitari trasformate in suono"></div>
+  <script>
+    // Force cache bust: unregister old service workers and clear caches on version change.
+    // Il reload attende il completamento della pulizia (unregister e delete sono
+    // asincroni: senza attesa il reload poteva partire con il vecchio SW ancora attivo).
+    (function() {
+      var APP_VERSION = '1.3.1';
+      var storedVersion = localStorage.getItem('tv_version');
+      if (storedVersion && storedVersion !== APP_VERSION) {
+        console.log('[CacheBust] Version changed ' + storedVersion + ' → ' + APP_VERSION + ', clearing all caches');
+        localStorage.setItem('tv_version', APP_VERSION);
+        var cleanups = [];
+        if ('serviceWorker' in navigator) {
+          cleanups.push(
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+              return Promise.all(regs.map(function(r) { return r.unregister(); }));
+            })
+          );
+        }
+        if (window.caches) {
+          cleanups.push(
+            caches.keys().then(function(keys) {
+              return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+            })
+          );
+        }
+        Promise.all(cleanups).catch(function() {}).then(function() {
+          location.reload();
+        });
+        return;
+      }
+      localStorage.setItem('tv_version', APP_VERSION);
+    })();
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

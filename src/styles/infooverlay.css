@@ -1,0 +1,95 @@
+/* InfoOverlay */
+
+.info-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 10, 15, 0.92);
+  opacity: 0;
+  transition: opacity 400ms ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.info-overlay__inner {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(40px, env(safe-area-inset-top, 40px)) 16px max(40px, env(safe-area-inset-bottom, 40px));
+  box-sizing: border-box;
+}
+
+.info-overlay__card {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.info-overlay__title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--color-ice);
+  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+}
+
+.info-overlay__subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-text-primary);
+  margin: 0 0 24px;
+}
+
+.info-overlay__body {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  line-height: 1.7;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.info-overlay__credits {
+  margin: 24px 0;
+  padding: 16px 0;
+  border-top: 1px solid rgba(26, 35, 50, 0.5);
+  border-bottom: 1px solid rgba(26, 35, 50, 0.5);
+}
+
+.info-overlay__credits p {
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin: 4px 0;
+  text-align: left;
+}
+
+.info-overlay__institution {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.info-overlay__close {
+  background: none;
+  border: 1px solid var(--color-atmosphere);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 40px;
+  cursor: pointer;
+  transition: background 400ms ease;
+}
+
+.info-overlay__close:hover {
+  background: var(--color-atmosphere);
+}

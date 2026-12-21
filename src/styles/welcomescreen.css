@@ -1,0 +1,184 @@
+/* WelcomeScreen, entry point */
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--color-void);
+  transition: opacity 1s ease-out;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.welcome-screen__inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(32px, env(safe-area-inset-top, 32px)) 16px max(32px, env(safe-area-inset-bottom, 32px));
+  box-sizing: border-box;
+}
+
+.welcome-screen--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile: compact spacing so the title fits without scroll on small screens */
+@media (max-width: 480px) {
+  .welcome-screen__title { font-size: 2.4rem !important; margin-bottom: 8px !important; }
+  .welcome-screen__subtitle { font-size: 0.85rem !important; margin-bottom: 16px !important; }
+  .welcome-screen__description { font-size: 1rem !important; margin-bottom: 24px !important; }
+  .welcome-screen__buttons { gap: 10px !important; margin-bottom: 20px !important; }
+  .welcome-screen__btn { padding: 12px 28px !important; min-width: 220px !important; font-size: 0.85rem !important; }
+  .welcome-screen__progress { margin-bottom: 20px !important; }
+}
+
+.welcome-screen__title {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--color-ice);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: ws-fade-in 1.5s ease-out forwards;
+}
+
+.welcome-screen__subtitle {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: ws-fade-in 1.5s ease-out 0.5s forwards;
+}
+
+.welcome-screen__description {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--color-text-primary);
+  max-width: 440px;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: ws-fade-in 1.5s ease-out 0.7s forwards;
+}
+
+.welcome-screen__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: ws-fade-in 1.5s ease-out 1s forwards;
+}
+
+.welcome-screen__btn {
+  background: transparent;
+  border: 1px solid var(--color-atmosphere);
+  color: var(--color-text-primary);
+  padding: 16px 48px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 400ms ease, color 400ms ease, opacity 400ms ease;
+  min-width: 260px;
+}
+
+.welcome-screen__btn:hover:not(:disabled) {
+  background: var(--color-atmosphere);
+}
+
+.welcome-screen__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.welcome-screen__btn--secondary {
+  border-color: rgba(106, 122, 136, 0.3);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.welcome-screen__loading {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+  height: 20px;
+  margin-bottom: 8px;
+  transition: opacity 400ms ease;
+}
+
+.welcome-screen__progress {
+  width: 200px;
+  height: 2px;
+  background: var(--color-atmosphere);
+  border-radius: 1px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.welcome-screen__progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--color-data);
+  border-radius: 1px;
+  transition: width 300ms ease;
+}
+
+.welcome-screen__credits {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  animation: ws-fade-in 1.5s ease-out 1.5s forwards;
+}
+
+.welcome-screen__credits span {
+  opacity: 0.5;
+}
+
+.welcome-screen__docs-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0.4;
+  margin-top: 12px;
+  padding: 4px 8px;
+  transition: opacity 300ms ease;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.welcome-screen__docs-btn:hover {
+  opacity: 0.8;
+}
+
+.welcome-screen__version {
+  font-family: var(--font-data);
+  font-size: 0.65rem;
+  color: var(--color-text-secondary);
+  opacity: 0.25;
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+@keyframes ws-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

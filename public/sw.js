@@ -1,0 +1,139 @@
+const CACHE_VERSION = 'terra-viva-v1.3.1';
+
+const STATIC_ASSETS = [
+  '/',
+  '/index.html',
+  '/info.html',
+  '/manifest.json',
+  '/data/climate-data.json',
+  '/data/fallback-texts.json',
+  '/icons/favicon.svg',
+  '/icons/icon-192.svg',
+  '/icons/icon-512.svg',
+  // Satellite images - Copernicus/ESA (20 images)
+  '/images/ice/ice-01.webp',
+  '/images/ice/ice-03.webp',
+  '/images/ice/ice-04.webp',
+  '/images/forests/forests-01.webp',
+  '/images/forests/forests-02.webp',
+  '/images/forests/forests-03.webp',
+  '/images/forests/forests-05.webp',
+  '/images/oceans/oceans-01.webp',
+  '/images/oceans/oceans-02.webp',
+  '/images/oceans/oceans-03.webp',
+  '/images/oceans/oceans-04.webp',
+  '/images/cities/cities-01.webp',
+  '/images/cities/cities-02.webp',
+  '/images/cities/cities-03.webp',
+  '/images/cities/cities-04.webp',
+  '/images/cities/cities-05.webp',
+  '/images/atmosphere/atmosphere-01.webp',
+  '/images/atmosphere/atmosphere-02.webp',
+  '/images/atmosphere/atmosphere-03.webp',
+  '/images/atmosphere/atmosphere-04.webp',
+];
+
+// Install: cache static assets.
+// NIENTE skipWaiting automatico: il nuovo SW resta in "waiting" finché la
+// pagina non lo autorizza (messaggio SKIP_WAITING). Così un aggiornamento non
+// prende mai il controllo a metà di una performance.
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) => {
+      console.log('[SW] Caching static assets');
+      return cache.addAll(STATIC_ASSETS);
+    })
+  );
+});
+
+// La pagina decide quando attivare il nuovo SW (subito in welcome,
+// su consenso dell'utente durante la performance).
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
+// Activate: clean old caches
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_VERSION)
+          .map((key) => {
+            console.log('[SW] Removing old cache:', key);
+            return caches.delete(key);
+          })
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+// Fetch strategy
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+
+  // Gemini API: network-only (generative, non cacheable)
+  if (url.hostname === 'generativelanguage.googleapis.com') {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
+  // Google Fonts: stale-while-revalidate
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      caches.open(CACHE_VERSION).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          const fetched = fetch(event.request).then((response) => {
+            if (response.ok) cache.put(event.request, response.clone());
+            return response;
+          }).catch(() => cached);
+          return cached || fetched;
+        })
+      )
+    );
+    return;
+  }
+
+  // index.html / navigation: network-first (so cache-bust script always sees latest version)
+  const isNavigation = event.request.mode === 'navigate'
+    || url.pathname === '/'
+    || url.pathname === '/index.html';
+  if (isNavigation) {
+    event.respondWith(
+      fetch(event.request).then((response) => {
+        if (response.ok) {
+          const responseClone = response.clone();
+          caches.open(CACHE_VERSION).then((cache) => {
+            cache.put('/index.html', responseClone);
+          });
+        }
+        return response;
+      }).catch(() => caches.match('/index.html'))
+    );
+    return;
+  }
+
+  // Static assets, images, JS, CSS: cache-first (Vite gives them hashed filenames)
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+
+      return fetch(event.request).then((response) => {
+        if (response.ok && event.request.method === 'GET') {
+          const responseClone = response.clone();
+          caches.open(CACHE_VERSION).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
+        }
+        return response;
+      }).catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match('/index.html');
+        }
+      });
+    })
+  );
+});
