@@ -1,0 +1,134 @@
+# Auto Performance - technical and artistic notes
+
+**Mode** - unattended automatic playback
+**Duration** - 5 minutes (300 seconds), followed by the final fade and the credits
+**Source file** - `src/modes/AutoPerformanceMode.js`
+**Depends on** - Timeline, GranularSynth, ResonantDrones, DataSonifier, PulseLayer, ShaderProcessor, SatelliteLayer, TextOverlay
+
+---
+
+## 1. Description
+
+Auto Performance plays the Terra Viva composition from start to finish with no input from the audience. It is meant for screenings, concerts and exhibitions.
+
+The work runs full screen with the same five-section structure as Explore (300 seconds). The scan point of the granular synthesiser follows a pre-programmed trajectory for each section, the satellite images follow a fixed order, and fixed captions appear at set times. A large climate panel in the lower left corner shows the year and the four climate values as the piece advances.
+
+---
+
+## 2. Differences from Explore
+
+| Aspect | Explore | Auto Performance |
+|---------|---------|------------------|
+| Timeline | Automatic | Automatic |
+| Interface | Side panel, density slider, section dots, climate panel | Large climate panel (lower left) and a discreet ✕ button |
+| Granular scan | Pointer, plus a spiral auto-scan after a pause | Pre-programmed trajectory for each section |
+| Images | Chosen at random within each section's set | Fixed sequence, two images per section |
+| Captions | Fixed texts from `fallback-texts.json`, at a rate set by each section | Ten fixed bilingual captions written into the mode, two per section |
+| Full screen | Optional (button) | Requested automatically |
+| Interaction | Mouse, touch, keyboard | Keys 1-5, M, Esc and the ✕ button |
+
+---
+
+## 3. Scan trajectories
+
+Each section has its own trajectory, matched to the character of the section. The trajectories are deterministic functions of time and section progress. The scan point follows the target with smoothing (5% of the distance per frame) and stays within 0.05-0.95 of the image on both axes.
+
+### 3.1 Equilibrium (0:00-1:00) - slow spiral
+The scan point starts near the centre and widens slowly in an elliptical spiral across the ice image.
+- Radius - from 0.05 to 0.30 of the field
+- Angular speed - 0.3 rad/s horizontally, 0.21 rad/s vertically (vertical radius 80% of the horizontal one)
+- Character - breath, stability
+
+### 3.2 Signals (1:00-2:00) - horizontal sweep
+A slow horizontal sweep with a vertical drift, like a satellite passing over the forest.
+- Horizontal position - 0.3 ± 0.35 (sine at 0.2 rad/s)
+- Vertical drift - 0.4 ± 0.15 (sine at 0.08 rad/s), plus a downward shift of 0.2 across the section
+- Character - exploration, growing attention
+
+### 3.3 Acceleration (2:00-3:15) - figure of eight
+A figure-of-eight path (horizontal and vertical sines in a 1:2 ratio) whose speed grows through the section.
+- Speed - from 0.4 to 0.7 rad/s as the section progresses
+- Amplitude - ±0.35 horizontal, ±0.25 vertical
+- Character - tension, restless movement
+
+### 3.4 Crisis (3:15-4:15) - moves between zones
+The scan point travels between six fixed zones of the image, one zone every 8 seconds, with smoothstep easing and a small jitter on top.
+- Six zones - (0.2, 0.3) (0.8, 0.2) (0.6, 0.7) (0.3, 0.8) (0.7, 0.5) (0.4, 0.4)
+- Time per zone - 8 seconds
+- Jitter - ±0.03 (sines at 3.1 and 2.7 rad/s)
+- Character - overload, fragmentation
+
+### 3.5 Listening (4:15-5:00) - return to the centre
+The scan point slows down and settles on the centre of the image. The amplitude of the residual movement shrinks to zero by the end of the section.
+- Residual oscillation - ±0.08 horizontal, ±0.06 vertical, decreasing
+- Final position - at rest on (0.5, 0.5)
+- Character - calm, silence, contemplation
+
+---
+
+## 4. Images and captions
+
+The image order is fixed. Each section shows two images from its set. The second image arrives halfway through the section (at 60% in Listening).
+
+| Section | Image set | Transition into the section | Transition to the second image |
+|---------|-----------|-----------------------------|--------------------------------|
+| 1. Equilibrium | Ice | First image shown from the start | Crossfade |
+| 2. Signals | Forests | Fade through black | Crossfade |
+| 3. Acceleration | Oceans | Fade through black | Crossfade |
+| 4. Crisis | Cities | Fade through black | Crossfade |
+| 5. Listening | Atmosphere | Fade through black | Noise dissolve to the whole Earth |
+
+Every image change uses the same 10-second dissolve animation. The change between sections starts 2 seconds before the section boundary.
+
+Each image has its own caption, in Italian with an English line below. The first caption of a section appears 6 seconds after the section starts and the second 6 seconds after the image change. Each caption fades in over 2 seconds, stays for 10 seconds and fades out over 2 seconds. The automatic text scheduler used by the other modes is switched off in this mode.
+
+---
+
+## 5. Sound
+
+The sound engine is the same as in Explore. The resonant drones follow the temperature and CO₂ values, the granular synthesiser reads the pixels under the scan point, and the rhythmic pulse layer plays one pattern per section (48, 72, 84, 100 and 40 BPM). The per-section parameters (granular density, grain shape, pitch spread, drone level, reverb, pulse level) change with a 5-second easeInOutCubic crossfade at each section boundary.
+
+---
+
+## 6. Variation between runs
+
+The visual sequence and the captions are identical at every run. The sound varies in its detail.
+- Each grain samples the image at a slightly displaced point around the scan position (±0.01)
+- Grain timing carries a random jitter whose amount depends on the section
+- Grain pitch receives a random deviation within the section's pitch spread
+- The slow modulators of the drone (vibrato, amplitude breathing, filter) run at mutually irrational rates, so their combined pattern does not repeat within the piece
+
+---
+
+## 7. Schumann resonance
+
+Auto Performance shares the Schumann-derived modulation of the drone with the other modes that use the shared engine. The drone has eight partials. Their slow vibrato LFOs take four base rates obtained by dividing the Schumann frequencies (7.83, 14.3, 20.8 and 27.3 Hz) down to sub-audio values (0.0783, 0.0715, 0.0347 and 0.1092 Hz). The four rates are assigned to the partials in turn, each scaled by a small per-partial offset, with a depth of 3 to 5 cents. The audible beating inside each partial comes mainly from its three slightly detuned unison voices (±4 cents).
+
+This link ties the slow life of the drone to the natural electromagnetic resonance of the Earth-ionosphere cavity, while leaving the aesthetic character of the sound unchanged.
+
+---
+
+## 8. Ending
+
+At 5:00 the composition ends. Audio and image fade out over 8 seconds, the climate panel disappears, and 2 seconds after the end a closing line appears in larger type, in Italian with the English line "Let's take good care of it. It is our home." The credits screen appears 11 seconds after the end and covers the closing line. A click on the credits returns to the start screen.
+
+Keys during playback:
+- **1-5** - jump to the start of a section
+- **Esc** - end the piece early (final fade, closing line, credits)
+- **M** or the **✕** button - ask whether to return to the start screen
+
+---
+
+## 9. Context of use
+
+- Full-screen projection in concerts and screenings
+- Exhibitions, with a restart by click after each run (the mode does not loop on its own)
+
+---
+
+## 10. References
+
+- Granular synthesis - Curtis Roads, "Microsound" (MIT Press, 2001)
+- Drone music - La Monte Young, Éliane Radigue
+- Schumann resonance - W.O. Schumann (1952), Nickolaenko and Hayakawa (2002)
+- Copernicus images - ESA Sentinel missions, dataspace.copernicus.eu
