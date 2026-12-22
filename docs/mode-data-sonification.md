@@ -1,7 +1,7 @@
 # Climate Data - technical and artistic notes
 
 **Mode** - time-based sonification of climate data, 1950-2025
-**Duration** - 4 minutes (240 seconds), a 32-second coda, then the credits
+**Duration** - 4 minutes (240 seconds) of data playback, a 32-second coda, then the shared final fade, with the credits about 43 seconds after the coda starts (about 4:43 overall)
 **Source file** - `src/modes/DataSonificationMode.js`
 **Depends on** - AudioEngine, SatelliteLayer, ShaderProcessor, `public/data/climate-data.json`
 
@@ -9,9 +9,9 @@
 
 ## 1. Description
 
-Climate Data is a direct and transparent sonification of four climate variables over the period 1950-2025. In 4 minutes, 75 years of climate history become a sound journey in which every acoustic parameter is tied explicitly to one variable.
+Climate Data is a direct and transparent sonification of four climate variables over the period 1950-2025. In 4 minutes, 75 years of climate history become a sound journey in which each variable controls a few named sound parameters. Temperature shapes the drone and its filter, CO₂ the spectrum, sea ice a noise layer and sea level a reverb send. Independent modulators and the shared engine add further movement.
 
-The other modes use complex, layered mappings. Here the data to sound relationship is deliberately simple, one to one and audible. The aim is to make the speed of climate change heard.
+The other modes use complex, layered mappings. Here the data to sound relationship is deliberately simple and audible. The aim is to make the speed of climate change heard.
 
 ---
 
@@ -21,9 +21,9 @@ The values in `climate-data.json` are selected and rounded from published series
 
 | Variable | Reference series | Range in the file | Unit |
 |-----------|-------|---------------|-------|
-| Temperature anomaly | NASA GISS, Copernicus C3S | -0.17 °C (1950) to +1.48 °C (2025) | °C against the 1951-1980 mean |
+| Temperature anomaly | NASA GISS | -0.17 °C (1950) to +1.48 °C (2025) | °C against the 1951-1980 mean |
 | Atmospheric CO₂ | NOAA | 315.71 ppm (1958) to 427 ppm (2025) | parts per million |
-| Arctic sea ice (September) | NSIDC | 7.0 M km² (1979) to 3.7 M km² (2025), lowest value 3.41 M km² (2012) | million km² |
+| Arctic sea ice (September) | NSIDC, values specific to the composition | 7.0 M km² (1979) to 3.7 M km² (2025), lowest value 3.41 M km² (2012) | million km² |
 | Sea level | Copernicus | 0 mm (1993) to +110 mm (2025) | mm above the 1993 baseline |
 
 Values between the listed years are interpolated linearly. Before the first year of a series the first value holds (CO₂ before 1958, sea ice before 1979, sea level before 1993). In the work one year lasts about 3.2 seconds.
@@ -32,7 +32,7 @@ Values between the listed years are interpolated linearly. Before the first year
 
 ## 3. Data to sound mappings
 
-All parameters are updated on every frame with 50-millisecond ramps.
+During data playback the data-driven parameters are updated on every frame with 50-millisecond ramps.
 
 ### 3.1 Temperature - drone frequency
 
@@ -79,12 +79,12 @@ Formulas, with `c = (co2 - 315) / 112`
 
 ### 3.3 Arctic sea ice - high-frequency texture
 
-The extent of Arctic sea ice (September minimum) drives a layer of white noise through a highpass filter, a crystalline texture like crackling ice.
+The app's Arctic sea-ice series, stored as `september_minimum`, drives a layer of white noise through a highpass filter, a crystalline texture like crackling ice. Its values are artistic inputs specific to the composition (see [CREDITS.md](../CREDITS.md)).
 
 - Mapping range - 7.05 M km² gives level 0.08 and a cutoff at 6000 Hz (bright shimmer), 3.0 M km² would give level 0 and a cutoff at 2000 Hz
 - With the values in the file the layer starts close to its full level (7.0 M km² until 1979) and in 2025 (3.7 M km²) it is down to less than a fifth of it
 
-The mapping is inverted. As the ice shrinks, the crystalline sound thins out and darkens, and the fading of the sound becomes the information.
+The mapping is direct. As the ice shrinks, the crystalline sound becomes quieter and its highpass cutoff falls, and the fading of the sound becomes the information.
 
 ### 3.4 Sea level - reverb depth
 
@@ -97,7 +97,7 @@ The metaphor is literal. As the sea rises, the sound floods.
 
 ### 3.5 Shared engine underneath
 
-The main render loop keeps running in this mode with the timeline paused on its opening state. The shared drone engine therefore keeps sounding at its Equilibrium settings (55 Hz, dark filter) underneath the mode's own drone, together with a very faint granular layer. The pause (Space) fades out only the mode's own layers.
+The main render loop keeps running in this mode with the timeline paused on its opening state. The shared drone engine therefore keeps sounding at its Equilibrium settings (55 Hz, dark filter) underneath the mode's own drone, together with a very faint granular layer. The pause (Space) fades out only the mode's own layers. Once the coda begins, its two tones and its completion timer run independently of the pause.
 
 ---
 
@@ -113,29 +113,28 @@ Mode layers  fade out to silence by 8 s (CO2 noise by 6 s, ice texture by 5 s)
 Reverb send (mode layers)             rises to 0.7 by 12 s, closes by 28 s
 Data panel   fades out over the first 10 s
 Label        "7,83 Hz" appears after 5 s and fades out about 15 s later
-Credits                                                                       at 32 s
+Final fade                                                                    at 32 s
+Credits      about 11 s after the final fade begins
 ```
 
-62.64 Hz is the first audible transposition (×8) of the Schumann resonance (7.83 Hz), the natural electromagnetic resonance of the Earth-ionosphere cavity, excited by lightning around the globe (about 50 strikes per second). The 62.64 Hz tone carries a very slow vibrato (7.83 / 200 = 0.039 Hz, ±0.8 Hz). The second tone sits an octave higher, at 125.28 Hz (7.83 × 16).
+62.64 Hz is three octaves above the 7.83 Hz Schumann resonance, the natural electromagnetic resonance of the Earth-ionosphere cavity, excited by lightning around the globe (about 50 strikes per second). The 62.64 Hz tone carries a very slow vibrato (7.83 / 200 = 0.039 Hz, ±0.8 Hz). The second tone sits an octave higher, at 125.28 Hz (7.83 × 16).
 
-The return to this low frequency after 4 minutes of ascent towards 220 Hz creates a strong perceptual contrast. During the coda the label "7,83 Hz" appears in the centre of the screen with two lines in Italian naming the Schumann resonance as the natural electromagnetic frequency of the Earth. The credits screen appears 32 seconds after the coda begins.
+The return to this low frequency after 4 minutes of ascent towards 220 Hz creates a strong perceptual contrast. During the coda the label "7,83 Hz" appears in the centre of the screen with two lines in Italian naming the Schumann resonance as the natural electromagnetic frequency of the Earth. The shared final fade begins 32 seconds after the coda starts, and the credits appear about 11 seconds later.
 
 ### 4.1 The Schumann resonance in this mode
 
 | Element | Use of the Schumann resonance | Value |
 |----------|-------------------|--------|
 | Drone filter LFO | A 7.83 Hz sine modulates the cutoff of the lowpass filter | ±50 Hz |
-| Coda tone | Oscillator at 62.64 Hz (7.83 × 8) | First audible transposition |
+| Coda tone | Oscillator at 62.64 Hz (7.83 × 8) | Three octaves up |
 | Coda vibrato | LFO at 7.83 / 200 Hz on the 62.64 Hz tone | 0.039 Hz, ±0.8 Hz |
-| Coda 2nd tone | 125.28 Hz (7.83 × 16) | Second transposition |
+| Coda 2nd tone | 125.28 Hz (7.83 × 16) | Four octaves up |
 
 The 7.83 Hz pulsation on the drone filter is infrasonic (it is not heard as a pitch) and is perceived as a timbral modulation, the sound "breathes" at the rhythm of the Earth's resonance. The vibrato of the mode's own drone uses random rates (section 3.1). The Schumann-derived vibrato rates belong to the shared drone engine that keeps sounding underneath (section 3.5).
 
 ### 4.2 Scientific background
 
-The Schumann resonance (Winfried Otto Schumann, 1952) is a phenomenon of classical physics, standing electromagnetic waves in the cavity between the Earth's surface and the ionosphere (about 60-100 km up). Its frequencies are set by the size of the Earth and the speed of light. The speed of light divided by the Earth's circumference (c / 2πR) gives about 7.5 Hz, and the measured fundamental of the real, lossy cavity is about 7.83 Hz.
-
-The overtones are not exact multiples of the fundamental (as they would be in a resonant tube) because the cavity is spherical. The first five are 7.83, 14.3, 20.8, 27.3 and 33.8 Hz.
+The Schumann resonance (Winfried Otto Schumann, 1952) is a phenomenon of classical physics, standing electromagnetic waves in the cavity between the Earth's surface and the ionosphere (about 60-100 km up). The first five resonance modes are approximately 7.83, 14.3, 20.8, 27.3 and 33.8 Hz. Their frequencies depend on the geometry and the electromagnetic properties of the Earth-ionosphere cavity. Terra Viva uses 7.83 Hz as its reference value.
 
 The value 7.83 Hz is not a fixed constant. It varies by fractions of a hertz with the time of day, the season, solar activity and the state of the ionosphere.
 
@@ -157,7 +156,7 @@ The screen shows
 
 The image stays almost still (a minimal displacement and a slight breathing pan). The colour-shift intensity grows with temperature up to 0.3, while the shader's climate inputs keep their 1950 values, so the tint stays faint.
 
-Keys - **Space** pauses and resumes (fade out over 1.5 seconds, fade in over 1 second), **Esc or M** asks whether to return to the start screen.
+Keys - **Space** pauses the data timeline and fades the mode's main layers out over 1.5 seconds or back in over 1 second (the shared drone, and during the coda its two tones and timer, carry on), **Esc or M** asks whether to return to the start screen.
 
 ---
 
@@ -170,7 +169,7 @@ Keys - **Space** pauses and resumes (fade out over 1.5 seconds, fade in over 1 s
 - the jump of the last five years (in the file the anomaly goes from +1.02 °C in 2020 to +1.48 °C in 2025)
 
 ### 6.2 The accelerating curve made audible
-The most significant feature of the climate data is its non-linearity. In the file the temperature anomaly rises by 1.09 °C between 2000 and 2025, against 0.56 °C over the previous fifty years. The linear temperature to frequency mapping makes this acceleration directly audible as a sound that climbs faster and faster.
+The most significant feature of the climate data is its non-linearity. In the file the temperature anomaly rises by 1.09 °C between 2000 and 2025, against 0.56 °C over the previous fifty years. With the linear temperature to frequency mapping the average climb of the pitch is steeper in the final 25 years, with local falls as well as rises (from 174 Hz in 2020 down to 157 Hz in 2021, then up again). The pitch approaches 220 Hz as playback nears the 2025 endpoint. The year display rounds down, so the last year it shows during data playback is 2024.
 
 ### 6.3 Absence as data
 The thinning sea-ice layer is an example of sonification by subtraction, where the information lies in the loss of sound. When listeners notice that the high shimmer of the first part has faded, they are perceiving the loss of the ice.

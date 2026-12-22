@@ -49,14 +49,14 @@ Terrain classification uses the HSL colour of each pixel, tested in this order.
 The sound comes from two simultaneous layers.
 
 **Subtractive layer (continuous texture)**
-Pink noise (a 3-second looping buffer generated with Paul Kellet's filter method) feeds **16 bandpass filters** with logarithmically spaced centre frequencies
+Pink noise (a 3-second looping buffer generated with Paul Kellet's filter method) feeds **16 bandpass filters** with approximately logarithmically spaced centre frequencies
 
 `40, 65, 95, 130, 180, 250, 360, 500, 720, 1000, 1400, 2000, 2800, 4000, 5600, 7500 Hz`
 
-This distribution covers more than seven octaves (40-7500 Hz) with finer resolution in the low and middle range, where the ear is most sensitive to changes of timbre.
+This distribution covers more than seven octaves (40-7500 Hz).
 
 For each filter
-- the level is the product of the terrain profile (table below) and the lightness of an image band (noise band n reads brightness band 2n, so the lowest band reads the top of the image)
+- the target level is `profile × brightness × 0.35 × fade`, the product of the terrain profile (table below), the lightness of an image band (noise band n reads brightness band 2n, so the lowest band reads the top of the image) and the sweep fade, approached by 10% of the remaining difference per frame
 - the resonance (Q) is the terrain value plus five times the edge strength of the band, up to 15
 - the stereo position follows the dominant hue of the column (the same for all bands, within ±0.6)
 
@@ -85,7 +85,7 @@ Uniform areas (open ocean, sky, flat ice) therefore produce only filtered noise,
 Driven by sustained contrast, a smoothed average of the column edge density. Areas with many close edges (urban texture, detailed forest) produce a clear amplitude modulation, up to ±0.25 on an output gain of 0.7.
 
 **Feedback delay** (0.3 seconds, feedback 0.25, lowpass at 2.5 kHz in the loop)
-The send level is the terrain delay amount plus the edge density of the column, up to 0.4, and follows changes smoothly. Urban areas and strong edges (ocean to land, forest to cleared land) bring out a rhythmic echo.
+The target send level is `min(0.4, (terrainDelay + 0.3 × edgeTotal) × fade)`, approached by 4% of the remaining difference per frame. Urban areas and strong edges (ocean to land, forest to cleared land) bring out a rhythmic echo.
 
 **Reverb** (the convolution reverb of the shared engine)
 The send level follows the terrain profile. Water, ice and cloud open a wide space, while cities and vegetation stay close and defined.
@@ -104,8 +104,9 @@ The vertical playhead crosses the image from left to right in 30 seconds. Arrow 
 ### 3.2 Transitions between images
 - At 80% of the sweep the visual dissolve to the next image starts (10 seconds long) and the next image is analysed straight away
 - The sound fades out between 80% and 100% of the sweep
-- When the playhead returns to the left edge the analyser reads again the image currently on screen, and the sound fades in over the first 5% of the sweep
-- With sweeps shorter than 50 seconds the dissolve is still running at that moment, so the image on screen (and analysed) is the outgoing one, and the new image is heard from the following sweep
+- When the playhead returns to the left edge the analyser reads the current texture again, and the sound fades in over the first 5% of the sweep
+- With sweeps shorter than 50 seconds, the default 30 seconds included, the dissolve is still running at that moment, so the current texture is the outgoing one and the sound lags behind the visible image by one sweep
+- With sweeps longer than 50 seconds the dissolve finishes before the sweep ends, and a second image change can start before the playhead returns to the left edge
 
 ### 3.3 Image cycle
 The five image sets (ice, forests, oceans, cities, atmosphere) follow one another in sequence. The first image is the first of the ice set, and every later image is chosen at random within its set.
@@ -152,13 +153,15 @@ The colour-based terrain classification is a simplified approximation of real re
 | Cities | Complex many-band noise, rhythmic delay, metallic |
 | Atmosphere and the whole Earth | Broad, diffuse, contemplative masses of sound |
 
+The table describes the original images of the online work. In this repository sixteen of the twenty images are placeholders, and since the analysis reads their pixels they sound different.
+
 ---
 
 ## 7. Relationship with the Schumann resonance
 
 The noise and sine layers of this mode use no Schumann-derived modulation. The Schumann link reaches the mode through the shared drone engine that keeps sounding underneath (section 2.4), whose slow vibrato LFOs are derived from the Schumann resonance frequencies (7.83, 14.3, 20.8 and 27.3 Hz) divided down to sub-audio rates.
 
-The Schumann resonance arises between the Earth's surface and the ionosphere, the same layers that the Copernicus images observe.
+The Schumann resonance arises in the cavity between the Earth's surface and the ionosphere. In this mode it provides a reference for the shared drone's vibrato, while the satellite images supply the spectral data.
 
 References
 - Schumann, W.O. (1952). "Über die strahlungslosen Eigenschwingungen einer leitenden Kugel". Zeitschrift für Naturforschung A.
