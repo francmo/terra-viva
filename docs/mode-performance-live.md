@@ -1,7 +1,7 @@
 # Performance Live - technical and artistic notes
 
 **Mode** - live performance with mouse, touch and keyboard, plus an optional MIDI controller
-**Duration** - set by the performer (see section 2)
+**Duration** - open while the timeline is paused, then up to 5 minutes from the first section jump (see section 2)
 **Source files** - `src/modes/PerformanceMode.js`, `src/core/MIDIController.js`
 **Depends on** - Timeline, GranularSynth, ResonantDrones, DataSonifier, PulseLayer, ShaderProcessor, MIDIController, PerformanceHUD, ClimateHUD, VideoExporter
 
@@ -9,7 +9,7 @@
 
 ## 1. Description
 
-Performance Live turns the browser into an instrument played live. The performer (Francesco Mariano) decides when to change section, where to explore the image, when to strike rhythmic onsets and run patterns, and when to bring in the captions.
+Performance Live turns the browser into an instrument played live. The performer (Francesco Mariano) decides when to change section, where to explore the image, when to strike rhythmic onsets and run patterns, and when to request additional captions.
 
 The satellite image fills the window with the slow Ken Burns movement of the current section. Every click or tap schedules a rhythmic onset about 20 milliseconds ahead on the audio clock, with a timbre taken from the pixel under the scan point. The audible latency also depends on the browser and the audio device. On screen the audience sees the image, a thin ring marking the pointer, the climate panel in the upper left and a discreet ✕ button. The performer's HUD is visible when the mode starts and is hidden or shown with H. Once the timeline is running, captions appear automatically and T requests more. They are shown in Italian only, because the mode's `performance-mode` class hides the English line.
 
@@ -19,8 +19,8 @@ The satellite image fills the window with the slow Ken Burns movement of the cur
 
 | Aspect | Explore / Auto | Performance Live |
 |---------|-------------|------------------|
-| Timeline | Automatic (5 min) | Paused on section 1 at start, then driven by the performer's section jumps |
-| Sections | Advance on their own | Chosen with keys 1-5 or MIDI notes 36-40 |
+| Timeline | Automatic (5 min) | Paused on section 1 at start, then automatic towards the 5-minute mark from the first jump to another section |
+| Sections | Advance on their own | Advance on their own once the timeline runs, with jumps on keys 1-5 or MIDI notes 36-40 |
 | Scan | Pointer and auto-spiral / pre-programmed trajectory | Pointer or touch position, or MIDI CC 1 and 2 |
 | Rhythm | One automatic pattern per section | Onsets from clicks and taps, four user patterns, adjustable tempo |
 | Interface | Panel / large climate panel | Performer HUD (H), climate panel, pointer ring, ✕ button |
@@ -143,6 +143,7 @@ Shown in the upper left when the mode starts, hidden or shown with H. It shows
 - Test the MIDI controller before going on stage. For a device already connected when the mode starts, check the browser console and try a mapped control. To see the device name in the HUD, connect or reconnect it after the mode has started
 - Recording with R captures the canvas and the audio output as a WebM file. Page elements outside the canvas (HUD, climate panel, captions, pointer ring) are left out of the video
 - In case of audio problems, B mutes and unmutes without stopping the image
+- Load the page fresh before the performance. After a return to the start screen the caption scheduler keeps the section of the previous run, and T can draw a caption from that section's list
 
 ---
 
@@ -161,7 +162,7 @@ The shared drone engine has eight partials. Their vibrato LFOs take four base ra
 | 6th harmonic (6) | 0.0347 Hz | 20.8 / 600 | 0.0492 Hz | 5 cents |
 | 8th harmonic (8) | 0.1092 Hz | 27.3 / 250 | 0.1627 Hz | 3 cents |
 
-These different slow rates produce long cycles of variation and give the drone an organic, living character. The faster beating inside each partial comes from its three unison voices at -4, 0 and +4 cents. The sub-octave has a single centred voice. The link with the Schumann resonance (the electromagnetic resonance of the Earth-ionosphere cavity) gives the modulation a physical meaning.
+These different slow rates produce long cycles of variation and give the drone an organic, living character. The faster beating comes from the three unison voices at -4, 0 and +4 cents of the seven partials above the sub-octave. The sub-octave has a single centred voice. The link with the Schumann resonance (the electromagnetic resonance of the Earth-ionosphere cavity) gives the modulation a physical meaning.
 
 ---
 

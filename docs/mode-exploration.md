@@ -31,7 +31,7 @@ At each section boundary the numeric section parameters move to their new values
 
 ### 2.2 Audio synthesis
 
-The sound comes from three real-time layers on separate buses, each with a slow automatic pan (0.008-0.019 Hz), and a per-section balance between drones and granular. ResonantDrones supplies the drone, GranularSynth the grains and PulseLayer the rhythmic transients. DataSonifier produces no sound of its own and maps the climate values to parameters of these layers and of the shared reverb.
+The sound comes from three real-time layers on separate buses, each with a slow automatic pan (0.008-0.019 Hz), and a per-section balance between drones and granular. ResonantDrones supplies the drone, GranularSynth the grains and PulseLayer the rhythmic transients. DataSonifier produces no sound of its own and maps the climate values to parameters of the drone, the granular synthesiser and the shared reverb.
 
 **ResonantDrones** - eight partials on the harmonic series of a base frequency (ratios 0.5, 1, 2, 3, 4, 5, 6 and 8, all sine waves except the third partial, a triangle). Every partial except the sub-octave has three unison voices detuned by ±4 cents and spread across the stereo field. Each partial has a slow microtonal vibrato (3 to 5 cents) and a slow amplitude breathing (12% depth, rates between 0.023 and 0.067 Hz). The vibrato rates come from the Schumann resonance frequencies (7.83, 14.3, 20.8 and 27.3 Hz) divided down to sub-audio values (0.0783, 0.0715, 0.0347 and 0.1092 Hz), assigned to the partials in turn with a small per-partial offset. The sum passes through a light tanh saturation and a lowpass filter whose cutoff breathes with its own 0.05 Hz LFO.
 
@@ -47,11 +47,11 @@ The base frequency follows the global temperature anomaly, from 55 Hz (A1, -0.17
 - Green channel - FM ratio (1, 1.5, 2, 2.5 or 3)
 - Blue channel - grain duration (80-500 ms, scaled by each section from short grains in Crisis to long pads in Listening)
 
-Grain rate and overlap come from each section (long, overlapping and very quiet grains in Equilibrium, a dense cloud in Signals and Acceleration, short dense grains in Crisis, sparse long grains in Listening). Before the slider is moved, the section rewrites the density and the granular level on every frame. Moving the density slider overrides the section's base density and sets the granular level once. The synthesiser caps the base density at 20 grains per second, then applies overlap and timing jitter, and sea-ice updates can later change the level. In Equilibrium and Signals grain pitches snap to the harmonic series of the drone's base frequency. Every grain also receives a random pitch deviation within the section's spread (from 10 to 1000 cents) and a random timing jitter.
+Grain rate and overlap come from each section (long, overlapping and very quiet grains in Equilibrium, a dense cloud in Signals and Acceleration, short dense grains in Crisis, sparse long grains in Listening). Before the slider is moved, the section rewrites the density and the granular level on every frame. Moving the density slider overrides the section's base density and sets the granular level once. The synthesiser caps the base density at 20 grains per second, then applies overlap and timing jitter, and sea-ice updates can later change the level. In Equilibrium and Signals grain pitches snap to the harmonic series of the drone's base frequency. Every grain also receives a random pitch deviation within the section's spread and a random timing jitter. The nominal spread of the sections goes from 10 to 1000 cents, and the multiplier described in section 2.1 takes it temporarily higher during each section change.
 
 **PulseLayer** - rhythmic transients in three registers (sub, mid and high), each rendered into a buffer with a raised-cosine attack, an exponential decay and a final zero sample. Each section has its own pattern and tempo, from a single sparse sub pulse at 48 BPM in Equilibrium, through a 3:4 polyrhythm in Acceleration and a dense pattern at 100 BPM in Crisis, to a sparse pulse at 40 BPM in Listening.
 
-**DataSonifier** - the climate values drive global parameters of the composition. Temperature sets the drone's base frequency and filter cutoff. CO₂ sets how many partial tiers of the drone are active (from two tiers at 315 ppm to all four at 427 ppm). Sea-ice extent is mapped, inverted, to the granular level (less ice, louder grains), and sea level to the reverb wet/dry balance (higher sea, more submerged sound). Each section also sets its own granular level and reverb amount on every frame, on the same gains, so in practice the section character dominates these two parameters and the climate mapping adds slower movements.
+**DataSonifier** - the climate values drive global parameters of the composition. Temperature sets the drone's base frequency and filter cutoff. CO₂ sets how many partial tiers of the drone are active (from two tiers at 315 ppm to all four at 427 ppm). Sea-ice extent is mapped, inverted, to the granular level (less ice, louder grains), and sea level to the reverb wet/dry balance (higher sea, more submerged sound). Before the density slider is moved, the section rewrites the granular level on every frame, so the section character dominates it. After the slider is moved, the level it sets holds until a sea-ice update changes it. The section also writes its reverb balance on every frame, on the same gains as the sea-level mapping, so the section character dominates the reverb throughout.
 
 The master chain closes with a subsonic highpass at 24 Hz, a synthetic convolution reverb (3.5-second decay with frequency-dependent damping), a gentle compressor and a soft clipper.
 
@@ -78,7 +78,7 @@ A small organic drift (sines at 0.15 and 0.11 rad/s, a few thousandths of the fr
 
 ### 2.5 Captions
 
-Short bilingual captions (Italian with an English line below) appear over the image. They come from the fixed texts in `public/data/fallback-texts.json`, picked from the current section's list with a counter shared across sections. Caption and image are chosen independently, so a caption can describe a different place from the one on screen, or an original image replaced here by a placeholder. The first caption of a section appears at least 5 seconds after the section starts, and captions are spaced by at least 25, 20, 15 and 10 seconds in the first four sections, never overlapping one another. Listening has a single caption, at about 60% of the section. Each caption fades in over 2.5 seconds, stays for 8 seconds and fades out over 2.5 seconds.
+Short bilingual captions (Italian with an English line below) appear over the image. They come from the fixed texts in `public/data/fallback-texts.json`, picked from the current section's list with a counter shared across sections. This describes the first run after the page loads. After a return to the start screen the caption scheduler keeps the section of the previous run, so a new run can stay without captions in Equilibrium until the next section change. Reload the page to reset the captions. Caption and image are chosen independently, so a caption can describe a different place from the one on screen, or an original image replaced here by a placeholder. The first caption of a section appears at least 5 seconds after the section starts, and captions are spaced by at least 25, 20, 15 and 10 seconds in the first four sections, never overlapping one another. Listening has a single caption, at about 60% of the section. Each caption fades in over 2.5 seconds, stays for 8 seconds and fades out over 2.5 seconds.
 
 The code also contains an optional path that asks the Gemini API for new captions from the current section, year and climate values. In this release no API key is set, so the path stays off and only the fixed texts are used.
 
@@ -95,7 +95,7 @@ The code also contains an optional path that asks the Gemini API for new caption
 - **Space** - mute and unmute the audio.
 - **Esc or M** - ask whether to return to the start screen.
 
-The guide opened by the ? button mentions pinch and wheel gestures. In this release the mode tracks one touch for scanning, and the render loop resets the wheel's displacement change on the next frame.
+The guide opened by the ? button invites the visitor to pinch or scroll to deform the landscape. In Explore the mode follows a single touch point for scanning, and the scroll wheel changes the displacement only until the render loop resets it on the next frame.
 
 A short hint appears for 8 seconds on the first visit of the browser session. At 5:00 the composition fades out over 8 seconds and the credits appear, with a button to restart.
 
@@ -103,7 +103,7 @@ A short hint appears for 8 seconds on the first visit of the browser session. At
 
 ## 4. Data sources
 
-The climate values in `public/data/climate-data.json` are selected and rounded from published series for the purpose of sonification. The file names Copernicus C3S, NASA GISS, NOAA and NSIDC as sources. Values between the listed years are interpolated linearly.
+The four series in `public/data/climate-data.json` hold values adapted for the composition. They follow the general trend of the reference datasets and can differ substantially from published observations (see [CREDITS.md](../CREDITS.md)). The file names Copernicus C3S, NASA GISS, NOAA and NSIDC as sources. Values between the listed years are interpolated linearly.
 - **Temperature** - global anomaly against the 1951-1980 mean, with NASA GISS as the reference named in the app
 - **CO₂** - atmospheric concentration in ppm, from 1958
 - **Arctic sea ice** - a September series stored as `september_minimum`, from 1979, with values specific to the composition

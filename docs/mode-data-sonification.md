@@ -17,7 +17,7 @@ The other modes use complex, layered mappings. Here the data to sound relationsh
 
 ## 2. Data and sources
 
-The values in `climate-data.json` are selected and rounded from published series for the purpose of sonification. The file names Copernicus C3S, NASA GISS, NOAA and NSIDC as sources.
+The four series in `climate-data.json` hold values adapted for the composition. They follow the general trend of the reference datasets and can differ substantially from published observations (see [CREDITS.md](../CREDITS.md)). The file names Copernicus C3S, NASA GISS, NOAA and NSIDC as sources.
 
 | Variable | Reference series | Range in the file | Unit |
 |-----------|-------|---------------|-------|
@@ -32,7 +32,7 @@ Values between the listed years are interpolated linearly. Before the first year
 
 ## 3. Data to sound mappings
 
-During data playback the data-driven parameters are updated on every frame with 50-millisecond ramps.
+During data playback, each frame schedules new target values 50 milliseconds ahead on the audio clock.
 
 ### 3.1 Temperature - drone frequency
 
@@ -157,6 +157,8 @@ The screen shows
 The image stays almost still (a minimal displacement and a slight breathing pan). The colour-shift intensity grows with temperature up to 0.3, while the shader's climate inputs keep their 1950 values, so the tint stays faint.
 
 Keys - **Space** pauses the data timeline and fades the mode's main layers out over 1.5 seconds or back in over 1 second (the shared drone, and during the coda its two tones and timer, carry on), **Esc or M** asks whether to return to the start screen.
+
+Known limit - the 32-second completion timer of the coda stays active after leaving the mode. After leaving during the coda, reload the page before starting another mode, otherwise the old timer can start the final fade and the credits in the middle of the new run.
 
 ---
 

@@ -102,10 +102,11 @@ The main render loop keeps running in this mode with the timeline paused on its 
 The vertical playhead crosses the image from left to right in 30 seconds. Arrow Up makes the sweep 5 seconds longer and Arrow Down 5 seconds shorter, within 10-60 seconds.
 
 ### 3.2 Transitions between images
-- At 80% of the sweep the visual dissolve to the next image starts (10 seconds long) and the next image is analysed straight away
-- The sound fades out between 80% and 100% of the sweep
+- At 80% of the sweep the visual dissolve to the next image starts (10 seconds long) and the analyser switches straight away to the incoming image, while the sound fades out between 80% and 100% of the sweep
 - When the playhead returns to the left edge the analyser reads the current texture again, and the sound fades in over the first 5% of the sweep
-- With sweeps shorter than 50 seconds, the default 30 seconds included, the dissolve is still running at that moment, so the current texture is the outgoing one and the sound lags behind the visible image by one sweep
+- With sweeps shorter than 50 seconds, the default 30 seconds included, the dissolve is still running at that moment, so the current texture is still the outgoing one. The sound can therefore briefly anticipate the next image during the fade-out and then return to the previous image for most of the following sweep
+- With the default 30-second sweep the sequence runs as follows. At 24 seconds the dissolve from image A to image B starts and the sound, fading, reads B. At 30 seconds the playhead returns to the left edge and reads A again. At 34 seconds the dissolve ends with B fully visible, while the sound keeps reading A until 54 seconds, when the analyser moves on to image C
+- This sequence concerns the noise and sine layers of the mode. The faint granular layer of the shared engine underneath (section 2.4) switches its source when each dissolve ends
 - With sweeps longer than 50 seconds the dissolve finishes before the sweep ends, and a second image change can start before the playhead returns to the left edge
 
 ### 3.3 Image cycle
