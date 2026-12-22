@@ -47,7 +47,7 @@ Under the image runs a GLSL shader pipeline. The sound deforms the landscape, th
 
 ## Images in this repository
 
-The online version uses twenty images from the Copernicus Data Space Ecosystem gallery and from ESA. This repository contains the four with an open licence, three forest images and the Belize barrier reef, all published by ESA. The other sixteen are placeholders with the same file names, so the code runs unchanged and every section still sounds. [CREDITS.md](CREDITS.md) lists each image with its source and licence.
+The online version uses twenty images from the Copernicus Data Space Ecosystem gallery and from ESA. This repository contains the four with an open licence, three forest images and the Belize barrier reef, all published by ESA. The other sixteen are placeholders with the same file names, so the code runs unchanged and every section still sounds. The captions still name the places of the original images. [CREDITS.md](CREDITS.md) lists each image with its source and licence.
 
 ## Run it locally
 

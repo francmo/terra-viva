@@ -47,7 +47,7 @@ Sotto l'immagine lavora una catena di shader GLSL. Il suono deforma il paesaggio
 
 ## Le immagini in questo repository
 
-La versione online usa venti immagini della galleria del Copernicus Data Space Ecosystem e dell'ESA. Questo repository contiene le quattro con una licenza aperta, tre immagini di foreste e la barriera corallina del Belize, tutte pubblicate dall'ESA. Le altre sedici sono segnaposto con lo stesso nome di file, così il codice gira identico e ogni sezione suona. [CREDITS.md](CREDITS.md) elenca ogni immagine con la fonte e la licenza.
+La versione online usa venti immagini della galleria del Copernicus Data Space Ecosystem e dell'ESA. Questo repository contiene le quattro con una licenza aperta, tre immagini di foreste e la barriera corallina del Belize, tutte pubblicate dall'ESA. Le altre sedici sono segnaposto con lo stesso nome di file, così il codice gira identico e ogni sezione suona. Le didascalie nominano ancora i luoghi delle immagini originali. [CREDITS.md](CREDITS.md) elenca ogni immagine con la fonte e la licenza.
 
 ## Avvio in locale
 
