@@ -10,7 +10,7 @@ Un'opera audiovisiva interattiva che trasforma in suono, nel browser, le immagin
 
 Terra Viva è una composizione di cinque minuti di Francesco Mariano. È stata selezionata dal bando ESA - Università di Roma Tor Vergata ed eseguita al convegno ESA nella sede ESA-ESRIN di Frascati, con il Master in Sonic Arts (24 giugno 2026).
 
-Il brano attraversa la storia climatica della Terra in cinque sezioni. Ogni sezione ha un periodo, un gruppo di immagini satellitari e un carattere sonoro.
+Il brano ripercorre la storia climatica della Terra dal 1950 al 2025 in cinque sezioni. Ogni sezione ha un periodo, un gruppo di immagini satellitari e un carattere sonoro.
 
 | Sezione | Durata | Anni | Immagini | Carattere |
 |---|---|---|---|---|
@@ -20,38 +20,38 @@ Il brano attraversa la storia climatica della Terra in cinque sezioni. Ogni sezi
 | 4. Crisi | 60 s | 2020-2025 | Città | Saturazione |
 | 5. Ascolto | 45 s | 2025 | Atmosfera | Rarefazione, una risonanza finale |
 
-I testi sulle immagini sono brevi didascalie in italiano e in inglese, scelte da un insieme fisso.
+I testi sulle immagini sono brevi didascalie scelte da un insieme fisso, in italiano e in inglese in Esplora, in italiano durante l'Auto Performance e la Performance Live.
 
 ## Cinque modalità
 
-- **Esplora.** Il brano di cinque minuti procede da solo, e il puntatore sposta il punto d'ascolto sull'immagine, così il suono segue i pixel che ha sotto. Un pannello laterale mostra la sezione, i valori climatici e un cursore della densità, e registra un video della scena con il suo suono. [Note](docs/mode-exploration.md)
-- **Auto Performance.** Lo stesso brano senza alcun intervento, con percorsi di scansione fissi per ogni sezione (spirale, passaggio, otto, salti, ritorno), una sequenza fissa di immagini, i valori climatici sullo schermo e un'immagine finale della Terra. È la versione del video. [Note](docs/mode-auto-performance.md)
-- **Sonificazione.** Una linea verticale attraversa l'immagine da sinistra a destra e legge ogni colonna di pixel come uno spettro sonoro, con rumore rosa filtrato per la tessitura e oscillatori sinusoidali sui bordi e sulle strutture. Ogni pixel è classificato come acqua, ghiaccio, vegetazione, area urbana o nuvola, e ogni classe ha il suo profilo sonoro. [Note](docs/mode-sonification.md)
-- **Dati climatici.** Quattro minuti dal 1950 al 2025 guidati dai dati. La temperatura fissa l'altezza del drone, la CO₂ la sua densità armonica, il ghiaccio artico una tessitura cristallina e il livello del mare la profondità del riverbero. Una coda chiude sulla risonanza di Schumann. [Note](docs/mode-data-sonification.md)
+- **Esplora.** Il brano di cinque minuti procede da solo, e il puntatore sposta il punto d'ascolto sull'immagine sorgente, così i grani seguono i pixel in quel punto. Il pannello laterale mostra la sezione e i valori climatici, ha un cursore della densità e registra un video della scena con il suo suono. [Note](docs/mode-exploration.md)
+- **Auto Performance.** Lo stesso brano senza alcun intervento, con percorsi di scansione fissi per ogni sezione (spirale, passaggio, otto, salti, ritorno), cambi d'immagine programmati, i valori climatici sullo schermo e, online, un'immagine finale della Terra intera. È la versione del video. [Note](docs/mode-auto-performance.md)
+- **Sonificazione.** Una linea verticale attraversa l'immagine da sinistra a destra e legge ogni colonna di pixel come uno spettro sonoro, con rumore rosa filtrato per la tessitura e oscillatori sinusoidali sui bordi e sulle strutture. Per ogni colonna i colori danno i pesi di acqua, ghiaccio, vegetazione, superfici urbane e nuvole, che mescolano cinque profili sonori. [Note](docs/mode-sonification.md)
+- **Dati climatici.** Quattro minuti dal 1950 al 2025 guidati dai dati. La temperatura fissa l'altezza del drone della modalità, la CO₂ la sua densità armonica, il ghiaccio artico uno strato di rumore acuto e il livello del mare la mandata del riverbero. Una coda chiude sulla risonanza di Schumann. [Note](docs/mode-data-sonification.md)
 - **Performance Live.** Uno strumento per suonare il brano dal vivo, con il mouse o lo schermo tattile, pattern ritmici sulla tastiera, cambi di sezione e un controller MIDI facoltativo. [Note](docs/mode-performance-live.md)
 
 | | |
 |---|---|
-| ![La modalità Sonificazione sul gruppo delle foreste, con la linea verticale su un'immagine ESA della foce del Rio delle Amazzoni](docs/screenshots/sonification.png)<br>Sonificazione, la linea legge l'immagine colonna per colonna | ![La modalità Dati climatici nell'anno 1973, con temperatura, CO₂, ghiaccio artico e livello del mare su un'immagine ESA della foresta amazzonica](docs/screenshots/climate-data.png)<br>Dati climatici, l'anno e i quattro valori che guidano il suono |
+| ![La modalità Sonificazione sul gruppo delle foreste, con la linea verticale su un'immagine ESA della foce del Rio delle Amazzoni](docs/screenshots/sonification.png)<br>Sonificazione, la linea legge l'immagine colonna per colonna | ![La modalità Dati climatici nel 1973, con temperatura, CO₂, ghiaccio artico e livello del mare su un'immagine ESA della foresta amazzonica](docs/screenshots/climate-data.png)<br>Dati climatici nel 1973. Prima che una serie cominci, l'app tiene il suo primo valore, quindi ghiaccio e livello del mare mostrano i valori del 1979 e del 1993 |
 | ![La schermata iniziale con il titolo e i cinque pulsanti delle modalità](docs/screenshots/welcome.png)<br>La schermata iniziale | |
 
 ## Come il suono nasce dall'immagine e dai dati
 
-**Dall'immagine.** Un sintetizzatore granulare legge i pixel intorno al punto d'ascolto. La luminosità fissa l'altezza di ogni grano (da 60 a 6000 Hz), la tinta la sua posizione nel campo stereo, il canale rosso la profondità della modulazione di frequenza, il canale verde il suo rapporto, il canale blu la durata del grano. Ogni sezione modella i grani a modo suo, lunghi e armonici in Equilibrio, brevi e fitti in Crisi.
+**Dall'immagine.** Un sintetizzatore granulare legge i pixel intorno al punto d'ascolto. La luminosità fissa l'altezza di partenza di ogni grano (da 60 a 6000 Hz), che la sezione può poi quantizzare e spostare a caso. La tinta fissa la posizione nel campo stereo, il canale rosso la profondità della modulazione di frequenza, il canale verde il suo rapporto, il canale blu la durata del grano. Ogni sezione modella i grani a modo suo, lunghi e armonici in Equilibrio, brevi e fitti in Crisi.
 
-**Dai dati.** Otto parziali di drone su una serie armonica tengono insieme il brano. L'anomalia della temperatura globale porta la loro frequenza di base da 55 Hz (1950) a 220 Hz (2025) e apre il loro filtro, e la CO₂ aggiunge parziali man mano che cresce. Il ghiaccio artico e il livello del mare agiscono sul volume dei grani e sul riverbero, insieme al carattere di ogni sezione, e in Dati climatici ciascuno guida uno strato suo.
+**Dai dati.** Il drone comune ha otto parziali, fra cui una subottava. L'anomalia della temperatura globale porta la sua frequenza di base da 55 Hz (1950) a 220 Hz (2025) e apre il suo filtro, e la CO₂, crescendo, aggiunge parziali. Il ghiaccio artico e il livello del mare agiscono sul volume dei grani e sul riverbero, insieme al carattere di ogni sezione.
 
-**Dalla Terra stessa.** La risonanza di Schumann, la risonanza elettromagnetica naturale della cavità fra la superficie terrestre e la ionosfera (7,83 Hz), dà le velocità del vibrato lento dei droni. Nella coda finale di Dati climatici diventa udibile a 62,64 Hz, tre ottave sopra.
+**Dalla Terra stessa.** La risonanza di Schumann, la risonanza elettromagnetica naturale della cavità fra la superficie terrestre e la ionosfera (7,83 Hz), dà le frequenze del vibrato lento dei droni. Nella coda finale di Dati climatici si sente a 62,64 Hz, tre ottave sopra.
 
-Sotto l'immagine lavora una catena di shader GLSL. Il suono deforma il paesaggio, la temperatura ne sposta i colori, la CO₂ li desatura, e a ogni sezione le immagini si dissolvono l'una nell'altra.
+Una catena di shader GLSL disegna l'immagine. Zoom e panoramiche lente, spostamenti di colore guidati da temperatura e CO₂, grana e dissolvenze fra le immagini trasformano il paesaggio lungo il brano.
 
 ## Le immagini in questo repository
 
-La versione online usa venti immagini della galleria del Copernicus Data Space Ecosystem e dell'ESA. Questo repository contiene le quattro con una licenza aperta, tre immagini di foreste e la barriera corallina del Belize, tutte pubblicate dall'ESA. Le altre sedici sono segnaposto con lo stesso nome di file, così il codice gira identico e ogni sezione suona. Le didascalie nominano ancora i luoghi delle immagini originali. [CREDITS.md](CREDITS.md) elenca ogni immagine con la fonte e la licenza.
+La versione online usa venti immagini della galleria del Copernicus Data Space Ecosystem e dell'ESA. Questo repository contiene le quattro immagini ESA di cui è stata verificata una licenza aperta che ne permette la ridistribuzione, tre immagini di foreste e la barriera corallina del Belize. Le altre sedici sono segnaposto con lo stesso nome di file, così tutte e cinque le modalità girano con lo stesso codice. Poiché la sintesi legge i pixel, la versione locale suona anche diversa dall'opera online, e le didascalie nominano ancora i luoghi delle immagini originali. [CREDITS.md](CREDITS.md) elenca ogni immagine con la fonte e la licenza.
 
 ## Avvio in locale
 
-Servono una versione LTS attuale di Node.js (la CI usa Node 26) e un browser desktop con WebGL, come Chrome, Edge, Firefox o Safari.
+Servono una versione LTS attuale di Node.js (la CI usa Node 26) e un browser desktop aggiornato con WebGL 2 e Web Audio.
 
 ```sh
 git clone https://github.com/francmo/terra-viva.git
@@ -62,17 +62,26 @@ npm run dev
 
 Il server di sviluppo apre l'app nel browser e, come stabilisce `vite.config.js`, è raggiungibile anche dalla rete locale. Si sceglie una modalità, e il suono parte con quel clic.
 
-Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. Dopo la prima visita il service worker tiene l'app e le sue immagini disponibili anche senza rete. Un controller MIDI funziona nei browser con Web MIDI, come Chrome ed Edge.
+Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. La build va servita alla radice di un'origine sua, perché l'app usa percorsi dalla radice e il suo aggiornamento cancella i service worker e le cache di quell'origine. Il service worker conserva i dati e le immagini. Prima di un'esecuzione senza rete, si apre la build di produzione con la rete, la si ricarica e si prova un ricaricamento senza rete.
+
+La registrazione video chiede un browser che registri in WebM da un canvas. Un controller MIDI chiede Web MIDI, come in Chrome ed Edge, un contesto sicuro come localhost o HTTPS e il permesso di usare il dispositivo.
+
+## Limiti noti della versione 1.3.1
+
+- In Sonificazione e in Dati climatici il drone comune a 55 Hz e un debole strato granulare continuano a suonare sotto il suono della modalità.
+- In Sonificazione, con il passaggio predefinito di 30 secondi, il suono può restare un'immagine indietro rispetto a quella visibile per un passaggio intero.
+- In Performance Live il primo salto a un'altra sezione fa partire la linea temporale, che poi arriva da sola alla fine a 5:00.
+- La guida interna all'app parla di gesti con due dita e di rotella. Questa versione segue un solo punto di contatto, e la rotella non ha un effetto visibile.
 
 ## Gemini, facoltativo
 
-Il codice può chiedere all'API di Google Gemini nuovi testi brevi durante il brano. In questa versione la chiave in `src/config.js` è vuota, quindi l'app mostra i testi fissi di `public/data/fallback-texts.json` e non fa richieste.
+Il codice può chiedere all'API di Google Gemini nuovi testi brevi durante il brano. In questa versione la chiave in `src/config.js` è vuota, quindi l'app non fa richieste a Gemini e mostra i testi fissi. I caratteri li carica comunque da Google Fonts.
 
-Per provare i testi generati sul proprio computer, si mette una chiave in `GEMINI_CONFIG.apiKey` in `src/config.js`. La chiave finisce nel JavaScript che arriva al browser, quindi resta alle prove in locale e fuori dai commit. Il codice è stato scritto per `gemini-2.0-flash`, quindi va controllato che il modello sia ancora disponibile, e se serve si cambiano `model` ed `endpoint`.
+Per provare i testi generati sul proprio computer, si riavvia il server di sviluppo con `npm run dev -- --host 127.0.0.1`, così serve solo quel computer, e si mette una chiave temporanea e limitata in `GEMINI_CONFIG.apiKey` in `src/config.js`. Il browser riceve la chiave e la manda a Google nell'indirizzo della richiesta, quindi la chiave resta fuori da commit, build e pubblicazioni. Il codice è stato scritto per `gemini-2.0-flash`, quindi va controllato che il modello sia ancora disponibile, e se serve si cambiano `model` ed `endpoint`.
 
 ## Crediti
 
-Composizione e sviluppo di Francesco Mariano. Immagini satellitari dell'ESA e del programma Copernicus. Valori climatici scelti e arrotondati per la sonificazione, dai dati di NASA GISS, NOAA, NSIDC e Copernicus. Dettagli, licenze e riferimenti in [CREDITS.md](CREDITS.md).
+Composizione e sviluppo di Francesco Mariano. Immagini satellitari dell'ESA e del programma Copernicus. I valori climatici sono adattati alla sonificazione, con NASA GISS, NOAA, NSIDC e Copernicus come riferimenti nominati, e alcuni si discostano molto dalle osservazioni pubblicate. Dettagli, licenze e riferimenti in [CREDITS.md](CREDITS.md).
 
 ## Citazione
 
@@ -80,6 +89,7 @@ Chi usa Terra Viva nella ricerca o nella didattica è pregato di citarla. GitHub
 
 ## Licenze
 
-- Codice, script e documentazione, Apache License 2.0, vedi [LICENSE](LICENSE) e [NOTICE](NOTICE).
+- Codice, script, testi e documentazione, Apache License 2.0, vedi [LICENSE](LICENSE) e [NOTICE](NOTICE).
 - Le quattro immagini ESA e le schermate che le mostrano, CC BY-SA 3.0 IGO o CC BY 4.0, come indicato in [CREDITS.md](CREDITS.md).
-- I dati climatici seguono le condizioni delle loro fonti.
+- Il rumore simplex di due shader, licenza MIT, come scritto in [NOTICE](NOTICE).
+- Chi ridistribuisce una build include `LICENSE`, `NOTICE` e `CREDITS.md`, che restano fuori dalla cartella copiata da Vite.
