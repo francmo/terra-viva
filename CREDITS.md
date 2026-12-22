@@ -15,11 +15,11 @@ The app loads twenty images from `public/images/`, in five sets (ice, forests, o
 | `forests/forests-03.webp` | [Earth from Space: The Amazon plume](https://www.esa.int/ESA_Multimedia/Images/2024/03/Earth_from_Space_The_Amazon_plume), ESA | Contains modified Copernicus Sentinel data (2022), processed by ESA | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Centre square crop, resized to 2048 x 2048 pixels, WebP |
 | `oceans/oceans-04.webp` | [Belize reef from Sentinel-2C](https://www.esa.int/ESA_Multimedia/Images/2024/09/Belize_reef_from_Sentinel-2C), ESA | Contains modified Copernicus Sentinel data (2024), processed by ESA | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) | Top band with the EU, Copernicus and ESA logos cropped out, square crop, resized to 2048 x 2048 pixels, WebP |
 
-Each adapted file carries the licence of its source, CC BY-SA 3.0 IGO for `forests-01`, `forests-02` and `oceans-04`, CC BY 4.0 for `forests-03`. Their use here implies no endorsement by ESA. The three forest images were resized and converted with `scripts/process-satellite-images.sh`, with a centred square crop where the original is not square. For `oceans-04` a 3540 x 3540 square starting at x = 150 and y = 300 was cropped from the 3840 x 3840 ESA original, then resized to 2048 x 2048 and saved as WebP at quality 85.
+Each adapted file carries the licence of its source, CC BY-SA 3.0 IGO for `forests-01`, `forests-02` and `oceans-04`, CC BY 4.0 for `forests-03`. Their use here implies no endorsement by ESA. The three forest images were resized and converted with `scripts/process-satellite-images.sh`, with a centred square crop where the original is not square. The script deletes the source files after converting them, so it should run on working copies. For `oceans-04` a 3540 x 3540 square starting at x = 150 and y = 300 was cropped from the 3840 x 3840 ESA original, then resized to 2048 x 2048 and saved as WebP at quality 85.
 
 ### Screenshots
 
-The screenshots in `docs/screenshots/` show the app's interface, framing and shader effects over the included images.
+Three screenshots in `docs/screenshots/` show the app's interface, framing and shader effects over the included images. The fourth shows the start screen.
 
 | File | Image shown | Licence of the screenshot |
 |---|---|---|
@@ -55,7 +55,7 @@ The placeholders are made by `scripts/generate-placeholders.py` with the colour 
 
 ## Climate data
 
-`public/data/climate-data.json` holds four series of values used for this composition, for selected years up to 2025, and the app interpolates between them. The values are artistic inputs. They follow the general trend of the reference datasets the app names, and some points differ substantially from published observations, including the direction of change in the last years of the temperature and sea-ice series. For research, use the original datasets.
+`public/data/climate-data.json` holds four series of values used for this composition, for selected years up to 2025, and the app interpolates between them. The values are artistic inputs. Compared with NASA GISTEMP v4, the NOAA Mauna Loa annual means, the NSIDC Sea Ice Index v4 and the NOAA satellite altimetry record, they follow the general trend, and some points differ substantially from published observations, including the direction of change in the last years of the temperature and sea-ice series. For research, use the original datasets. The values follow the terms of the datasets they come from.
 
 | Series | Points | From | Unit in the file | Reference named in the app |
 |---|---|---|---|---|
@@ -66,18 +66,18 @@ The placeholders are made by `scripts/generate-placeholders.py` with the colour 
 
 ## Texts
 
-The short texts that appear over the images come from `public/data/fallback-texts.json`, in Italian and English, and from the captions written in `src/modes/AutoPerformanceMode.js`. They describe the places of the original images, also where this repository has a placeholder.
+The short texts that appear over the images come from `public/data/fallback-texts.json`, in Italian and English, and from the captions written in `src/modes/AutoPerformanceMode.js`. They describe the locations shown in the original images, even when a placeholder is displayed.
 
 ## Third-party code
 
 - The 2D simplex noise in `src/visual/shaders/colorshift.glsl` and `src/visual/shaders/dissolve.glsl` comes from [webgl-noise](https://github.com/stegu/webgl-noise) by Ian McEwan, Ashima Arts, and Stefan Gustavson, MIT licence. The notice is in [NOTICE](NOTICE).
 - The film grain in `src/visual/shaders/grain.glsl` uses a sine-free hash after Dave Hoskins' "Hash without Sine".
-- The pink noise of the Sonification mode uses Paul Kellet's filter.
+- The pink noise of the Sonification and Climate Data modes uses Paul Kellet's filter coefficients.
 
 ## Software and fonts
 
 - [three.js](https://threejs.org/) 0.166.1, MIT licence.
-- Build tools, [Vite](https://vite.dev/) 5.4.21, MIT licence, and Terser 5.46.0, BSD-2-Clause licence. `package-lock.json` records the versions and declared licences of all npm packages.
+- Build tools, [Vite](https://vite.dev/) 5.4.21, MIT licence, and Terser 5.46.0, BSD-2-Clause licence. `package-lock.json` records the versions and declared licences of the npm dependencies.
 - EB Garamond, DM Sans and JetBrains Mono, loaded at run time from Google Fonts under the SIL Open Font License 1.1. They are not part of this repository.
 
 ## References in the app

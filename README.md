@@ -41,13 +41,13 @@ The texts over the images are short captions from a fixed set, in Italian and En
 
 **From the data.** The shared drone has eight partials, including a sub-octave. The global temperature anomaly moves its base frequency from 55 Hz (1950) to 220 Hz (2025) and opens its filter, and rising CO₂ brings more partials in. Arctic ice and sea level act on the level of the grains and on the reverb, together with the character of each section.
 
-**From the Earth itself.** The Schumann resonance, the natural electromagnetic resonance of the cavity between the Earth's surface and the ionosphere (7.83 Hz), gives the slow vibrato rates of the drones. In the final coda of Climate Data it is heard at 62.64 Hz, three octaves up.
+**From the Earth itself.** The Schumann resonances, natural electromagnetic resonances of the cavity between the Earth's surface and the ionosphere, give the slow vibrato rates of the shared drone, taken from the first four (7.83, 14.3, 20.8 and 27.3 Hz). In the final coda of Climate Data the 7.83 Hz fundamental is heard at 62.64 Hz, three octaves up.
 
 A GLSL shader pipeline renders the image. Slow zooms and pans, colour shifts driven by temperature and CO₂, film grain and dissolves between images change the landscape through the piece.
 
 ## Images in this repository
 
-The online version uses twenty images from the Copernicus Data Space Ecosystem gallery and from ESA. This repository includes the four ESA images for which an open licence permitting redistribution was verified, three forest images and the Belize barrier reef. The other sixteen are placeholders with the same file names, so all five modes run with the same code. Because the synthesis reads the pixels, the local version also sounds different from the online work, and the captions still name the places of the original images. [CREDITS.md](CREDITS.md) lists each image with its source and licence.
+The online version uses twenty images from the Copernicus Data Space Ecosystem gallery and from ESA. This repository includes the four ESA images for which an open licence permitting redistribution was verified, three forest images and the Belize Barrier Reef. The other sixteen are placeholders with the same file names, so all five modes run with the same code. Because the synthesis reads the pixels, the local version also sounds different from the online work, and the captions still name the places of the original images. [CREDITS.md](CREDITS.md) lists each image with its source and licence.
 
 ## Run it locally
 
@@ -62,22 +62,23 @@ npm run dev
 
 The development server opens the app in the browser and, as set in `vite.config.js`, also listens on your local network. Choose a mode, and the sound starts with that click.
 
-For a production build, `npm run build` writes the site to `dist/` and `npm run preview` serves it. Serve the build at the root of its own origin, since the app uses paths from the root and its update step clears the service workers and caches of that origin. The service worker caches the data and the images. Before a performance without network, load the production build once online, reload it, and test an offline reload.
+For a production build, `npm run build` writes the site to `dist/` and `npm run preview` serves it. Serve the build over HTTPS or on localhost, at the root of its own origin, since the app uses paths from the root and its update step clears the service workers and caches of that origin. The service worker caches the data and the images when it installs, and the scripts and styles on the next load. Before an offline performance, open the production build online, reload the start page, then test an offline reload and start the mode you will use.
 
-Video recording needs a browser that records WebM from a canvas. A MIDI controller needs Web MIDI, as in Chrome and Edge, a secure context such as localhost or HTTPS, and permission to use the device.
+To record video, you need a browser that can record a canvas as WebM. To use a MIDI controller, you need a browser with Web MIDI, such as Chrome or Edge, a secure context such as localhost or HTTPS, and permission to access the device.
 
 ## Known limits of version 1.3.1
 
-- In Sonification and Climate Data the shared 55 Hz drone and a faint granular layer keep sounding under the mode's own sound.
-- In Sonification, with the default 30-second sweep, the sound can stay one image behind the picture for a whole sweep.
+- In Sonification and Climate Data the shared 55 Hz drone and a faint granular layer remain audible in the background.
+- In Sonification, around each image change with the default 30-second sweep, the sound can briefly read the next image and then return to the previous one for most of the following sweep.
 - In Performance Live the first jump to another section starts the timeline, which then runs to the end at 5:00.
-- The in-app guide mentions pinch and wheel gestures. This version follows a single touch point, and the wheel has no visible effect.
+- The in-app guide mentions pinch and wheel gestures. In Explore the app follows a single touch point and the wheel has no visible effect. Performance Live uses two-finger taps and the wheel as described in its notes.
+- Moving from one mode to another can leave some state behind, such as the scan path, the caption scheduler or the timer of the Climate Data coda. Reload the page before a performance.
 
 ## Gemini, optional
 
 The code can ask the Google Gemini API for new short texts during the piece. In this release the key in `src/config.js` is empty, so the app makes no requests to Gemini and shows the fixed texts. It still loads its fonts from Google Fonts.
 
-To try generated texts on your own machine, restart the development server with `npm run dev -- --host 127.0.0.1`, so it serves only your computer, and put a temporary, restricted key in `GEMINI_CONFIG.apiKey` in `src/config.js`. The browser receives the key and sends it to Google in the request address, so keep it out of commits, builds and deployments. The code was written for `gemini-2.0-flash`, so check that the model is still offered and change `model` and `endpoint` if needed.
+To try generated texts on your own machine, restart the development server with `npm run dev -- --host 127.0.0.1`, so it serves only your computer, open it in a temporary browser profile, and put a temporary, restricted key in `GEMINI_CONFIG.apiKey` in `src/config.js`. The browser receives the key and sends it to Google in the request URL, and the service worker can keep a copy of the script that contains it. After the test, put the empty value back before any commit, build or network use, close the temporary profile and revoke the key. Captions appear in Explore and Performance Live. The request goes to the address in `endpoint`, which names the model, and the code was written for `gemini-2.0-flash`, so check that the model is still offered and change `endpoint` if needed.
 
 ## Credits
 
@@ -92,4 +93,5 @@ If you use Terra Viva in research or teaching, please cite it. GitHub shows the 
 - Code, scripts, texts and documentation, Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 - The four ESA images and the screenshots that show them, CC BY-SA 3.0 IGO or CC BY 4.0, as listed in [CREDITS.md](CREDITS.md).
 - The simplex noise in two shaders, MIT licence, as written in [NOTICE](NOTICE).
+- The climate values follow the terms of the datasets named in [CREDITS.md](CREDITS.md).
 - When you redistribute a build, include `LICENSE`, `NOTICE` and `CREDITS.md`, which stay outside the folder that Vite copies.

@@ -26,7 +26,7 @@ I testi sulle immagini sono brevi didascalie scelte da un insieme fisso, in ital
 
 - **Esplora.** Il brano di cinque minuti procede da solo, e il puntatore sposta il punto d'ascolto sull'immagine sorgente, così i grani seguono i pixel in quel punto. Il pannello laterale mostra la sezione e i valori climatici, ha un cursore della densità e registra un video della scena con il suo suono. [Note](docs/mode-exploration.md)
 - **Auto Performance.** Lo stesso brano senza alcun intervento, con percorsi di scansione fissi per ogni sezione (spirale, passaggio, otto, salti, ritorno), cambi d'immagine programmati, i valori climatici sullo schermo e, online, un'immagine finale della Terra intera. È la versione del video. [Note](docs/mode-auto-performance.md)
-- **Sonificazione.** Una linea verticale attraversa l'immagine da sinistra a destra e legge ogni colonna di pixel come uno spettro sonoro, con rumore rosa filtrato per la tessitura e oscillatori sinusoidali sui bordi e sulle strutture. Per ogni colonna i colori danno i pesi di acqua, ghiaccio, vegetazione, superfici urbane e nuvole, che mescolano cinque profili sonori. [Note](docs/mode-sonification.md)
+- **Sonificazione.** Una linea verticale attraversa l'immagine da sinistra a destra e legge ogni colonna di pixel come uno spettro sonoro, con rumore rosa filtrato per la tessitura e oscillatori sinusoidali sui bordi e sulle strutture. Per ogni colonna i colori determinano il peso di ciascuno dei cinque profili sonori, associati ad acqua, ghiaccio, vegetazione, superfici urbane e nuvole. [Note](docs/mode-sonification.md)
 - **Dati climatici.** Quattro minuti dal 1950 al 2025 guidati dai dati. La temperatura fissa l'altezza del drone della modalità, la CO₂ la sua densità armonica, il ghiaccio artico uno strato di rumore acuto e il livello del mare la mandata del riverbero. Una coda chiude sulla risonanza di Schumann. [Note](docs/mode-data-sonification.md)
 - **Performance Live.** Uno strumento per suonare il brano dal vivo, con il mouse o lo schermo tattile, pattern ritmici sulla tastiera, cambi di sezione e un controller MIDI facoltativo. [Note](docs/mode-performance-live.md)
 
@@ -41,13 +41,13 @@ I testi sulle immagini sono brevi didascalie scelte da un insieme fisso, in ital
 
 **Dai dati.** Il drone comune ha otto parziali, fra cui una subottava. L'anomalia della temperatura globale porta la sua frequenza di base da 55 Hz (1950) a 220 Hz (2025) e apre il suo filtro, e la CO₂, crescendo, aggiunge parziali. Il ghiaccio artico e il livello del mare agiscono sul volume dei grani e sul riverbero, insieme al carattere di ogni sezione.
 
-**Dalla Terra stessa.** La risonanza di Schumann, la risonanza elettromagnetica naturale della cavità fra la superficie terrestre e la ionosfera (7,83 Hz), dà le frequenze del vibrato lento dei droni. Nella coda finale di Dati climatici si sente a 62,64 Hz, tre ottave sopra.
+**Dalla Terra stessa.** Le risonanze di Schumann, risonanze elettromagnetiche naturali della cavità fra la superficie terrestre e la ionosfera, danno le frequenze del vibrato lento del drone comune, ricavate dalle prime quattro (7,83, 14,3, 20,8 e 27,3 Hz). Nella coda finale di Dati climatici la fondamentale di 7,83 Hz si sente a 62,64 Hz, tre ottave sopra.
 
 Una catena di shader GLSL disegna l'immagine. Zoom e panoramiche lente, spostamenti di colore guidati da temperatura e CO₂, grana e dissolvenze fra le immagini trasformano il paesaggio lungo il brano.
 
 ## Le immagini in questo repository
 
-La versione online usa venti immagini della galleria del Copernicus Data Space Ecosystem e dell'ESA. Questo repository contiene le quattro immagini ESA di cui è stata verificata una licenza aperta che ne permette la ridistribuzione, tre immagini di foreste e la barriera corallina del Belize. Le altre sedici sono segnaposto con lo stesso nome di file, così tutte e cinque le modalità girano con lo stesso codice. Poiché la sintesi legge i pixel, la versione locale suona anche diversa dall'opera online, e le didascalie nominano ancora i luoghi delle immagini originali. [CREDITS.md](CREDITS.md) elenca ogni immagine con la fonte e la licenza.
+La versione online usa venti immagini della galleria del Copernicus Data Space Ecosystem e dell'ESA. Questo repository contiene le quattro immagini ESA di cui è stata verificata una licenza aperta che ne permette la ridistribuzione, tre immagini di foreste e la Belize Barrier Reef. Le altre sedici sono segnaposto con lo stesso nome di file, così tutte e cinque le modalità girano con lo stesso codice. Poiché la sintesi legge i pixel, la versione locale suona anche diversa dall'opera online, e le didascalie nominano ancora i luoghi delle immagini originali. [CREDITS.md](CREDITS.md) elenca ogni immagine con la fonte e la licenza.
 
 ## Avvio in locale
 
@@ -62,26 +62,27 @@ npm run dev
 
 Il server di sviluppo apre l'app nel browser e, come stabilisce `vite.config.js`, è raggiungibile anche dalla rete locale. Si sceglie una modalità, e il suono parte con quel clic.
 
-Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. La build va servita alla radice di un'origine sua, perché l'app usa percorsi dalla radice e il suo aggiornamento cancella i service worker e le cache di quell'origine. Il service worker conserva i dati e le immagini. Prima di un'esecuzione senza rete, si apre la build di produzione con la rete, la si ricarica e si prova un ricaricamento senza rete.
+Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. La build va servita in HTTPS o su localhost, alla radice di un'origine sua, perché l'app usa percorsi dalla radice e il suo aggiornamento cancella i service worker e le cache di quell'origine. Il service worker conserva i dati e le immagini quando si installa, gli script e gli stili al caricamento successivo. Prima di un'esecuzione senza rete, si apre la build di produzione con la rete, si ricarica la pagina iniziale, poi si prova un ricaricamento senza rete e si avvia la modalità che si userà.
 
-La registrazione video chiede un browser che registri in WebM da un canvas. Un controller MIDI chiede Web MIDI, come in Chrome ed Edge, un contesto sicuro come localhost o HTTPS e il permesso di usare il dispositivo.
+Per registrare un video serve un browser che registri un canvas in WebM. Per usare un controller MIDI servono un browser con Web MIDI, come Chrome o Edge, un contesto sicuro come localhost o HTTPS e il permesso di accedere al dispositivo.
 
 ## Limiti noti della versione 1.3.1
 
-- In Sonificazione e in Dati climatici il drone comune a 55 Hz e un debole strato granulare continuano a suonare sotto il suono della modalità.
-- In Sonificazione, con il passaggio predefinito di 30 secondi, il suono può restare un'immagine indietro rispetto a quella visibile per un passaggio intero.
+- In Sonificazione e in Dati climatici il drone comune a 55 Hz e un debole strato granulare restano udibili in sottofondo.
+- In Sonificazione, a ogni cambio d'immagine con il passaggio predefinito di 30 secondi, il suono può leggere per poco l'immagine successiva e poi tornare alla precedente per gran parte del passaggio dopo.
 - In Performance Live il primo salto a un'altra sezione fa partire la linea temporale, che poi arriva da sola alla fine a 5:00.
-- La guida interna all'app parla di gesti con due dita e di rotella. Questa versione segue un solo punto di contatto, e la rotella non ha un effetto visibile.
+- La guida interna all'app parla di gesti con due dita e di rotella. In Esplora l'app segue un solo punto di contatto e la rotella non ha un effetto visibile. La Performance Live usa il tocco con due dita e la rotella come descritto nelle sue note.
+- Passando da una modalità all'altra può restare indietro qualche stato, come il percorso di scansione, il calendario delle didascalie o il timer della coda di Dati climatici. Prima di un'esecuzione conviene ricaricare la pagina.
 
 ## Gemini, facoltativo
 
 Il codice può chiedere all'API di Google Gemini nuovi testi brevi durante il brano. In questa versione la chiave in `src/config.js` è vuota, quindi l'app non fa richieste a Gemini e mostra i testi fissi. I caratteri li carica comunque da Google Fonts.
 
-Per provare i testi generati sul proprio computer, si riavvia il server di sviluppo con `npm run dev -- --host 127.0.0.1`, così serve solo quel computer, e si mette una chiave temporanea e limitata in `GEMINI_CONFIG.apiKey` in `src/config.js`. Il browser riceve la chiave e la manda a Google nell'indirizzo della richiesta, quindi la chiave resta fuori da commit, build e pubblicazioni. Il codice è stato scritto per `gemini-2.0-flash`, quindi va controllato che il modello sia ancora disponibile, e se serve si cambiano `model` ed `endpoint`.
+Per provare i testi generati sul proprio computer, si riavvia il server di sviluppo con `npm run dev -- --host 127.0.0.1`, così serve solo quel computer, lo si apre in un profilo temporaneo del browser e si mette una chiave temporanea e limitata in `GEMINI_CONFIG.apiKey` in `src/config.js`. Il browser riceve la chiave e la manda a Google nell'indirizzo della richiesta, e il service worker può conservare una copia dello script che la contiene. Dopo la prova si rimette il valore vuoto prima di qualsiasi commit, build o uso in rete, si chiude il profilo temporaneo e si revoca la chiave. Le didascalie compaiono in Esplora e in Performance Live. La richiesta va all'indirizzo scritto in `endpoint`, che nomina il modello, e il codice è stato scritto per `gemini-2.0-flash`, quindi va controllato che il modello sia ancora disponibile, e se serve si cambia `endpoint`.
 
 ## Crediti
 
-Composizione e sviluppo di Francesco Mariano. Immagini satellitari dell'ESA e del programma Copernicus. I valori climatici sono adattati alla sonificazione, con NASA GISS, NOAA, NSIDC e Copernicus come riferimenti nominati, e alcuni si discostano molto dalle osservazioni pubblicate. Dettagli, licenze e riferimenti in [CREDITS.md](CREDITS.md).
+Composizione e sviluppo di Francesco Mariano. Immagini satellitari dell'ESA e del programma Copernicus. I valori climatici sono adattati alla sonificazione, l'app indica come riferimenti NASA GISS, NOAA, NSIDC e Copernicus, e alcuni valori si discostano molto dalle osservazioni pubblicate. Dettagli, licenze e riferimenti in [CREDITS.md](CREDITS.md).
 
 ## Citazione
 
@@ -92,4 +93,5 @@ Chi usa Terra Viva nella ricerca o nella didattica è pregato di citarla. GitHub
 - Codice, script, testi e documentazione, Apache License 2.0, vedi [LICENSE](LICENSE) e [NOTICE](NOTICE).
 - Le quattro immagini ESA e le schermate che le mostrano, CC BY-SA 3.0 IGO o CC BY 4.0, come indicato in [CREDITS.md](CREDITS.md).
 - Il rumore simplex di due shader, licenza MIT, come scritto in [NOTICE](NOTICE).
+- I valori climatici seguono le condizioni dei dataset indicati in [CREDITS.md](CREDITS.md).
 - Chi ridistribuisce una build include `LICENSE`, `NOTICE` e `CREDITS.md`, che restano fuori dalla cartella copiata da Vite.
