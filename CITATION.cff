@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Terra Viva in research or teaching, please cite it as below."
+type: software
+title: "Terra Viva"
+abstract: "Interactive audiovisual work for the browser that turns Copernicus satellite images and climate data from 1950 to 2025 into sound. A five-minute composition in five sections, with granular synthesis driven by the pixels, drones driven by temperature and CO2, a shader pipeline and five modes (Explore, Auto Performance, Sonification, Climate Data, Performance Live)."
+authors:
+  - family-names: Mariano
+    given-names: Francesco
+    orcid: "https://orcid.org/0009-0003-4718-3633"
+version: 1.3.1
+date-released: 2026-06-10
+license: Apache-2.0
+url: "https://terraviva.francescomariano.art/"
+repository-code: "https://github.com/francmo/terra-viva"
+keywords:
+  - sonification
+  - Copernicus
+  - climate data
+  - satellite imagery
+  - generative audio
+  - Web Audio API
+  - three.js
+  - electroacoustic music
