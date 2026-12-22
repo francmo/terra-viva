@@ -1,10 +1,10 @@
 # Credits
 
-Terra Viva is a work by Francesco Mariano (composition and development). The code is released under the Apache License 2.0 (see [LICENSE](LICENSE)). The images and the data listed here keep the licences of their owners.
+Terra Viva is a work by Francesco Mariano (composition and development). The code is released under the Apache License 2.0 (see [LICENSE](LICENSE)). The images, the third-party shader code and the data listed here keep the licences of their owners.
 
 ## Satellite images
 
-The app loads twenty images from `public/images/`, in five sets (ice, forests, oceans, cities, atmosphere). This repository contains the four whose licence allows redistribution. The other sixteen are replaced by generated placeholders with the same file name and the same size (2048 x 2048 pixels), so the code runs unchanged. The [online version](https://terraviva.francescomariano.art/) shows all twenty.
+The app loads twenty images from `public/images/`, in five sets (ice, forests, oceans, cities, atmosphere). This repository includes the four ESA images for which an open licence permitting redistribution was verified. The other sixteen are replaced by generated placeholders with the same file name and the same size (2048 x 2048 pixels), so the code runs unchanged. The [online version](https://terraviva.francescomariano.art/) shows all twenty.
 
 ### Images included
 
@@ -15,40 +15,49 @@ The app loads twenty images from `public/images/`, in five sets (ice, forests, o
 | `forests/forests-03.webp` | [Earth from Space: The Amazon plume](https://www.esa.int/ESA_Multimedia/Images/2024/03/Earth_from_Space_The_Amazon_plume), ESA | Contains modified Copernicus Sentinel data (2022), processed by ESA | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Centre square crop, resized to 2048 x 2048 pixels, WebP |
 | `oceans/oceans-04.webp` | [Belize reef from Sentinel-2C](https://www.esa.int/ESA_Multimedia/Images/2024/09/Belize_reef_from_Sentinel-2C), ESA | Contains modified Copernicus Sentinel data (2024), processed by ESA | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) | Top band with the EU, Copernicus and ESA logos cropped out, square crop, resized to 2048 x 2048 pixels, WebP |
 
-Each adapted file carries the licence of its source, CC BY-SA 3.0 IGO for `forests-01`, `forests-02` and `oceans-04`, CC BY 4.0 for `forests-03`. Their use here implies no endorsement by ESA. The crops and conversions were made with `scripts/process-satellite-images.sh`, and for `oceans-04` from the full-size original published by ESA.
+Each adapted file carries the licence of its source, CC BY-SA 3.0 IGO for `forests-01`, `forests-02` and `oceans-04`, CC BY 4.0 for `forests-03`. Their use here implies no endorsement by ESA. The three forest images were resized and converted with `scripts/process-satellite-images.sh`, with a centred square crop where the original is not square. For `oceans-04` a 3540 x 3540 square starting at x = 150 and y = 300 was cropped from the 3840 x 3840 ESA original, then resized to 2048 x 2048 and saved as WebP at quality 85.
+
+### Screenshots
+
+The screenshots in `docs/screenshots/` show the app's interface, framing and shader effects over the included images.
+
+| File | Image shown | Licence of the screenshot |
+|---|---|---|
+| `explore.png` | `forests-02` | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) |
+| `climate-data.png` | `forests-01` | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) |
+| `sonification.png` | `forests-03` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `welcome.png` | none | Apache License 2.0 |
 
 ### Images replaced by placeholders
 
-| File | Original image | Source | Why it is not included |
+| File | Original image | Source | Reason for the placeholder |
 |---|---|---|---|
-| `ice/ice-01.webp` | [Antarctic summer midnight captured by Sentinel-2](https://dataspace.copernicus.eu/gallery/2024-12-29-antarctic-summer-midnight-captured-sentinel-2) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `ice/ice-01.webp` | [Antarctic Summer Midnight Captured by Sentinel-2](https://dataspace.copernicus.eu/gallery/2024-12-29-antarctic-summer-midnight-captured-sentinel-2) | Copernicus Data Space Ecosystem gallery | Portal terms |
 | `ice/ice-03.webp` | [The Brunt Ice Shelf in Antarctica](https://dataspace.copernicus.eu/gallery/2023-1-26-brunt-ice-shelf-antarctica) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `ice/ice-04.webp` | [Gunnbjørn Fjeld, the highest peak in Greenland](https://dataspace.copernicus.eu/gallery/2024-10-31-gunnbjorn-fjeld-highest-peak-greenland) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `forests/forests-05.webp` | [CDSE expands with first Copernicus LCFM products](https://dataspace.copernicus.eu/gallery/2020-12-31-cdse-expands-first-copernicus-lcfm-products) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `oceans/oceans-01.webp` | [Shark Bay's seagrass meadows](https://dataspace.copernicus.eu/gallery/2026-1-19-shark-bays-seagrass-meadows-vital-ecosystems-life-earth) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `oceans/oceans-02.webp` | [A clear view of Faial, Azores](https://dataspace.copernicus.eu/gallery/2025-3-3-clear-view-faial-azores-portugal) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `oceans/oceans-03.webp` | [Summer vibes on the Maldives](https://dataspace.copernicus.eu/gallery/2024-6-29-summer-vibes-maldives) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `cities/cities-01.webp` | [A high resolution view of Guimarães](https://dataspace.copernicus.eu/gallery/2023-6-26-high-resolution-view-guimaraes-european-green-capital-2026) | Copernicus Data Space Ecosystem gallery, Copernicus Contributing Missions | Portal terms, and very high resolution data credited to CNES with all rights reserved |
+| `ice/ice-04.webp` | [Gunnbjorn Fjeld: The Highest Peak in Greenland](https://dataspace.copernicus.eu/gallery/2024-10-31-gunnbjorn-fjeld-highest-peak-greenland) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `forests/forests-05.webp` | [CDSE Expands with First Copernicus LCFM Products](https://dataspace.copernicus.eu/gallery/2020-12-31-cdse-expands-first-copernicus-lcfm-products) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `oceans/oceans-01.webp` | [Shark Bay's Seagrass Meadows: Vital Ecosystems for Life on Earth](https://dataspace.copernicus.eu/gallery/2026-1-19-shark-bays-seagrass-meadows-vital-ecosystems-life-earth) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `oceans/oceans-02.webp` | [A Clear View of Faial, Azores, Portugal](https://dataspace.copernicus.eu/gallery/2025-3-3-clear-view-faial-azores-portugal) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `oceans/oceans-03.webp` | [Summer Vibes on the Maldives](https://dataspace.copernicus.eu/gallery/2024-6-29-summer-vibes-maldives) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `cities/cities-01.webp` | [A High Resolution View of Guimarães, European Green Capital 2026](https://dataspace.copernicus.eu/gallery/2023-6-26-high-resolution-view-guimaraes-european-green-capital-2026) | Copernicus Data Space Ecosystem gallery, Copernicus Contributing Missions | Portal terms. The image itself carries the notice "© CCME (2023), provided under COPERNICUS by the European Union and ESA, all rights reserved" |
 | `cities/cities-02.webp` | [EU Space Week in Seville](https://dataspace.copernicus.eu/gallery/2023-9-23-eu-space-week-seville) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `cities/cities-03.webp` | [Earth from Space: Star cities](https://www.esa.int/ESA_Multimedia/Images/2024/12/Earth_from_Space_Star_cities) | ESA, imagery by Airbus DS and GEOSAT | No open licence on the ESA page |
-| `cities/cities-04.webp` | [The city where everyone wants to live](https://dataspace.copernicus.eu/gallery/2023-3-8-city-where-everyone-wants-live) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `cities/cities-05.webp` | [Europe at night from space](https://www.esa.int/ESA_Multimedia/Images/2025/12/Europe_at_night_from_space) | ESA/NASA/Cities at Night | ESA Standard Licence, additional permission required |
-| `atmosphere/atmosphere-01.webp` | [Full Earth disc](https://www.esa.int/ESA_Multimedia/Images/2023/05/Full_Earth_disc) | EUMETSAT/ESA | ESA Standard Licence, additional permission required |
-| `atmosphere/atmosphere-02.webp` | [Surface and cloud-top temperatures from MTG-Sounder](https://www.esa.int/ESA_Multimedia/Images/2026/01/Surface_and_cloud-top_temperatures_from_MTG-Sounder) | Visual produced by EUMETSAT | No open licence on the ESA page |
-| `atmosphere/atmosphere-03.webp` | [Air quality monitoring over South Africa](https://dataspace.copernicus.eu/gallery/2022-1-21-air-quality-monitoring-over-south-africa) | Copernicus Data Space Ecosystem gallery | Portal terms |
-| `atmosphere/atmosphere-04.webp` | [Quarterly Sentinel-2 mosaic of Europe](https://dataspace.copernicus.eu/gallery/2022-10-1-quarterly-sentinel-2-mosaic-europe) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `cities/cities-03.webp` | [Earth from Space: Star cities](https://www.esa.int/ESA_Multimedia/Images/2024/12/Earth_from_Space_Star_cities) | ESA, imagery by Airbus DS and GEOSAT | No ESA licence listed on the page |
+| `cities/cities-04.webp` | [The City Where Everyone Wants to Live](https://dataspace.copernicus.eu/gallery/2023-3-8-city-where-everyone-wants-live) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `cities/cities-05.webp` | [Europe at night from space](https://www.esa.int/ESA_Multimedia/Images/2025/12/Europe_at_night_from_space) | ESA/NASA/Cities at Night | ESA Standard Licence, additional permission may be required |
+| `atmosphere/atmosphere-01.webp` | [Full Earth disc](https://www.esa.int/ESA_Multimedia/Images/2023/05/Full_Earth_disc) | EUMETSAT/ESA | ESA Standard Licence, additional permission may be required |
+| `atmosphere/atmosphere-02.webp` | [Surface and cloud-top temperatures from MTG-Sounder](https://www.esa.int/ESA_Multimedia/Images/2026/01/Surface_and_cloud-top_temperatures_from_MTG-Sounder) | Visual produced by EUMETSAT | No ESA licence listed on the page |
+| `atmosphere/atmosphere-03.webp` | [Air Quality Monitoring over South Africa](https://dataspace.copernicus.eu/gallery/2022-1-21-air-quality-monitoring-over-south-africa) | Copernicus Data Space Ecosystem gallery | Portal terms |
+| `atmosphere/atmosphere-04.webp` | [Quarterly Sentinel-2 Mosaic of Europe](https://dataspace.copernicus.eu/gallery/2022-10-1-quarterly-sentinel-2-mosaic-europe) | Copernicus Data Space Ecosystem gallery | Portal terms |
 
-"Portal terms" refers to section 3 of the [Copernicus Data Space Ecosystem terms and conditions](https://dataspace.copernicus.eu/terms-and-conditions). The Sentinel data themselves are free and open under the [legal notice on the use of Copernicus Sentinel data](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). The other contents of the portal, images included, are for non-commercial use, and the terms grant no right to redistribute them. A scene can be exported again from the [Copernicus Browser](https://browser.dataspace.copernicus.eu/) and used with the notice "Contains modified Copernicus Sentinel data [year]".
+"Portal terms" refers to section 3 of the [Copernicus Data Space Ecosystem terms and conditions](https://dataspace.copernicus.eu/terms-and-conditions). Copernicus Sentinel data are free and open under the [legal notice on the use of Copernicus Sentinel data and Service Information](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice), which still allows limits for third-party rights. The other contents of the portal, images included, are for non-commercial use, and the terms grant no right to redistribute them. A new rendering made from Copernicus Sentinel data is credited "Copernicus Sentinel data [Year]", or "Contains modified Copernicus Sentinel data [Year]" when modified, after checking the dataset and any third-party restrictions. The legal notice gives separate wording for Copernicus Service information.
 
-The screenshots in `docs/screenshots/` were taken from the online version with only `forests-01`, `forests-02` and `forests-03` loaded, so they show only these images and follow their licences.
-
-The placeholders are made by `scripts/generate-placeholders.py` with the colour palettes the app already uses for its procedural textures (`src/visual/SatelliteLayer.js`). Each one carries the label "Placeholder image, see CREDITS.md".
+The placeholders are made by `scripts/generate-placeholders.py` with the colour palettes the app already uses for its procedural textures (`src/visual/SatelliteLayer.js`). Each one carries the label "Placeholder image, see CREDITS.md". Since the synthesis reads the pixels, the placeholders also change the sound of the sections where they appear.
 
 ## Climate data
 
-`public/data/climate-data.json` holds four annual series, up to 2025. The values were chosen and rounded for the sonification. They follow the trend of the datasets the app names as its sources without reproducing them, and some points differ from the current versions of those datasets. For research, download the original series.
+`public/data/climate-data.json` holds four series of values used for this composition, for selected years up to 2025, and the app interpolates between them. The values are artistic inputs. They follow the general trend of the reference datasets the app names, and some points differ substantially from published observations, including the direction of change in the last years of the temperature and sea-ice series. For research, use the original datasets.
 
-| Series | Points | From | Unit in the file | Source named in the app |
+| Series | Points | From | Unit in the file | Reference named in the app |
 |---|---|---|---|---|
 | Global temperature | 44 | 1950 | °C anomaly against 1951-1980 | [NASA GISS Surface Temperature Analysis](https://data.giss.nasa.gov/gistemp/) |
 | Atmospheric CO₂ | 34 | 1958 | ppm | [NOAA Global Monitoring Laboratory, Mauna Loa](https://gml.noaa.gov/ccgg/trends/) |
@@ -57,12 +66,19 @@ The placeholders are made by `scripts/generate-placeholders.py` with the colour 
 
 ## Texts
 
-The short texts that appear over the images come from `public/data/fallback-texts.json`, in Italian and English, and from the captions written in `src/modes/AutoPerformanceMode.js`.
+The short texts that appear over the images come from `public/data/fallback-texts.json`, in Italian and English, and from the captions written in `src/modes/AutoPerformanceMode.js`. They describe the places of the original images, also where this repository has a placeholder.
+
+## Third-party code
+
+- The 2D simplex noise in `src/visual/shaders/colorshift.glsl` and `src/visual/shaders/dissolve.glsl` comes from [webgl-noise](https://github.com/stegu/webgl-noise) by Ian McEwan, Ashima Arts, and Stefan Gustavson, MIT licence. The notice is in [NOTICE](NOTICE).
+- The film grain in `src/visual/shaders/grain.glsl` uses a sine-free hash after Dave Hoskins' "Hash without Sine".
+- The pink noise of the Sonification mode uses Paul Kellet's filter.
 
 ## Software and fonts
 
-- [three.js](https://threejs.org/), MIT licence, and [Vite](https://vite.dev/), MIT licence.
-- EB Garamond, DM Sans and JetBrains Mono, loaded at run time from Google Fonts under the SIL Open Font License. They are not part of this repository.
+- [three.js](https://threejs.org/) 0.166.1, MIT licence.
+- Build tools, [Vite](https://vite.dev/) 5.4.21, MIT licence, and Terser 5.46.0, BSD-2-Clause licence. `package-lock.json` records the versions and declared licences of all npm packages.
+- EB Garamond, DM Sans and JetBrains Mono, loaded at run time from Google Fonts under the SIL Open Font License 1.1. They are not part of this repository.
 
 ## References in the app
 
