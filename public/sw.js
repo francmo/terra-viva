@@ -1,7 +1,6 @@
 const CACHE_VERSION = 'terra-viva-v1.3.1';
 
 const STATIC_ASSETS = [
-  '/',
   '/index.html',
   '/info.html',
   '/manifest.json',
@@ -39,9 +38,14 @@ const STATIC_ASSETS = [
 // prende mai il controllo a metà di una performance.
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => {
+    caches.open(CACHE_VERSION).then(async (cache) => {
       console.log('[SW] Caching static assets');
-      return cache.addAll(STATIC_ASSETS);
+      await cache.addAll(STATIC_ASSETS);
+      // Script e fogli di stile hanno l'hash nel nome: si leggono dall'index
+      // appena salvato, così l'app è completa senza rete dalla prima visita.
+      const html = await (await cache.match('/index.html')).text();
+      const bundles = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
+      await cache.addAll(bundles);
     })
   );
 });
@@ -85,11 +89,11 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(
       caches.open(CACHE_VERSION).then((cache) =>
-        cache.match(event.request).then((cached) => {
+        cache.match(event.request, { ignoreVary: true }).then((cached) => {
           const fetched = fetch(event.request).then((response) => {
             if (response.ok) cache.put(event.request, response.clone());
             return response;
-          }).catch(() => cached);
+          }).catch(() => cached || Response.error());
           return cached || fetched;
         })
       )
@@ -97,21 +101,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // index.html / navigation: network-first (so cache-bust script always sees latest version)
+  // Pagine: network-first (così lo script di cache-bust vede sempre l'ultima
+  // versione). Ogni pagina ha la sua chiave, '/' e '/index.html' sono la stessa.
+  // Senza rete, una pagina mai vista ricade sull'app.
   const isNavigation = event.request.mode === 'navigate'
     || url.pathname === '/'
     || url.pathname === '/index.html';
   if (isNavigation) {
+    const pageKey = url.pathname === '/' ? '/index.html' : url.pathname;
     event.respondWith(
       fetch(event.request).then((response) => {
-        if (response.ok) {
+        const isHTML = (response.headers.get('content-type') || '').includes('text/html');
+        if (response.ok && isHTML) {
           const responseClone = response.clone();
           caches.open(CACHE_VERSION).then((cache) => {
-            cache.put('/index.html', responseClone);
+            cache.put(pageKey, responseClone);
           });
         }
         return response;
-      }).catch(() => caches.match('/index.html'))
+      }).catch(async () => (await caches.match(pageKey)) || caches.match('/index.html'))
     );
     return;
   }
@@ -122,18 +130,14 @@ self.addEventListener('fetch', (event) => {
       if (cached) return cached;
 
       return fetch(event.request).then((response) => {
-        if (response.ok && event.request.method === 'GET') {
+        if (response.status === 200 && event.request.method === 'GET') {
           const responseClone = response.clone();
           caches.open(CACHE_VERSION).then((cache) => {
             cache.put(event.request, responseClone);
           });
         }
         return response;
-      }).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
-      });
+      }).catch(() => Response.error());
     })
   );
 });

@@ -1065,6 +1065,17 @@ if ('serviceWorker' in navigator) {
     }
   };
 
+  // Prima visita: i caratteri arrivano prima che il service worker prenda il
+  // controllo. Si richiedono una volta, così restano disponibili senza rete.
+  if (!navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      performance.getEntriesByType('resource')
+        .map((e) => e.name)
+        .filter((url) => /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url))
+        .forEach((url) => fetch(url, { mode: 'cors' }).catch(() => {}));
+    }, { once: true });
+  }
+
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
       .then(reg => {
