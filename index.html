@@ -30,7 +30,7 @@
     // Il reload attende il completamento della pulizia (unregister e delete sono
     // asincroni: senza attesa il reload poteva partire con il vecchio SW ancora attivo).
     (function() {
-      var APP_VERSION = '1.3.1';
+      var APP_VERSION = '1.3.2';
       var storedVersion = localStorage.getItem('tv_version');
       if (storedVersion && storedVersion !== APP_VERSION) {
         console.log('[CacheBust] Version changed ' + storedVersion + ' → ' + APP_VERSION + ', clearing all caches');

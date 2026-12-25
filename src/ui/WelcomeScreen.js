@@ -82,7 +82,7 @@ export class WelcomeScreen {
         </div>
         <p class="welcome-screen__credits"><span>Francesco Mariano &middot; 2026</span></p>
         <button class="welcome-screen__docs-btn">Documentazione / Documentation</button>
-        <p class="welcome-screen__version">v1.3.1</p>
+        <p class="welcome-screen__version">v1.3.2</p>
       </div>
     `;
 
