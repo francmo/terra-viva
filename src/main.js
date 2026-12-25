@@ -1057,8 +1057,8 @@ if ('serviceWorker' in navigator) {
   };
 
   const onUpdateReady = (reg) => {
-    // Prima della scelta del modo non c'è nulla da interrompere
-    if (!app.state.get('mode')) {
+    // Alla schermata iniziale non c'è nulla da interrompere
+    if (document.querySelector('.welcome-screen')) {
       applyUpdate(reg);
     } else {
       showUpdateToast(() => applyUpdate(reg));

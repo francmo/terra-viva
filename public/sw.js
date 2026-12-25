@@ -32,6 +32,11 @@ const STATIC_ASSETS = [
   '/images/atmosphere/atmosphere-04.webp',
 ];
 
+// Si legge solo dalla cache di questa versione. Una cache precedente rimasta
+// per caso non può mescolare i suoi file a quelli nuovi.
+const fromCache = (request, options) =>
+  caches.open(CACHE_VERSION).then((cache) => cache.match(request, options));
+
 // Install: cache static assets.
 // NIENTE skipWaiting automatico: il nuovo SW resta in "waiting" finché la
 // pagina non lo autorizza (messaggio SKIP_WAITING). Così un aggiornamento non
@@ -119,7 +124,7 @@ self.addEventListener('fetch', (event) => {
           });
         }
         return response;
-      }).catch(async () => (await caches.match(pageKey)) || caches.match('/index.html'))
+      }).catch(async () => (await fromCache(pageKey)) || fromCache('/index.html'))
     );
     return;
   }
@@ -129,7 +134,7 @@ self.addEventListener('fetch', (event) => {
     // ignoreVary: gli script con crossorigin mandano Origin, la copia salvata
     // all'installazione no, e con un server che risponde Vary: Origin la
     // ricerca andrebbe a vuoto.
-    caches.match(event.request, { ignoreVary: true }).then((cached) => {
+    fromCache(event.request, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
 
       return fetch(event.request).then((response) => {
