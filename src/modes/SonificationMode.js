@@ -236,9 +236,8 @@ export class SonificationMode {
 
   _startDissolve() {
     const app = this._app;
-    app.satelliteLayer.switchToSet(this._imageSets[this._currentSetIndex]);
-    app._animateDissolve();
-    this._dissolveStarted = true;
+    app._dissolveTo(this._imageSets[this._currentSetIndex]);
+    this._dissolveStarted = true; // un solo cambio per passaggio, si riarma al ritorno a sinistra
 
     // Pre-analyze the NEXT texture immediately (don't wait for dissolve to finish)
     const nextTexture = app.satelliteLayer.getNextTexture();
@@ -246,12 +245,15 @@ export class SonificationMode {
       this._analyzer.analyze(nextTexture.image);
       console.log('[SonificationMode] Pre-analyzed next image');
     }
+  }
 
-    const onComplete = () => {
-      this._dissolveStarted = false;
-      this._eventBus.off('satellite:transitionComplete', onComplete);
-    };
-    this._eventBus.on('satellite:transitionComplete', onComplete);
+  /** Cambio manuale: nuovo set e passaggio da capo. */
+  _jumpToSet(step) {
+    const n = this._imageSets.length;
+    this._currentSetIndex = (this._currentSetIndex + step + n) % n;
+    this._startDissolve();
+    this._playheadX = 0;
+    this._dissolveStarted = false;
   }
 
   // ─── Terrain → audio character mapping ──────────────────
@@ -529,12 +531,8 @@ export class SonificationMode {
           this._app.showReturnConfirmation(); break;
         case ' ':
           e.preventDefault(); this._paused = !this._paused; break;
-        case 'ArrowRight':
-          this._currentSetIndex = (this._currentSetIndex + 1) % this._imageSets.length;
-          this._startDissolve(); this._playheadX = 0; break;
-        case 'ArrowLeft':
-          this._currentSetIndex = (this._currentSetIndex - 1 + this._imageSets.length) % this._imageSets.length;
-          this._startDissolve(); this._playheadX = 0; break;
+        case 'ArrowRight': this._jumpToSet(1); break;
+        case 'ArrowLeft': this._jumpToSet(-1); break;
         case 'ArrowUp':
           this._sweepDuration = Math.min(60, this._sweepDuration + 5); break;
         case 'ArrowDown':

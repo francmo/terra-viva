@@ -257,10 +257,10 @@ export class DataSonificationMode {
     this._elapsed += delta;
 
     // === EXTENDED ENDING: Earth's memory frequency ===
-    // Phase 1 (0-8s): fade out current 220Hz drone + noise
-    // Phase 2 (4-16s): fade in 55Hz "Earth memory" oscillator
-    // Phase 3 (16-24s): 55Hz alone, contemplative
-    // Phase 4 (24-30s): fade out 55Hz to silence
+    // Phase 1 (0-8s): fade out the mode's drone + noise
+    // Phase 2 (4-16s): fade in the "Earth memory" tones (62.64 and 125.28 Hz)
+    // Phase 3 (16-24s): the two tones alone, contemplative
+    // Phase 4 (24-30s): fade out to silence
     if (this._elapsed >= this._duration) {
       const endElapsed = this._elapsed - this._duration;
 
@@ -314,7 +314,7 @@ export class DataSonificationMode {
         this._iceGain.gain.setValueAtTime(this._iceGain.gain.value, now);
         this._iceGain.gain.linearRampToValueAtTime(0, now + 5);
 
-        // Phase 2: fade in 55 Hz memory (starts at 4s, peaks at 16s)
+        // Phase 2: fade in the memory tones (start at 4s, peak at 16s)
         this._memoryGain.gain.setValueAtTime(0, now + 4);
         this._memoryGain.gain.linearRampToValueAtTime(0.25, now + 16);
         this._memoryGain2.gain.setValueAtTime(0, now + 6);
@@ -338,7 +338,7 @@ export class DataSonificationMode {
 
       // Update display during coda
       if (this._overlay) {
-        // Year stays at 2025 but fades
+        // The last year shown stays on screen and fades
         const codaFade = Math.max(0, 1 - endElapsed / 10);
         this._overlay.style.opacity = String(codaFade);
 
@@ -540,7 +540,10 @@ export class DataSonificationMode {
         case 'Escape': case 'm': case 'M':
           this._app.showReturnConfirmation(); break;
         case ' ':
-          e.preventDefault(); this._paused = !this._paused; break;
+          e.preventDefault();
+          // La coda arriva in fondo da sola: una ripresa riaprirebbe gli strati già spenti
+          if (!this._ended) this._paused = !this._paused;
+          break;
       }
     };
     window.addEventListener('keydown', this._keyHandler);

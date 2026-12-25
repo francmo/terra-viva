@@ -189,7 +189,7 @@ export class ExplorationPanel {
     });
 
     // Listen for text overlay updates
-    this._eventBus.on('text:shown', (text) => {
+    this._offText = this._eventBus.on('text:shown', (text) => {
       const str = typeof text === 'string' ? text : text?.it || '';
       this._refs.text.textContent = str;
     });
@@ -298,6 +298,7 @@ export class ExplorationPanel {
   }
 
   dispose() {
+    this._offText?.();
     this._el?.remove();
     this._toggle?.remove();
     this._fullscreenBtn?.remove();

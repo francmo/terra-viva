@@ -408,6 +408,7 @@ export class AutoPerformanceMode {
 
     // Show farewell text after 2 seconds (while Earth is still fully visible)
     setTimeout(() => {
+      document.body.classList.remove('performance-mode', 'performance-mode--bilingual');
       if (app.textOverlay) {
         // Override text size for this special message
         app.textOverlay.show(
@@ -440,6 +441,9 @@ export class AutoPerformanceMode {
     if (this._backBtn) this._backBtn.remove();
     if (this._overlay) this._overlay.remove();
     for (const t of (this._textTimers || [])) clearTimeout(t);
-    document.body.classList.remove('performance-mode', 'performance-mode--bilingual');
+    // Nel finale la didascalia in corso tiene il suo formato (_startFinale)
+    if (!this._app._completionStarted) {
+      document.body.classList.remove('performance-mode', 'performance-mode--bilingual');
+    }
   }
 }
