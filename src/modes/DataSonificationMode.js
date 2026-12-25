@@ -89,7 +89,8 @@ export class DataSonificationMode {
 
     this._buildUI();
     this._setupKeyboard();
-    document.documentElement.requestFullscreen().catch(() => {});
+    // Safari su iPhone non ha lo schermo intero per le pagine
+    document.documentElement.requestFullscreen?.()?.catch(() => {});
 
     console.log('[DataSonificationMode] Initialized, 1950→2025 in 4 minutes');
   }

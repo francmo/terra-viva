@@ -96,7 +96,8 @@ export class SonificationMode {
     this._buildUI();
     this._climateHud = new ClimateHUD();
     this._setupKeyboard();
-    document.documentElement.requestFullscreen().catch(() => {});
+    // Safari su iPhone non ha lo schermo intero per le pagine
+    document.documentElement.requestFullscreen?.()?.catch(() => {});
   }
 
   // ─── Audio ──────────────────────────────────────────────

@@ -113,7 +113,8 @@ export class AutoPerformanceMode {
     const app = this._app;
 
     // Fullscreen
-    document.documentElement.requestFullscreen().catch(() => {});
+    // Safari su iPhone non ha lo schermo intero per le pagine
+    document.documentElement.requestFullscreen?.()?.catch(() => {});
     document.body.classList.add('performance-mode', 'performance-mode--bilingual');
 
     // Auto-play timeline
