@@ -114,7 +114,7 @@ export class AutoPerformanceMode {
 
     // Fullscreen
     document.documentElement.requestFullscreen().catch(() => {});
-    document.body.classList.add('performance-mode');
+    document.body.classList.add('performance-mode', 'performance-mode--bilingual');
 
     // Auto-play timeline
     app.timeline.play();
@@ -439,6 +439,6 @@ export class AutoPerformanceMode {
     if (this._backBtn) this._backBtn.remove();
     if (this._overlay) this._overlay.remove();
     for (const t of (this._textTimers || [])) clearTimeout(t);
-    document.body.classList.remove('performance-mode');
+    document.body.classList.remove('performance-mode', 'performance-mode--bilingual');
   }
 }

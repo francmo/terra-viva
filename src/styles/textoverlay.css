@@ -40,10 +40,15 @@
   line-height: 1.35;
 }
 
-/* Performance mode: only Italian, larger */
+/* Performance Live e Auto Performance: testo più grande.
+   In Live si legge solo l'italiano, in Auto Performance le due lingue. */
 .performance-mode .text-overlay__it {
   font-size: clamp(1.6rem, 3.5vw, 2.2rem);
 }
 .performance-mode .text-overlay__en {
   display: none;
+}
+.performance-mode--bilingual .text-overlay__en {
+  display: block;
+  font-size: clamp(1.25rem, 2.7vw, 1.75rem);
 }
