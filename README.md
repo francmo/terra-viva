@@ -20,7 +20,7 @@ The piece traces the Earth's climate history from 1950 to 2025 in five sections.
 | 4. Crisis | 60 s | 2020-2025 | Cities | Saturation |
 | 5. Listening | 45 s | 2025 | Atmosphere | Rarefaction, a final resonance |
 
-The texts over the images are short captions from a fixed set, in Italian and English in Explore and Auto Performance, in Italian in Performance Live.
+The texts over the images are short captions from a fixed set. Explore and Auto Performance show them in Italian and English, Performance Live in Italian only.
 
 ## Five modes
 
@@ -39,7 +39,7 @@ The texts over the images are short captions from a fixed set, in Italian and En
 
 **From the image.** A granular synthesiser reads the pixels around the listening point. Lightness sets the starting pitch of each grain (60 to 6000 Hz), which the section can then quantise and detune at random. Hue sets the position in the stereo field, the red channel the depth of frequency modulation, the green channel its ratio, the blue channel the length of the grain. Each section shapes the grains in its own way, long and harmonic in Equilibrium, short and dense in Crisis.
 
-**From the data.** The shared drone has eight partials, including a sub-octave. The global temperature anomaly moves its base frequency from 55 Hz (1950) up to 200 Hz (2024, the warmest year in the series) and then to 191 Hz (2025), and rising CO₂ brings more partials in. Arctic ice and sea level act on the level of the grains and on the reverb, together with the character of each section.
+**From the data.** The shared drone has eight partials, including a sub-octave. The global temperature anomaly moves its base frequency from 55 Hz (1950) up to about 200 Hz (2024, the warmest year in the series) and then to 191 Hz (2025), and rising CO₂ brings more partials in. Arctic ice and sea level act on the level of the grains and on the reverb, together with the character of each section.
 
 **From the Earth itself.** The Schumann resonances, natural electromagnetic resonances of the cavity between the Earth's surface and the ionosphere, give the slow vibrato rates of the shared drone, taken from the first four (7.83, 14.3, 20.8 and 27.3 Hz). In the final coda of Climate Data the 7.83 Hz fundamental is heard at 62.64 Hz, three octaves up.
 
@@ -69,9 +69,10 @@ To record video, you need a browser that can record a canvas as WebM. To use a M
 ## Known limits of version 1.3.2
 
 - In Sonification and Climate Data the shared 55 Hz drone and a faint granular layer remain audible in the background.
-- The lowpass filter of the shared drone stays at 800 Hz in every mode. The temperature mapping written for it in `src/audio/DataSonifier.js` never reaches it.
+- Temperature leaves the lowpass filter of the shared drone at its base of 800 Hz, because the command written for it in `src/audio/DataSonifier.js` is never sent. Only the filter's own slow LFO moves it and, in Performance Live, MIDI CC 74.
 - When a section changes, the climate mapping and the section character write to the same level and reverb controls, so in Acceleration and Crisis the grains and the reverb reach the section's values in 10 to about 70 seconds instead of five.
-- The vertex displacement of the image plane, also reached by keys Z and X, MIDI CC 4 and the wheel in Explore, leaves the picture unchanged, because the camera is orthographic.
+- Performance Live opens with the soft pulse of the Equilibrium section, which sounds until the performer starts a pattern of their own.
+- In Performance Live the Z and X keys and MIDI CC 4 control the vertex displacement of the image plane, in Explore the mouse wheel does. The orthographic camera makes this displacement invisible.
 - The climate series hold the years selected for the composition. For the other years the app interpolates, so the value on screen can differ from the published one, up to 1.2 million km² for the sea ice of 1996.
 
 ## Gemini, optional

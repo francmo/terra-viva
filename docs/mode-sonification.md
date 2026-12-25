@@ -106,7 +106,7 @@ The vertical playhead crosses the image from left to right in 30 seconds. Arrow 
 - When the playhead returns to the left edge the analyser reads the incoming image if the dissolve is still running, otherwise the image on screen, and the sound fades in over the first 5% of the sweep
 - With the default 30-second sweep the sequence runs as follows. At 24 seconds the dissolve from image A to image B starts and the sound, fading, reads B. At 30 seconds the playhead returns to the left edge and starts reading B from its first column. At 34 seconds the dissolve ends with B fully visible, and the sound keeps reading B until 54 seconds, when the analyser moves on to image C
 - This sequence concerns the noise and sine layers of the mode. The faint granular layer of the shared engine underneath (section 2.4) switches its source when each dissolve ends
-- With sweeps longer than 50 seconds the dissolve finishes before the sweep ends, and a second image change can start before the playhead returns to the left edge
+- With sweeps longer than 50 seconds the dissolve finishes before the sweep ends. Each sweep brings one image change, whatever its length and even after a pause
 
 ### 3.3 Image cycle
 The five image sets (ice, forests, oceans, cities, atmosphere) follow one another in sequence. The first image is the first of the ice set, and every later image is chosen at random within its set.

@@ -17,7 +17,7 @@ The other modes use complex, layered mappings. Here the data to sound relationsh
 
 ## 2. Data and sources
 
-The four series in `climate-data.json` hold published annual values for the years selected for the composition (sources and references in [CREDITS.md](../CREDITS.md)).
+The four series in `climate-data.json` hold one value a year for the years selected for the composition, taken or derived from the datasets named here (details and references in [CREDITS.md](../CREDITS.md)).
 
 | Variable | Source | Range in the file | Unit |
 |-----------|-------|---------------|-------|
@@ -75,7 +75,7 @@ CO₂ concentration drives two parameters.
 
 **Filtered noise** - a layer of pink noise through a bandpass filter. As CO₂ rises the centre frequency climbs from 200 to 2200 Hz, the filter widens (Q from 3 to 1) and the level grows from silence to 0.12. At 315 ppm the noise cannot be heard. At 427 ppm it becomes a constant presence, like an atmosphere charging up.
 
-Formulas, with `c = (co2 - 315) / 112`
+Formulas, with `c = (co2 - 315) / 112` limited to 0-1
 - Centre frequency - `200 + c × 2000` Hz
 - Q - `3 - c × 2`
 - Level - `c × 0.12`
@@ -84,7 +84,7 @@ Formulas, with `c = (co2 - 315) / 112`
 
 The mean Arctic sea-ice extent of each September, stored as `september_mean`, drives a layer of white noise through a highpass filter, a crystalline texture like crackling ice.
 
-- Mapping range - 7.05 M km² gives level 0.08 and a cutoff at 6000 Hz (bright shimmer), 3.0 M km² would give level 0 and a cutoff at 2000 Hz
+- Mapping range - 7.05 M km² and above gives level 0.08 and a cutoff at 6000 Hz (bright shimmer), 3.0 M km² would give level 0 and a cutoff at 2000 Hz
 - With the values in the file the layer starts at its full level (7.05 M km² until 1979), drops to 14% of it in 2012 (3.57 M km², the lowest value) and stands at 43% in 2025 (4.75 M km²)
 
 The mapping is direct. As the ice shrinks, the crystalline sound becomes quieter and its highpass cutoff falls, and the fading of the sound becomes the information.
@@ -100,7 +100,7 @@ The metaphor is literal. As the sea rises, the sound floods.
 
 ### 3.5 Shared engine underneath
 
-The main render loop keeps running in this mode with the timeline paused on its opening state. The shared drone engine therefore keeps sounding at its Equilibrium settings (55 Hz, dark filter) underneath the mode's own drone, together with a very faint granular layer. The pause (Space) fades out only the mode's own layers. Once the coda begins, its two tones and its completion timer run independently of the pause.
+The main render loop keeps running in this mode with the timeline paused on its opening state. The shared drone engine therefore keeps sounding at its Equilibrium settings (55 Hz, dark filter) underneath the mode's own drone, together with a very faint granular layer. The pause (Space) fades out only the mode's own layers.
 
 ---
 
@@ -157,9 +157,9 @@ The screen shows
 - **Overall progress bar** at the bottom of the panel
 - A discreet **✕** button in the upper left
 
-The image stays almost still (a minimal displacement and a slight breathing pan). The colour-shift intensity grows with temperature up to 0.3, while the shader's climate inputs keep their 1950 values, so the tint stays faint.
+The image stays almost still (a minimal displacement and a slight breathing pan). The colour-shift intensity grows with temperature, up to 0.26 with these data, while the shader's climate inputs keep their 1950 values, so the tint stays faint.
 
-Keys - **Space** pauses the data timeline and fades the mode's main layers out over 1.5 seconds or back in over 1 second (the shared drone, and during the coda its two tones and timer, carry on), **Esc or M** asks whether to return to the start screen.
+Keys - **Space** pauses the data timeline and fades the mode's main layers out over 1.5 seconds or back in over 1 second (the shared drone carries on). It has no effect during the coda, **Esc or M** asks whether to return to the start screen.
 
 ---
 
@@ -172,7 +172,7 @@ Keys - **Space** pauses the data timeline and fades the mode's main layers out o
 - the swings of the last five years (+1.01 °C in 2020, +0.85 °C in 2021, +1.28 °C in 2024, +1.19 °C in 2025)
 
 ### 6.2 The accelerating curve made audible
-The most significant feature of the climate data is its non-linearity. In the file the temperature anomaly rises by 0.80 °C between 2000 and 2025, against 0.56 °C over the previous fifty years. With the linear temperature to frequency mapping the average climb of the pitch is steeper in the final 25 years, with local falls as well as rises (from 173 Hz in 2020 down to 157 Hz in 2021, then up to 200 Hz in 2024, the warmest year of the series). Playback ends at 191 Hz, the value of 2025. The year display rounds down, so the last year it shows during data playback is 2024.
+The most significant feature of the climate data is its non-linearity. In the file the temperature anomaly rises by 0.80 °C between 2000 and 2025, against 0.56 °C over the previous fifty years. With the linear temperature to frequency mapping the average climb of the pitch is steeper in the final 25 years, with local falls as well as rises (from 173 Hz in 2020 down to 157 Hz in 2021, then up to 200 Hz in 2024, the warmest year of the series). The data-driven part of the piece ends on a target of 191 Hz, the value for 2025. The year display rounds down, so the last year it shows during data playback is 2024.
 
 ### 6.3 Absence as data
 The thinning sea-ice layer is an example of sonification by subtraction, where the information lies in the loss of sound. When listeners notice that the high shimmer of the first part has faded, they are perceiving the loss of the ice.

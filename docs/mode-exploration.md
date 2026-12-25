@@ -35,7 +35,7 @@ The sound comes from three real-time layers on separate buses, each with a slow 
 
 **ResonantDrones** - eight partials on the harmonic series of a base frequency (ratios 0.5, 1, 2, 3, 4, 5, 6 and 8, all sine waves except the third partial, a triangle). Every partial except the sub-octave has three unison voices detuned by ±4 cents and spread across the stereo field. Each partial has a slow microtonal vibrato (3 to 5 cents) and a slow amplitude breathing (12% depth, rates between 0.023 and 0.067 Hz). The vibrato rates come from the Schumann resonance frequencies (7.83, 14.3, 20.8 and 27.3 Hz) divided down to sub-audio values (0.0783, 0.0715, 0.0347 and 0.1092 Hz), assigned to the partials in turn with a small per-partial offset. The sum passes through a light tanh saturation and a lowpass filter whose cutoff breathes with its own 0.05 Hz LFO.
 
-The base frequency follows the global temperature anomaly, from 55 Hz (A1, -0.17 °C, 1950) to 200 Hz (+1.28 °C, 2024) and 191 Hz (+1.19 °C, 2025), on a scale that would reach 220 Hz (A3) at +1.48 °C. The lowpass cutoff stays at 800 Hz, breathing with its LFO. `DataSonifier.js` contains a mapping that would open it with temperature from 300 to 4000 Hz, and its event is never sent in this release.
+The base frequency follows the global temperature anomaly, from 55 Hz (A1, -0.17 °C, 1950) to 200 Hz (+1.28 °C, 2024) and 191 Hz (+1.19 °C, 2025), on a scale that would reach 220 Hz (A3) at +1.48 °C. These are target values, reached through four-second ramps. The base of the lowpass cutoff stays at 800 Hz, and its LFO moves it by 12% either way. `DataSonifier.js` contains a mapping that would open it with temperature from 300 to 4000 Hz, but its event is never sent in this release.
 
 **GranularSynth** - a granular synthesiser whose grains take their properties from the pixels of the satellite image around the scan point. Each grain is a pre-rendered AudioBuffer with its envelope built in and zero samples at both ends, so grains start and stop without clicks. The envelope shape moves from percussive (fast attack, quadratic decay) to a Hann window according to the section. The scan point follows the visitor's pointer, or the spiral auto-scan after a pause.
 
@@ -103,7 +103,7 @@ A short hint appears for 8 seconds on the first visit of the browser session. At
 
 ## 4. Data sources
 
-The four series in `public/data/climate-data.json` hold published annual values for the years selected for the composition (sources and references in [CREDITS.md](../CREDITS.md)). Values between the listed years are interpolated linearly.
+The four series in `public/data/climate-data.json` hold one value a year for the years selected for the composition, taken or derived from the datasets named here (details and references in [CREDITS.md](../CREDITS.md)). Values between the listed years are interpolated linearly.
 - **Temperature** - global anomaly against the 1951-1980 mean, NASA GISS (GISTEMP v4), from 1950
 - **CO₂** - annual mean concentration at Mauna Loa in ppm, NOAA GML, from 1959
 - **Arctic sea ice** - mean extent of each September, NSIDC Sea Ice Index v4, stored as `september_mean`, from 1979

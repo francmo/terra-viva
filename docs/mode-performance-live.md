@@ -1,7 +1,7 @@
 # Performance Live - technical and artistic notes
 
 **Mode** - live performance with mouse, touch and keyboard, plus an optional MIDI controller
-**Duration** - open, each section plays for its length and then holds until the next jump (see section 2)
+**Duration** - open, each section runs for its full duration and then holds until the next jump (see section 2)
 **Source files** - `src/modes/PerformanceMode.js`, `src/core/MIDIController.js`
 **Depends on** - Timeline, GranularSynth, ResonantDrones, DataSonifier, PulseLayer, ShaderProcessor, MIDIController, PerformanceHUD, ClimateHUD, VideoExporter
 
@@ -20,7 +20,7 @@ The satellite image fills the window with the slow Ken Burns movement of the cur
 | Aspect | Explore / Auto | Performance Live |
 |---------|-------------|------------------|
 | Timeline | Automatic (5 min) | Paused on section 1 at start, then one section at a time, on the performer's call |
-| Sections | Advance on their own | Chosen with keys 1-5 or MIDI notes 36-40. Each one plays for its length, then holds |
+| Sections | Advance on their own | Chosen with keys 1-5 or MIDI notes 36-40. Each one runs for its full duration, then holds |
 | Scan | Pointer and auto-spiral / pre-programmed trajectory | Pointer or touch position, or MIDI CC 1 and 2 |
 | Rhythm | One automatic pattern per section | Onsets from clicks and taps, four user patterns, adjustable tempo |
 | Interface | Panel / large climate panel | Performer HUD (H), climate panel, pointer ring, ✕ button |
@@ -28,7 +28,7 @@ The satellite image fills the window with the slow Ken Burns movement of the cur
 | Duration | Fixed 5 min | Open, until Esc |
 | Audio start | When the mode is chosen | When the mode is chosen |
 
-The timeline starts paused on Equilibrium. Selecting a different section (keys 1-5 or MIDI notes 36-40) moves to its start and sets it running, with its years, its climate values and its slow camera movement. At the end of its length the section holds its last state, and the next move belongs to the performer, another jump or the final fade with Esc. Selecting the current section again has no effect outside a transition, so key 1 and note 36 leave the timeline paused at the start.
+The timeline starts paused on Equilibrium. Selecting a different section (keys 1-5 or MIDI notes 36-40) moves to its start and sets it running, with its years, its climate values and its slow camera movement. Each section runs for its full duration, then holds its final state until the performer selects another section or presses Esc to fade out. A new jump during an image dissolve takes over its destination. Selecting the current section again has no effect outside a transition, so key 1 and note 36 leave the timeline paused at the start.
 
 ---
 
@@ -56,7 +56,7 @@ Each onset is rendered into a buffer with a raised-cosine attack, an exponential
 
 | Key | Action |
 |-------|--------|
-| 1-5 | Jump to another section, which plays for its length and then holds |
+| 1-5 | Jump to another section, which runs for its full duration and then holds |
 | A / S / D / F | Start or stop user pattern 1, 2, 3 or 4 |
 | Space | Play or stop the selected pattern |
 | Q / W | Tempo down or up by 4 BPM (range 40-140) |
@@ -72,7 +72,7 @@ Each onset is rendered into a buffer with a raised-cosine attack, an exponential
 | Esc | Start the final fade |
 | M | Ask whether to return to the start screen |
 
-The four user patterns run on a 16th-note grid. Pattern 1 is a steady sub pulse on each beat. Pattern 2 has sub hits on beats one and three, mid hits on beats two and four and high hits on the off-beats. Pattern 3 is a 12-step cycle of sub and mid hits. Pattern 4 is a syncopated figure with all three onset types.
+The four user patterns run on a 16th-note grid. Pattern 1 is a steady sub pulse on each beat. Pattern 2 has sub hits on beats one and three, mid hits on beats two and four and high hits on the off-beats. Pattern 3 is a 12-step cycle of sub and mid hits. Pattern 4 is a syncopated figure with all three onset types. When the mode opens, the soft sub pulse of the Equilibrium section is already running, and the first user pattern takes its place.
 
 ---
 
@@ -95,7 +95,7 @@ The mode listens to every MIDI input through the Web MIDI API, available in Chro
 
 The displacement moves the vertices along the depth axis of the orthographic camera, so it does not show as a deformation of the image.
 
-A control takes its parameter from the first message on. From then on the value set by the controller holds, across section changes too, until the control moves again or the mode closes. Before that the section and the climate values drive granular density, pitch spread, drone and granular levels and reverb.
+CC 3, 5, 7 and 11 override the automatic settings from their first message until the mode closes, across section changes too. CC 7 sets the output levels of the two synthesisers. The balance of their buses, which each section sets further down the chain, stays active. The pointer can move the scan position after CC 1 and 2, and keys Z and X the displacement after CC 4.
 
 ### 5.2 Note On - discrete triggers
 
@@ -118,9 +118,9 @@ Notes 36-40 follow the same rule as keys 1-5. The MIDI inputs are released when 
 
 ## 6. Performer HUD
 
-Shown in the upper left when the mode starts, hidden or shown with H. It shows
+Shown in the lower left when the mode starts, hidden or shown with H. It shows
 - current section, time within the section and section length, and a REC mark while recording
-- frame rate and the name of the connected MIDI devices
+- frame rate and the names of the connected MIDI devices
 - scan position, granular density and pitch spread
 - tempo, selected pattern and its state, rhythmic intensity
 
@@ -141,7 +141,7 @@ Shown in the upper left when the mode starts, hidden or shown with H. It shows
 ### 7.2 Technical notes for the stage
 - Use Chrome or another Chromium-based browser for Web MIDI
 - Test the MIDI controller before going on stage. Its name appears in the HUD as soon as the browser has permission to use it
-- Recording with R, up to the end of the final fade when it is still running, captures the canvas and the audio output as a WebM file. Page elements outside the canvas (HUD, climate panel, captions, pointer ring) are left out of the video
+- Press R to record the canvas and the audio output as a WebM file, and R again to stop. If the recording is still running when the piece ends, it continues through the final fade. Page elements outside the canvas (HUD, climate panel, captions, pointer ring) are left out of the video
 - In case of audio problems, B mutes and unmutes without stopping the image
 
 ---

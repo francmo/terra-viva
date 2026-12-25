@@ -55,7 +55,7 @@ The placeholders are made by `scripts/generate-placeholders.py` with the colour 
 
 ## Climate data
 
-`public/data/climate-data.json` holds four annual series for the years selected for the composition, copied from the sources below on 25 December 2026. The app interpolates linearly between the years in the file. Before the first year of a series it holds the first value, after the last year the last one. For research, use the original datasets. The values follow the terms of the datasets they come from.
+`public/data/climate-data.json` holds one value a year for the years selected for the composition, taken or derived from the datasets below, downloaded on 25 December 2026. Between those years the app interpolates linearly. Outside the years covered by a series it uses the nearest available value. For research, use the original datasets. The values follow the terms of the datasets they come from.
 
 | Series | Points | Years | Unit in the file | Source |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ The placeholders are made by `scripts/generate-placeholders.py` with the colour 
 | Arctic sea ice extent, September mean | 32 | 1979-2025 | million km² | NSIDC, Sea Ice Index v4, [N_09_extent_v4.0.csv](https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_09_extent_v4.0.csv) |
 | Global mean sea level, annual mean | 24 | 1993-2024 | mm above the 1993 mean | NOAA Laboratory for Satellite Altimetry (STAR), [slr_sla_gbl_free_ref_90.csv](https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_ref_90.csv) |
 
-The CO₂ series starts in 1959, the first full year of the Mauna Loa record. The sea-level values are the calendar-year means of all the reference altimeter missions, with seasonal signals removed and without glacial isostatic adjustment, minus the 1993 mean. The STAR file ends in February 2025, so the last full year is 2024 and the app keeps that value for 2025.
+The CO₂ series starts in 1959, the first full year of the Mauna Loa record. Its values up to April 1974 come from the Scripps Institution of Oceanography, and those from December 2022 to 4 July 2023 from the Maunakea Observatories, as the NOAA file explains. The sea-level values were computed for this work from the STAR file, seasonal signals removed and without glacial isostatic adjustment. Each one is the mean of all the observations of the reference altimeter missions in a calendar year, every observation with the same weight, minus the 1993 mean. The STAR file ends in February 2025, so the last full year is 2024 and the app keeps that value for 2025.
 
 References requested by the providers
 
