@@ -453,6 +453,11 @@ class TerraViva {
       this.shaderProcessor.mainUniforms.uDisplacementIntensity.value = displacementVal;
       this.shaderProcessor.mainUniforms.uColorShiftIntensity.value = colorShiftVal;
 
+      // Dissolvenza finale dentro il canvas, così entra anche nel video registrato
+      this.shaderProcessor.compositeUniforms.uFade.value = this._fadeStartTime
+        ? finalFade((performance.now() - this._fadeStartTime) / 8000)
+        : 1;
+
       // --- Ken Burns: slow zoom + pan per section ---
       this._updateKenBurns(elapsed);
 
@@ -714,11 +719,7 @@ class TerraViva {
       this.audioEngine._masterGain.gain.linearRampToValueAtTime(0, now + 8);
     }
 
-    // Visual fade out
-    const canvas = this.sceneManager.canvas;
-    canvas.style.transition = 'opacity 8s ease-out';
-    canvas.style.opacity = '0';
-
+    // Visual fade out (uFade nel render loop)
     this._fadeStartTime = performance.now();
 
     // Hide mode-specific UI

@@ -199,27 +199,15 @@ export class ExplorationMode {
     }
 
     // Reset timeline to beginning
-    app.timeline.goToSection(0);
-    app.timeline.play();
+    app.timeline.restart();
 
     this._recordStartTime = performance.now();
     this._videoExporter.startRecording();
 
+    // Il finale chiude la modalità, e dispose() lascia registrare la dissolvenza
     this._videoExporter.onStop(() => {
       this._panel?.setRecordingState(false, 0);
     });
-
-    // Auto-stop when composition completes
-    const checkComplete = () => {
-      if (!this._videoExporter.isRecording) return;
-      if (app._completionStarted) {
-        // Wait for fade out to finish before stopping
-        setTimeout(() => this._videoExporter.stopRecording(), 11000);
-        return;
-      }
-      requestAnimationFrame(checkComplete);
-    };
-    requestAnimationFrame(checkComplete);
   }
 
   /**
@@ -227,7 +215,7 @@ export class ExplorationMode {
    */
   update(elapsed, delta, character, displayData) {
     // Auto-scan
-    this._updateAutoScan(elapsed, delta, character);
+    this._updateAutoScan(character);
 
     // Apply slider override (after render loop has set character values)
     if (this._densityOverride !== null && this._app.granularSynth) {
@@ -249,11 +237,11 @@ export class ExplorationMode {
     }
   }
 
-  _updateAutoScan(elapsed, delta, character) {
+  _updateAutoScan(character) {
     const app = this._app;
     if (!app.granularSynth) return;
 
-    const idleTime = elapsed - this._lastInteractionTime;
+    const idleTime = performance.now() / 1000 - this._lastInteractionTime;
 
     if (idleTime > 5.0) {
       if (!this._isAutoScanning) {
@@ -272,7 +260,7 @@ export class ExplorationMode {
       window.removeEventListener('keydown', this._keyHandler);
     }
     if (this._interactionAbort) this._interactionAbort.abort();
-    if (this._videoExporter?.isRecording) this._videoExporter.stopRecording();
+    this._videoExporter?.close(this._app._completionStarted);
     this._panel?.dispose();
     this._infoOverlay?.dispose();
     if (this._climateHud) this._climateHud.dispose();

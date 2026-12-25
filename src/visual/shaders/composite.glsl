@@ -10,6 +10,7 @@ uniform float uBloomIntensity;
 uniform float uSaturation;
 uniform float uContrast;
 uniform vec2 uResolution;
+uniform float uFade;   // 1 = immagine piena, 0 = colore di fondo della pagina (#0a0a0f)
 
 varying vec2 vUv;
 
@@ -58,6 +59,9 @@ void main() {
     color.g += highlightMask * 0.01;
 
     color.rgb = clamp(color.rgb, 0.0, 1.0);
+
+    // --- Final fade to the page background ---
+    color.rgb = mix(vec3(10.0, 10.0, 15.0) / 255.0, color.rgb, uFade);
     color.a = 1.0;
 
     gl_FragColor = color;

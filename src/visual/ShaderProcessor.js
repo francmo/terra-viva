@@ -114,6 +114,7 @@ export class ShaderProcessor {
       uBloomIntensity: { value: 0.15 },
       uSaturation: { value: 0.95 },
       uContrast: { value: 1.05 },
+      uFade: { value: 1 },
       uResolution: { value: resolution.clone() },
     };
     this._compositeMaterial = new THREE.ShaderMaterial({
