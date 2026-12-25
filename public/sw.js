@@ -37,6 +37,16 @@ const STATIC_ASSETS = [
 const fromCache = (request, options) =>
   caches.open(CACHE_VERSION).then((cache) => cache.match(request, options));
 
+// Salva una copia e tiene vivo il worker fino a scrittura finita. Entrano solo
+// risposte complete: Cache Storage rifiuta le 206.
+const save = (event, key, response) => {
+  if (response.status !== 200) return;
+  const copy = response.clone();
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) => cache.put(key, copy)).catch(() => {})
+  );
+};
+
 // Install: cache static assets.
 // NIENTE skipWaiting automatico: il nuovo SW resta in "waiting" finché la
 // pagina non lo autorizza (messaggio SKIP_WAITING). Così un aggiornamento non
@@ -45,7 +55,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then(async (cache) => {
       console.log('[SW] Caching static assets');
-      await cache.addAll(STATIC_ASSETS);
+      // no-cache: i file senza hash si riconvalidano, mai una copia HTTP vecchia
+      await cache.addAll(STATIC_ASSETS.map((url) => new Request(url, { cache: 'no-cache' })));
       // Script e fogli di stile hanno l'hash nel nome: si leggono dall'index
       // appena salvato, così l'app è completa senza rete dalla prima visita.
       const html = await (await cache.match('/index.html')).text();
@@ -75,14 +86,16 @@ self.addEventListener('activate', (event) => {
             return caches.delete(key);
           })
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 // Fetch strategy
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
+
+  // Solo GET intere: il video chiede intervalli (Range) e passa dalla rete
+  if (event.request.method !== 'GET' || event.request.headers.has('range')) return;
 
   // Gemini API: network-only (generative, non cacheable)
   if (url.hostname === 'generativelanguage.googleapis.com') {
@@ -93,38 +106,30 @@ self.addEventListener('fetch', (event) => {
   // Google Fonts: stale-while-revalidate
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(
-      caches.open(CACHE_VERSION).then((cache) =>
-        cache.match(event.request, { ignoreVary: true }).then((cached) => {
-          const fetched = fetch(event.request).then((response) => {
-            if (response.ok) cache.put(event.request, response.clone());
-            return response;
-          }).catch(() => cached || Response.error());
-          return cached || fetched;
-        })
-      )
+      fromCache(event.request, { ignoreVary: true }).then((cached) => {
+        const fetched = fetch(event.request).then((response) => {
+          save(event, event.request, response);
+          return response;
+        }).catch(() => cached || Response.error());
+        event.waitUntil(fetched);
+        return cached || fetched;
+      })
     );
     return;
   }
 
   // Pagine: network-first (così lo script di cache-bust vede sempre l'ultima
-  // versione). Ogni pagina ha la sua chiave, '/' e '/index.html' sono la stessa.
-  // Senza rete, una pagina mai vista ricade sull'app.
-  const isNavigation = event.request.mode === 'navigate'
-    || url.pathname === '/'
-    || url.pathname === '/index.html';
+  // versione). Senza rete si legge la copia salvata all'installazione, ogni
+  // pagina sotto il suo indirizzo ('/' e '/index.html' sono la stessa). Le
+  // visite online non la riscrivono, così l'index in cache e i suoi script
+  // restano della stessa versione. Un indirizzo sconosciuto ricade sull'app.
+  const isNavigation = url.origin === self.location.origin
+    && (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html');
   if (isNavigation) {
     const pageKey = url.pathname === '/' ? '/index.html' : url.pathname;
     event.respondWith(
-      fetch(event.request).then((response) => {
-        const isHTML = (response.headers.get('content-type') || '').includes('text/html');
-        if (response.ok && isHTML) {
-          const responseClone = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => {
-            cache.put(pageKey, responseClone);
-          });
-        }
-        return response;
-      }).catch(async () => (await fromCache(pageKey)) || fromCache('/index.html'))
+      fetch(event.request)
+        .catch(async () => (await fromCache(pageKey)) || fromCache('/index.html'))
     );
     return;
   }
@@ -138,12 +143,7 @@ self.addEventListener('fetch', (event) => {
       if (cached) return cached;
 
       return fetch(event.request).then((response) => {
-        if (response.status === 200 && event.request.method === 'GET') {
-          const responseClone = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
+        save(event, event.request, response);
         return response;
       }).catch(() => Response.error());
     })
