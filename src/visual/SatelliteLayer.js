@@ -326,12 +326,15 @@ export class SatelliteLayer {
     }
 
     const texture = set[index % set.length];
-    if (texture && texture !== this._currentTexture) {
-      this._nextTexture = texture;
-      this._currentSetName = setName;
-      this._currentSetIndex = index;
-      this._eventBus.emit('satellite:transitionStart', { setName });
+    if (!texture) return;
+    this._currentSetName = setName;
+    this._currentSetIndex = index;
+    if (texture === this._currentTexture) {
+      this._nextTexture = null; // già a schermo: cade anche una destinazione precedente
+      return;
     }
+    this._nextTexture = texture;
+    this._eventBus.emit('satellite:transitionStart', { setName });
   }
 
   /**

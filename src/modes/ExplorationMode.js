@@ -204,6 +204,8 @@ export class ExplorationMode {
 
     // Dal primo istante dell'opera, a stato d'apertura raggiunto
     this._recordPending = true;
+    this._stopAutoScan();
+    this._lastInteractionTime = performance.now() / 1000;
     const ready = await app.restartComposition();
     this._recordPending = false;
     if (!ready) return;

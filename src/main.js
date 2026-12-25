@@ -814,7 +814,21 @@ class TerraViva {
     this._confirmOverlay.style.opacity = '0';
     const el = this._confirmOverlay;
     this._confirmOverlay = null;
+    el.style.pointerEvents = 'none';
+    el.querySelectorAll('button').forEach((b) => { b.disabled = true; });
     setTimeout(() => el.remove(), 400);
+  }
+
+  /** Toglie la didascalia in corso, a schermo e nel pannello di Esplora. */
+  _clearCaption() {
+    const overlay = this.textOverlay;
+    if (!overlay) return;
+    clearTimeout(overlay._hideTimeout);
+    clearTimeout(overlay._removeTimeout);
+    overlay._currentElement?.remove();
+    overlay._currentElement = null;
+    overlay._isShowing = false;
+    this.eventBus.emit('text:shown', '');
   }
 
   /** Prima immagine dell'opera, subito e senza dissolvenza. */
@@ -829,7 +843,8 @@ class TerraViva {
   }
 
   /**
-   * Suoni allo stato d'apertura (1950), con rampe di mezzo secondo.
+   * Suoni allo stato d'apertura (1950), con rampe di mezzo secondo, o subito
+   * se l'audio è sospeso (silenziato), perché lì le rampe resterebbero ferme.
    * La cache del DataSonifier riceve i valori del drone appena impostati: se
    * restasse vuota, il primo fotogramma sostituirebbe queste rampe con le sue
    * da 4 secondi e l'esecuzione dopo ripartirebbe con un glissando.
@@ -838,9 +853,10 @@ class TerraViva {
     this.pulseLayer?.setPattern(null);
     this.pulseLayer?.setIntensity(0.6);
 
-    this.resonantDrones?.setBaseFrequency(CONFIG.DRONE_BASE_FREQ_MIN, 0.5);
-    this.resonantDrones?.setActiveHarmonics(2, 0.5);
-    this.resonantDrones?.setFilterCutoff(800, 0.5);
+    const ramp = this.audioEngine?.context?.state === 'running' ? 0.5 : 0;
+    this.resonantDrones?.setBaseFrequency(CONFIG.DRONE_BASE_FREQ_MIN, ramp);
+    this.resonantDrones?.setActiveHarmonics(2, ramp);
+    this.resonantDrones?.setFilterCutoff(800, ramp);
     if (this.dataSonifier) {
       const last = this.dataSonifier._lastValues;
       for (const k of Object.keys(last)) last[k] = -1;
@@ -861,17 +877,20 @@ class TerraViva {
   /**
    * Riporta l'opera al primo istante, per una registrazione intera. La
    * timeline riparte quando i suoni sono arrivati allo stato d'apertura.
-   * @returns {Promise<boolean>} false se nel frattempo si è usciti
+   * @returns {Promise<boolean>} false se nel frattempo si è usciti o si è scelto
+   *   un altro punto dell'opera
    */
   async restartComposition() {
     const mode = this._modeController;
     this.timeline.reset();
+    this._clearCaption();
     this._showFirstImage();
     this._resetSound();
     this.spatialMixer.applySectionMix(0, 0.5);
 
     await new Promise((r) => setTimeout(r, 600));
     if (this._resetting || this._modeController !== mode) return false;
+    if (this.timeline.isPlaying || this.timeline.currentTime > 0) return false;
 
     this._applyPulsePattern(0);
     this.textScheduler.reset(this.sceneManager.clock.elapsedTime);
@@ -928,16 +947,7 @@ class TerraViva {
     // Remove credits overlay and any lingering overlays
     document.querySelectorAll('[style*="z-index: 100"]').forEach(el => el.remove());
 
-    // Clear text overlay
-    if (this.textOverlay) {
-      if (this.textOverlay._hideTimeout) clearTimeout(this.textOverlay._hideTimeout);
-      if (this.textOverlay._removeTimeout) clearTimeout(this.textOverlay._removeTimeout);
-      if (this.textOverlay._currentElement) {
-        this.textOverlay._currentElement.remove();
-        this.textOverlay._currentElement = null;
-      }
-      this.textOverlay._isShowing = false;
-    }
+    this._clearCaption();
 
     // Wait for audio fade
     await new Promise(r => setTimeout(r, 1100));

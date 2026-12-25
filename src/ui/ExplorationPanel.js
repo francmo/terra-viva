@@ -78,7 +78,7 @@ export class ExplorationPanel {
     this._fullscreenBtn.textContent = '⛶';
     this._fullscreenBtn.setAttribute('aria-label', 'Fullscreen');
     // Safari su iPhone non ha lo schermo intero per le pagine
-    if (!document.documentElement.requestFullscreen) this._fullscreenBtn.hidden = true;
+    if (!document.documentElement.requestFullscreen) this._fullscreenBtn.style.display = 'none';
     document.body.appendChild(this._fullscreenBtn);
 
     // --- Help button: real <a> link (anchor clicks are never popup-blocked,
@@ -137,7 +137,7 @@ export class ExplorationPanel {
     // Fullscreen
     this._fullscreenBtn.addEventListener('click', () => {
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen()?.catch(() => {});
+        document.documentElement.requestFullscreen?.()?.catch(() => {});
       } else {
         document.exitFullscreen().catch(() => {});
       }
