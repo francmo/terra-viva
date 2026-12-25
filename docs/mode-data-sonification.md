@@ -17,16 +17,16 @@ The other modes use complex, layered mappings. Here the data to sound relationsh
 
 ## 2. Data and sources
 
-The four series in `climate-data.json` hold values adapted for the composition. They follow the general trend of the reference datasets and can differ substantially from published observations (see [CREDITS.md](../CREDITS.md)). The file names Copernicus C3S, NASA GISS, NOAA and NSIDC as sources.
+The four series in `climate-data.json` hold published annual values for the years selected for the composition (sources and references in [CREDITS.md](../CREDITS.md)).
 
-| Variable | Reference series | Range in the file | Unit |
+| Variable | Source | Range in the file | Unit |
 |-----------|-------|---------------|-------|
-| Temperature anomaly | NASA GISS | -0.17 °C (1950) to +1.48 °C (2025) | °C against the 1951-1980 mean |
-| Atmospheric CO₂ | NOAA | 315.71 ppm (1958) to 427 ppm (2025) | parts per million |
-| Arctic sea ice (September) | NSIDC, values specific to the composition | 7.0 M km² (1979) to 3.7 M km² (2025), lowest value 3.41 M km² (2012) | million km² |
-| Sea level | Copernicus | 0 mm (1993) to +110 mm (2025) | mm above the 1993 baseline |
+| Temperature anomaly | NASA GISS, GISTEMP v4 | -0.17 °C (1950) to +1.19 °C (2025), highest value +1.28 °C (2024) | °C against the 1951-1980 mean |
+| Atmospheric CO₂ | NOAA GML, Mauna Loa | 315.98 ppm (1959) to 427.35 ppm (2025) | parts per million |
+| Arctic sea ice, September mean | NSIDC, Sea Ice Index v4 | 7.05 M km² (1979) to 4.75 M km² (2025), lowest value 3.57 M km² (2012) | million km² |
+| Sea level | NOAA STAR | 0 mm (1993) to +101.3 mm (2024) | mm above the 1993 mean |
 
-Values between the listed years are interpolated linearly. Before the first year of a series the first value holds (CO₂ before 1958, sea ice before 1979, sea level before 1993). In the work one year lasts about 3.2 seconds.
+Values between the listed years are interpolated linearly. Before the first year of a series the first value holds (CO₂ before 1959, sea ice before 1979, sea level before 1993), and the 2024 sea level holds for 2025. In the work one year lasts about 3.2 seconds.
 
 ---
 
@@ -46,23 +46,26 @@ Formula - `freq = 55 + ((temp + 0.17) / 1.65) × 165`, limited to 55-220 Hz
 | 1980 | +0.26 °C | 98 Hz | 589 Hz |
 | 2000 | +0.39 °C | 111 Hz | 723 Hz |
 | 2016 | +1.01 °C | 173 Hz | 1913 Hz |
-| 2020 | +1.02 °C | 174 Hz | 1943 Hz |
-| 2025 | +1.48 °C | 220 Hz (A3) | 4000 Hz |
+| 2021 | +0.85 °C | 157 Hz | 1488 Hz |
+| 2024 | +1.28 °C | 200 Hz | 2922 Hz |
+| 2025 | +1.19 °C | 191 Hz | 2537 Hz |
+
+The top of the scale, 220 Hz (A3) and 4000 Hz, corresponds to +1.48 °C.
 
 Drone make-up
 
-| Oscillator | Ratio | Waveform | Level | At 55 Hz | At 220 Hz |
+| Oscillator | Ratio | Waveform | Level | At 55 Hz | At 200 Hz |
 |-------------|----------|-------------|---------------|---------|----------|
-| Fundamental | 1:1 | sine | 0.25 (-12 dB) | 55 Hz | 220 Hz |
-| 2nd harmonic | 2:1 | sine | 0.15 (-16.5 dB) | 110 Hz | 440 Hz |
-| 3rd harmonic | 3:1 | triangle | 0.02 to 0.12, with CO₂ | 165 Hz | 660 Hz |
-| 5th harmonic | 5:1 | sine | 0 to 0.06, with CO₂ | 275 Hz | 1100 Hz |
+| Fundamental | 1:1 | sine | 0.25 (-12 dB) | 55 Hz | 200 Hz |
+| 2nd harmonic | 2:1 | sine | 0.15 (-16.5 dB) | 110 Hz | 400 Hz |
+| 3rd harmonic | 3:1 | triangle | 0.02 to 0.12, with CO₂ | 165 Hz | 600 Hz |
+| 5th harmonic | 5:1 | sine | 0 to 0.06, with CO₂ | 275 Hz | 1000 Hz |
 
 Each oscillator has its own vibrato LFO at a random rate between 0.03 and 0.11 Hz, with a depth of ±0.3% of its frequency (about ±5 cents), for organic beating.
 
 Temperature also drives the drone's lowpass filter on an exponential curve.
 - -0.17 °C - cutoff 300 Hz (dark, muffled sound)
-- +1.48 °C - cutoff 4000 Hz (bright, exposed sound)
+- +1.28 °C (2024) - cutoff 2922 Hz (bright, exposed sound)
 
 ### 3.2 CO₂ - harmonic density and noise
 
@@ -79,10 +82,10 @@ Formulas, with `c = (co2 - 315) / 112`
 
 ### 3.3 Arctic sea ice - high-frequency texture
 
-The app's Arctic sea-ice series, stored as `september_minimum`, drives a layer of white noise through a highpass filter, a crystalline texture like crackling ice. Its values are artistic inputs specific to the composition (see [CREDITS.md](../CREDITS.md)).
+The mean Arctic sea-ice extent of each September, stored as `september_mean`, drives a layer of white noise through a highpass filter, a crystalline texture like crackling ice.
 
 - Mapping range - 7.05 M km² gives level 0.08 and a cutoff at 6000 Hz (bright shimmer), 3.0 M km² would give level 0 and a cutoff at 2000 Hz
-- With the values in the file the layer starts close to its full level (7.0 M km² until 1979) and in 2025 (3.7 M km²) it is down to less than a fifth of it
+- With the values in the file the layer starts at its full level (7.05 M km² until 1979), drops to 14% of it in 2012 (3.57 M km², the lowest value) and stands at 43% in 2025 (4.75 M km²)
 
 The mapping is direct. As the ice shrinks, the crystalline sound becomes quieter and its highpass cutoff falls, and the fading of the sound becomes the information.
 
@@ -91,7 +94,7 @@ The mapping is direct. As the ice shrinks, the crystalline sound becomes quieter
 Sea level drives the reverb send of the whole mode.
 
 - 0 mm (1993 baseline and earlier) - reverb send 0.15 (defined sound)
-- +110 mm (2025) - reverb send 0.65 (submerged, blurred sound)
+- +101.3 mm (2024 and 2025) - reverb send 0.61 (submerged, blurred sound)
 
 The metaphor is literal. As the sea rises, the sound floods.
 
@@ -119,7 +122,7 @@ Credits      about 11 s after the final fade begins
 
 62.64 Hz is three octaves above the 7.83 Hz Schumann resonance, the natural electromagnetic resonance of the Earth-ionosphere cavity, excited by lightning around the globe (about 50 strikes per second). The 62.64 Hz tone carries a very slow vibrato (7.83 / 200 = 0.039 Hz, ±0.8 Hz). The second tone sits an octave higher, at 125.28 Hz (7.83 × 16).
 
-The return to this low frequency after 4 minutes of ascent towards 220 Hz creates a strong perceptual contrast. During the coda the label "7,83 Hz" appears in the centre of the screen with two lines in Italian naming the Schumann resonance as the natural electromagnetic frequency of the Earth. The shared final fade begins 32 seconds after the coda starts, and the credits appear about 11 seconds later.
+The return to this low frequency after 4 minutes of ascent, up to 200 Hz, creates a strong perceptual contrast. During the coda the label "7,83 Hz" appears in the centre of the screen with two lines in Italian naming the Schumann resonance as the natural electromagnetic frequency of the Earth. The shared final fade begins 32 seconds after the coda starts, and the credits appear about 11 seconds later.
 
 ### 4.1 The Schumann resonance in this mode
 
@@ -158,8 +161,6 @@ The image stays almost still (a minimal displacement and a slight breathing pan)
 
 Keys - **Space** pauses the data timeline and fades the mode's main layers out over 1.5 seconds or back in over 1 second (the shared drone, and during the coda its two tones and timer, carry on), **Esc or M** asks whether to return to the start screen.
 
-Known limit - the 32-second completion timer of the coda stays active after leaving the mode. After leaving during the coda, reload the page before starting another mode, otherwise the old timer can start the final fade and the credits in the middle of the new run.
-
 ---
 
 ## 6. Time and perception
@@ -168,10 +169,10 @@ Known limit - the 32-second completion timer of the coda stays active after leav
 75 years compressed into 240 seconds give about 3.2 seconds per year. This is enough to perceive
 - the slow stability of 1950-1980 (small variations, the sound changes little)
 - the acceleration after 2000 (faster variations, the pitch clearly climbs)
-- the jump of the last five years (in the file the anomaly goes from +1.02 °C in 2020 to +1.48 °C in 2025)
+- the swings of the last five years (+1.01 °C in 2020, +0.85 °C in 2021, +1.28 °C in 2024, +1.19 °C in 2025)
 
 ### 6.2 The accelerating curve made audible
-The most significant feature of the climate data is its non-linearity. In the file the temperature anomaly rises by 1.09 °C between 2000 and 2025, against 0.56 °C over the previous fifty years. With the linear temperature to frequency mapping the average climb of the pitch is steeper in the final 25 years, with local falls as well as rises (from 174 Hz in 2020 down to 157 Hz in 2021, then up again). The pitch approaches 220 Hz as playback nears the 2025 endpoint. The year display rounds down, so the last year it shows during data playback is 2024.
+The most significant feature of the climate data is its non-linearity. In the file the temperature anomaly rises by 0.80 °C between 2000 and 2025, against 0.56 °C over the previous fifty years. With the linear temperature to frequency mapping the average climb of the pitch is steeper in the final 25 years, with local falls as well as rises (from 173 Hz in 2020 down to 157 Hz in 2021, then up to 200 Hz in 2024, the warmest year of the series). Playback ends at 191 Hz, the value of 2025. The year display rounds down, so the last year it shows during data playback is 2024.
 
 ### 6.3 Absence as data
 The thinning sea-ice layer is an example of sonification by subtraction, where the information lies in the loss of sound. When listeners notice that the high shimmer of the first part has faded, they are perceiving the loss of the ice.

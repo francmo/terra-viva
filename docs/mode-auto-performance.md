@@ -23,7 +23,7 @@ The work runs full screen with the same five-section structure as Explore (300 s
 | Interface | Side panel, density slider, section dots, climate panel | Large climate panel (lower left) and a discreet ✕ button |
 | Granular scan | Pointer, plus a spiral auto-scan after a pause | Pre-programmed trajectory for each section |
 | Images | First ice image, then chosen at random within each section's set | Programmed sequence, two images per section |
-| Captions | Fixed texts from `fallback-texts.json`, at a rate set by each section | Ten fixed captions written into the mode, two per section, shown in Italian |
+| Captions | Fixed texts from `fallback-texts.json`, at a rate set by each section | Ten fixed captions written into the mode, two per section, shown in Italian and English |
 | Full screen | Optional (button) | Requested automatically |
 | Interaction | Mouse, touch, keyboard | Keys 1-5, M, Esc and the ✕ button |
 
@@ -31,7 +31,7 @@ The work runs full screen with the same five-section structure as Explore (300 s
 
 ## 3. Scan trajectories
 
-Each section has its own trajectory, matched to the character of the section. The trajectories are deterministic functions of time and section progress, and they assume a fresh start. After an Explore run that ended with the spiral auto-scan active, the granular synthesiser can keep sampling along the spiral, so reload the page before an Auto Performance that follows Explore. The scan point follows the target with smoothing (5% of the distance per frame) and stays within 0.05-0.95 of the image on both axes.
+Each section has its own trajectory, matched to the character of the section. The trajectories are deterministic functions of time and section progress. The scan point follows the target with smoothing (5% of the distance per frame) and stays within 0.05-0.95 of the image on both axes.
 
 ### 3.1 Equilibrium (0:00-1:00) - slow spiral
 The scan point starts near the centre and widens slowly in an elliptical spiral across the ice image.
@@ -80,13 +80,13 @@ Each section has two programmed images from its set. The transition to the secon
 
 Every image change uses the same 10-second dissolve animation. The first image is fixed. At the four later section boundaries the change starts 2 seconds before the boundary with the transition shared by all modes, which picks a random image of the new set, possibly the scheduled one. At the boundary the scheduled image replaces it as the target of the dissolve already in progress.
 
-Each scheduled image has a caption stored in Italian and English. During playback the screen shows the Italian text, because the mode's `performance-mode` class hides the English line (`src/styles/textoverlay.css`). The captions refer to the scenes of the original images, even when a placeholder is displayed. The first caption of a section appears 6 seconds after the section starts and the second 6 seconds after the second image change begins, 4 seconds before the granular source switches. Each caption fades in over 2 seconds, stays for 10 seconds and fades out over 2 seconds. The automatic text scheduler used by the other modes is switched off in this mode.
+Each scheduled image has a caption stored in Italian and English. During playback the screen shows both, the Italian text above the English one. On screens narrower than 1250 pixels the captions move beside the climate panel, or to the top on a phone held upright (`src/styles/textoverlay.css`). The captions refer to the scenes of the original images, even when a placeholder is displayed. The first caption of a section appears 6 seconds after the section starts and the second 6 seconds after the second image change begins, 4 seconds before the granular source switches. Each caption fades in over 2 seconds, stays for 10 seconds and fades out over 2 seconds. The automatic text scheduler used by the other modes is switched off in this mode.
 
 ---
 
 ## 5. Sound
 
-The sound engine is the same as in Explore. The resonant drones follow the temperature and CO₂ values, the granular synthesiser reads the pixels under the scan point, and the rhythmic pulse layer plays one pattern per section (48, 72, 84, 100 and 40 BPM). The per-section parameters (granular density, grain shape, pitch spread, drone level, reverb, pulse level) change with a 5-second easeInOutCubic crossfade at each section boundary.
+The sound engine is the same as in Explore. The resonant drones follow the temperature and CO₂ values, the granular synthesiser reads the pixels under the scan point, and the rhythmic pulse layer plays one pattern per section (48, 72, 84, 100 and 40 BPM). The per-section parameters (granular density, grain shape, pitch spread, drone level, reverb, pulse level) change with a 5-second easeInOutCubic crossfade at each section boundary. In Acceleration and Crisis the granular level and the reverb arrive later than the crossfade (see the notes on [Explore](mode-exploration.md), section 2.2).
 
 ---
 
@@ -124,7 +124,6 @@ At 5:00 the composition ends. Audio and image fade out over 8 seconds, the clima
 
 - Full-screen projection in concerts and screenings
 - Exhibitions, with a restart by click after each run (the mode does not loop on its own)
-- For a screening that follows an Explore run, reload the page first
 
 ---
 

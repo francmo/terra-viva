@@ -55,14 +55,24 @@ The placeholders are made by `scripts/generate-placeholders.py` with the colour 
 
 ## Climate data
 
-`public/data/climate-data.json` holds four series of values used for this composition, for selected years up to 2025, and the app interpolates between them. The values are artistic inputs. Compared with NASA GISTEMP v4, the NOAA Mauna Loa annual means, the NSIDC Sea Ice Index v4 and the NOAA satellite altimetry record, they follow the general trend, and some points differ substantially from published observations, including the direction of change in the last years of the temperature and sea-ice series. For research, use the original datasets. The values follow the terms of the datasets they come from.
+`public/data/climate-data.json` holds four annual series for the years selected for the composition, copied from the sources below on 25 December 2026. The app interpolates linearly between the years in the file. Before the first year of a series it holds the first value, after the last year the last one. For research, use the original datasets. The values follow the terms of the datasets they come from.
 
-| Series | Points | From | Unit in the file | Reference named in the app |
+| Series | Points | Years | Unit in the file | Source |
 |---|---|---|---|---|
-| Global temperature | 44 | 1950 | °C anomaly against 1951-1980 | [NASA GISS Surface Temperature Analysis](https://data.giss.nasa.gov/gistemp/) |
-| Atmospheric CO₂ | 34 | 1958 | ppm | [NOAA Global Monitoring Laboratory, Mauna Loa](https://gml.noaa.gov/ccgg/trends/) |
-| Arctic sea ice, September | 32 | 1979 | million km² | [NSIDC Sea Ice Index](https://nsidc.org/data/g02135) |
-| Global mean sea level | 25 | 1993 | mm above 1993 | [Copernicus Marine Service](https://marine.copernicus.eu/) |
+| Global temperature, January-December mean | 44 | 1950-2025 | °C anomaly against 1951-1980 | NASA GISS, GISTEMP v4, [GLB.Ts+dSST.csv](https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv) |
+| Atmospheric CO₂, annual mean | 34 | 1959-2025 | ppm | NOAA Global Monitoring Laboratory, Mauna Loa, [co2_annmean_mlo.csv](https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.csv) |
+| Arctic sea ice extent, September mean | 32 | 1979-2025 | million km² | NSIDC, Sea Ice Index v4, [N_09_extent_v4.0.csv](https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_09_extent_v4.0.csv) |
+| Global mean sea level, annual mean | 24 | 1993-2024 | mm above the 1993 mean | NOAA Laboratory for Satellite Altimetry (STAR), [slr_sla_gbl_free_ref_90.csv](https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_ref_90.csv) |
+
+The CO₂ series starts in 1959, the first full year of the Mauna Loa record. The sea-level values are the calendar-year means of all the reference altimeter missions, with seasonal signals removed and without glacial isostatic adjustment, minus the 1993 mean. The STAR file ends in February 2025, so the last full year is 2024 and the app keeps that value for 2025.
+
+References requested by the providers
+
+- GISTEMP Team, 2026: GISS Surface Temperature Analysis (GISTEMP), version 4. NASA Goddard Institute for Space Studies. Dataset accessed 2026-12-25 at https://data.giss.nasa.gov/gistemp/.
+- Lenssen, N., G.A. Schmidt, M. Hendrickson, P. Jacobs, M. Menne, and R. Ruedy, 2024: A GISTEMPv4 observational uncertainty ensemble. *J. Geophys. Res. Atmos.*, 129, no. 17, e2023JD040179, https://doi.org/10.1029/2023JD040179
+- Dr. Xin Lan, NOAA/GML (https://gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (https://scrippsco2.ucsd.edu/).
+- Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index (G02135, Version 4). Boulder, Colorado USA. National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50. September monthly extent, Northern Hemisphere, accessed 2026-12-25.
+- Altimetry data are provided by NOAA Laboratory for Satellite Altimetry.
 
 ## Texts
 

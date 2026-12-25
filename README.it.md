@@ -20,7 +20,7 @@ Il brano ripercorre la storia climatica della Terra dal 1950 al 2025 in cinque s
 | 4. Crisi | 60 s | 2020-2025 | Città | Saturazione |
 | 5. Ascolto | 45 s | 2025 | Atmosfera | Rarefazione, una risonanza finale |
 
-I testi sulle immagini sono brevi didascalie scelte da un insieme fisso, in italiano e in inglese in Esplora, in italiano durante l'Auto Performance e la Performance Live.
+I testi sulle immagini sono brevi didascalie scelte da un insieme fisso, in italiano e in inglese in Esplora e in Auto Performance, in italiano nella Performance Live.
 
 ## Cinque modalità
 
@@ -39,7 +39,7 @@ I testi sulle immagini sono brevi didascalie scelte da un insieme fisso, in ital
 
 **Dall'immagine.** Un sintetizzatore granulare legge i pixel intorno al punto d'ascolto. La luminosità fissa l'altezza di partenza di ogni grano (da 60 a 6000 Hz), che la sezione può poi quantizzare e spostare a caso. La tinta fissa la posizione nel campo stereo, il canale rosso la profondità della modulazione di frequenza, il canale verde il suo rapporto, il canale blu la durata del grano. Ogni sezione modella i grani a modo suo, lunghi e armonici in Equilibrio, brevi e fitti in Crisi.
 
-**Dai dati.** Il drone comune ha otto parziali, fra cui una subottava. L'anomalia della temperatura globale porta la sua frequenza di base da 55 Hz (1950) a 220 Hz (2025) e apre il suo filtro, e la CO₂, crescendo, aggiunge parziali. Il ghiaccio artico e il livello del mare agiscono sul volume dei grani e sul riverbero, insieme al carattere di ogni sezione.
+**Dai dati.** Il drone comune ha otto parziali, fra cui una subottava. L'anomalia della temperatura globale porta la sua frequenza di base da 55 Hz (1950) fino a 200 Hz (2024, l'anno più caldo della serie) e poi a 191 Hz (2025), e la CO₂, crescendo, aggiunge parziali. Il ghiaccio artico e il livello del mare agiscono sul volume dei grani e sul riverbero, insieme al carattere di ogni sezione.
 
 **Dalla Terra stessa.** Le risonanze di Schumann, risonanze elettromagnetiche naturali della cavità fra la superficie terrestre e la ionosfera, danno le frequenze del vibrato lento del drone comune, ricavate dalle prime quattro (7,83, 14,3, 20,8 e 27,3 Hz). Nella coda finale di Dati climatici la fondamentale di 7,83 Hz si sente a 62,64 Hz, tre ottave sopra.
 
@@ -62,17 +62,17 @@ npm run dev
 
 Il server di sviluppo apre l'app nel browser e, come stabilisce `vite.config.js`, è raggiungibile anche dalla rete locale. Si sceglie una modalità, e il suono parte con quel clic.
 
-Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. La build va servita in HTTPS o su localhost, alla radice di un'origine sua, perché l'app usa percorsi dalla radice e il suo aggiornamento cancella i service worker e le cache di quell'origine. Il service worker conserva i dati e le immagini quando si installa, gli script e gli stili al caricamento successivo. Prima di un'esecuzione senza rete, si apre la build di produzione con la rete, si ricarica la pagina iniziale, poi si prova un ricaricamento senza rete e si avvia la modalità che si userà.
+Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. La build va servita in HTTPS o su localhost, alla radice di un'origine sua, perché l'app usa percorsi dalla radice e il suo aggiornamento cancella i service worker e le cache di quell'origine. Alla prima visita il service worker conserva le pagine, gli script, i dati e le immagini, insieme ai caratteri già a schermo. Prima di un'esecuzione senza rete, si apre la build di produzione con la rete, si avvia la modalità che si userà, poi si prova un ricaricamento senza rete.
 
 Per registrare un video serve un browser che registri un canvas in WebM. Per usare un controller MIDI servono un browser con Web MIDI, come Chrome o Edge, un contesto sicuro come localhost o HTTPS e il permesso di accedere al dispositivo.
 
-## Limiti noti della versione 1.3.1
+## Limiti noti della versione 1.3.2
 
 - In Sonificazione e in Dati climatici il drone comune a 55 Hz e un debole strato granulare restano udibili in sottofondo.
-- In Sonificazione, a ogni cambio d'immagine con il passaggio predefinito di 30 secondi, il suono può leggere per poco l'immagine successiva e poi tornare alla precedente per gran parte del passaggio dopo.
-- In Performance Live il primo salto a un'altra sezione fa partire la linea temporale, che poi arriva da sola alla fine a 5:00.
-- La guida interna all'app parla di gesti con due dita e di rotella. In Esplora l'app segue un solo punto di contatto e la rotella non ha un effetto visibile. La Performance Live usa il tocco con due dita e la rotella come descritto nelle sue note.
-- Passando da una modalità all'altra può restare indietro qualche stato, come il percorso di scansione, il calendario delle didascalie o il timer della coda di Dati climatici. Prima di un'esecuzione conviene ricaricare la pagina.
+- Il filtro passa-basso del drone comune resta a 800 Hz in ogni modalità. La mappatura sulla temperatura scritta per lui in `src/audio/DataSonifier.js` non gli arriva.
+- Al cambio di sezione la mappatura climatica e il carattere della sezione scrivono sugli stessi controlli di volume e di riverbero, quindi in Accelerazione e in Crisi i grani e il riverbero arrivano ai valori della sezione dopo un tempo fra 10 e circa 70 secondi, al posto di cinque.
+- Lo spostamento dei vertici del piano dell'immagine, comandato anche dai tasti Z e X, dal CC MIDI 4 e dalla rotella in Esplora, lascia l'immagine com'è, perché la camera è ortografica.
+- Le serie climatiche contengono gli anni scelti per la composizione. Negli altri anni l'app interpola, quindi il valore a schermo può scostarsi da quello pubblicato, fino a 1,2 milioni di km² per il ghiaccio del 1996.
 
 ## Gemini, facoltativo
 
@@ -82,7 +82,7 @@ Per provare i testi generati sul proprio computer, si riavvia il server di svilu
 
 ## Crediti
 
-Composizione e sviluppo di Francesco Mariano. Immagini satellitari dell'ESA e del programma Copernicus. I valori climatici sono adattati alla sonificazione, l'app indica come riferimenti NASA GISS, NOAA, NSIDC e Copernicus, e alcuni valori si discostano molto dalle osservazioni pubblicate. Dettagli, licenze e riferimenti in [CREDITS.md](CREDITS.md).
+Composizione e sviluppo di Francesco Mariano. Immagini satellitari dell'ESA e del programma Copernicus. I valori climatici vengono da NASA GISS (GISTEMP v4), NOAA GML, NSIDC e NOAA STAR. Dettagli, licenze e riferimenti in [CREDITS.md](CREDITS.md).
 
 ## Citazione
 

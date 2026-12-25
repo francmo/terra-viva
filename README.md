@@ -20,7 +20,7 @@ The piece traces the Earth's climate history from 1950 to 2025 in five sections.
 | 4. Crisis | 60 s | 2020-2025 | Cities | Saturation |
 | 5. Listening | 45 s | 2025 | Atmosphere | Rarefaction, a final resonance |
 
-The texts over the images are short captions from a fixed set, in Italian and English in Explore, in Italian during Auto Performance and Performance Live.
+The texts over the images are short captions from a fixed set, in Italian and English in Explore and Auto Performance, in Italian in Performance Live.
 
 ## Five modes
 
@@ -39,7 +39,7 @@ The texts over the images are short captions from a fixed set, in Italian and En
 
 **From the image.** A granular synthesiser reads the pixels around the listening point. Lightness sets the starting pitch of each grain (60 to 6000 Hz), which the section can then quantise and detune at random. Hue sets the position in the stereo field, the red channel the depth of frequency modulation, the green channel its ratio, the blue channel the length of the grain. Each section shapes the grains in its own way, long and harmonic in Equilibrium, short and dense in Crisis.
 
-**From the data.** The shared drone has eight partials, including a sub-octave. The global temperature anomaly moves its base frequency from 55 Hz (1950) to 220 Hz (2025) and opens its filter, and rising CO₂ brings more partials in. Arctic ice and sea level act on the level of the grains and on the reverb, together with the character of each section.
+**From the data.** The shared drone has eight partials, including a sub-octave. The global temperature anomaly moves its base frequency from 55 Hz (1950) up to 200 Hz (2024, the warmest year in the series) and then to 191 Hz (2025), and rising CO₂ brings more partials in. Arctic ice and sea level act on the level of the grains and on the reverb, together with the character of each section.
 
 **From the Earth itself.** The Schumann resonances, natural electromagnetic resonances of the cavity between the Earth's surface and the ionosphere, give the slow vibrato rates of the shared drone, taken from the first four (7.83, 14.3, 20.8 and 27.3 Hz). In the final coda of Climate Data the 7.83 Hz fundamental is heard at 62.64 Hz, three octaves up.
 
@@ -62,17 +62,17 @@ npm run dev
 
 The development server opens the app in the browser and, as set in `vite.config.js`, also listens on your local network. Choose a mode, and the sound starts with that click.
 
-For a production build, `npm run build` writes the site to `dist/` and `npm run preview` serves it. Serve the build over HTTPS or on localhost, at the root of its own origin, since the app uses paths from the root and its update step clears the service workers and caches of that origin. The service worker caches the data and the images when it installs, and the scripts and styles on the next load. Before an offline performance, open the production build online, reload the start page, then test an offline reload and start the mode you will use.
+For a production build, `npm run build` writes the site to `dist/` and `npm run preview` serves it. Serve the build over HTTPS or on localhost, at the root of its own origin, since the app uses paths from the root and its update step clears the service workers and caches of that origin. On the first visit the service worker caches the pages, the scripts, the data and the images, together with the typefaces already on screen. Before an offline performance, open the production build online, start the mode you will use, then test an offline reload.
 
 To record video, you need a browser that can record a canvas as WebM. To use a MIDI controller, you need a browser with Web MIDI, such as Chrome or Edge, a secure context such as localhost or HTTPS, and permission to access the device.
 
-## Known limits of version 1.3.1
+## Known limits of version 1.3.2
 
 - In Sonification and Climate Data the shared 55 Hz drone and a faint granular layer remain audible in the background.
-- In Sonification, around each image change with the default 30-second sweep, the sound can briefly read the next image and then return to the previous one for most of the following sweep.
-- In Performance Live the first jump to another section starts the timeline, which then runs to the end at 5:00.
-- The in-app guide mentions pinch and wheel gestures. In Explore the app follows a single touch point and the wheel has no visible effect. Performance Live uses two-finger taps and the wheel as described in its notes.
-- Moving from one mode to another can leave some state behind, such as the scan path, the caption scheduler or the timer of the Climate Data coda. Reload the page before a performance.
+- The lowpass filter of the shared drone stays at 800 Hz in every mode. The temperature mapping written for it in `src/audio/DataSonifier.js` never reaches it.
+- When a section changes, the climate mapping and the section character write to the same level and reverb controls, so in Acceleration and Crisis the grains and the reverb reach the section's values in 10 to about 70 seconds instead of five.
+- The vertex displacement of the image plane, also reached by keys Z and X, MIDI CC 4 and the wheel in Explore, leaves the picture unchanged, because the camera is orthographic.
+- The climate series hold the years selected for the composition. For the other years the app interpolates, so the value on screen can differ from the published one, up to 1.2 million km² for the sea ice of 1996.
 
 ## Gemini, optional
 
@@ -82,7 +82,7 @@ To try generated texts on your own machine, restart the development server with 
 
 ## Credits
 
-Composition and development by Francesco Mariano. Satellite images by ESA and the Copernicus programme. The climate values are adapted for the sonification, with NASA GISS, NOAA, NSIDC and Copernicus named as references, and some differ substantially from published observations. Details, licences and references in [CREDITS.md](CREDITS.md).
+Composition and development by Francesco Mariano. Satellite images by ESA and the Copernicus programme. The climate values come from NASA GISS (GISTEMP v4), NOAA GML, NSIDC and NOAA STAR. Details, licences and references in [CREDITS.md](CREDITS.md).
 
 ## Cite
 
