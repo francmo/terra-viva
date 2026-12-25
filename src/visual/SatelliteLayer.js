@@ -353,6 +353,11 @@ export class SatelliteLayer {
     }
   }
 
+  /** Drop a pending transition and keep the image on screen. */
+  cancelTransition() {
+    this._nextTexture = null;
+  }
+
   dispose() {
     this._textureSets.forEach((set) => set.forEach((t) => t.dispose()));
     this._placeholders.forEach((t) => t.dispose());

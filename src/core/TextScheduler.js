@@ -19,8 +19,24 @@ export class TextScheduler {
     this._currentSection = 0;
     this._listeningTextShown = false;  // only one text in section 5
     this._requesting = false;
+    this._elapsed = 0;                 // last elapsed time seen from the render loop
+    this._transitionTimer = null;
 
     this._setupEvents();
+  }
+
+  /**
+   * Back to the opening state, as on the first run after loading.
+   * @param {number} elapsed - Current render loop time in seconds
+   */
+  reset(elapsed) {
+    clearTimeout(this._transitionTimer);
+    this._isInTransition = false;
+    this._currentSection = 0;
+    this._sectionStartTime = 0;
+    this._listeningTextShown = false;
+    this._elapsed = elapsed;
+    this._lastTextTime = elapsed;
   }
 
   _setupEvents() {
@@ -31,7 +47,8 @@ export class TextScheduler {
       this._listeningTextShown = false;
 
       // End transition blackout after 5 seconds
-      setTimeout(() => {
+      clearTimeout(this._transitionTimer);
+      this._transitionTimer = setTimeout(() => {
         this._isInTransition = false;
       }, 5000);
     });
@@ -42,6 +59,7 @@ export class TextScheduler {
    * @param {number} elapsed - Total elapsed time in seconds
    */
   update(elapsed) {
+    this._elapsed = elapsed;
     if (this._isInTransition) return;
     if (this._overlay.isBusy) return;
     if (this._requesting) return;
@@ -75,7 +93,7 @@ export class TextScheduler {
    */
   triggerNext() {
     if (this._requesting || this._overlay.isBusy) return;
-    this._lastTextTime = performance.now() / 1000;
+    this._lastTextTime = this._elapsed;
     this._requestAndShow();
   }
 

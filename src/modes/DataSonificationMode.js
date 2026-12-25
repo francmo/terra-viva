@@ -332,7 +332,7 @@ export class DataSonificationMode {
         this._reverbSend.gain.linearRampToValueAtTime(0, now + 28);
 
         // Show credits after total coda duration
-        setTimeout(() => this._app._handleCompletion(), 32000);
+        this._codaTimer = setTimeout(() => this._app._handleCompletion(), 32000);
       }
 
       // Update display during coda
@@ -546,6 +546,7 @@ export class DataSonificationMode {
   }
 
   dispose() {
+    clearTimeout(this._codaTimer);
     if (this._keyHandler) window.removeEventListener('keydown', this._keyHandler);
     for (const d of this._droneOscs) {
       try { d.osc.stop(); d.osc.disconnect(); d.lfo.stop(); d.lfo.disconnect(); d.lfoGain.disconnect(); } catch(e) {}

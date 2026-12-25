@@ -97,6 +97,7 @@ class TerraViva {
 
     // Dissolve animation state
     this._dissolveInProgress = false;
+    this._dissolveId = 0;
 
     // Return-to-welcome state
     this._confirmOverlay = null;
@@ -620,10 +621,12 @@ class TerraViva {
     if (this._dissolveInProgress) return;
     this._dissolveInProgress = true;
 
+    const id = ++this._dissolveId;
     const startTime = performance.now();
     const duration = 10000;
 
     const animate = () => {
+      if (id !== this._dissolveId) return; // annullata dal ritorno alla schermata iniziale
       const progress = Math.min((performance.now() - startTime) / duration, 1);
       this.shaderProcessor.mainUniforms.uDissolveProgress.value = progress;
 
@@ -861,13 +864,13 @@ class TerraViva {
     }
 
     // Reset visual state
-    const canvas = this.sceneManager.canvas;
-    canvas.style.transition = '';
-    canvas.style.opacity = '1';
     this.shaderProcessor.mainUniforms.uDissolveProgress.value = 0;
+    this.shaderProcessor.mainUniforms.uTransitionStyle.value = 0;
     this._completionStarted = false;
     this._fadeStartTime = null;
+    this._dissolveId++;
     this._dissolveInProgress = false;
+    this.satelliteLayer.cancelTransition();
 
     // Remove credits overlay and any lingering overlays
     document.querySelectorAll('[style*="z-index: 100"]').forEach(el => el.remove());
@@ -922,6 +925,13 @@ class TerraViva {
     }
     this.granularSynth._nextGrainTime = this.audioEngine.context.currentTime;
     this.granularSynth.setVolume(0.08, 0.5);
+
+    // Punto di ascolto e didascalie come alla prima esecuzione
+    this.granularSynth.scanSpeed = 0;
+    this.granularSynth.scanPattern = 'linear';
+    this.granularSynth.scanPosition.x = 0.5;
+    this.granularSynth.scanPosition.y = 0.5;
+    this.textScheduler.reset(this.sceneManager.clock.elapsedTime);
 
     // Reset satellite to initial image
     this.satelliteLayer.switchToSet('ice', 0);
