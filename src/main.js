@@ -45,6 +45,23 @@ window.addEventListener('unhandledrejection', (e) => {
   console.error('[UNHANDLED REJECTION]', e.reason);
 });
 
+/**
+ * Opacità della dissolvenza finale (8 s), stessa curva del CSS `ease-out`
+ * (cubic-bezier 0, 0, 0.58, 1) usata fino alla 1.3.1 sull'opacità del canvas.
+ * @param {number} t - tempo normalizzato 0-1
+ */
+function finalFade(t) {
+  if (t >= 1) return 0;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const s = (lo + hi) / 2;
+    if (3 * (1 - s) * s * s * 0.58 + s * s * s < t) lo = s; else hi = s;
+  }
+  return 1 - (3 * (1 - lo) * lo * lo + lo * lo * lo);
+}
+
+const NOTHING_HELD = new Set();
+
 class TerraViva {
   constructor() {
     this.eventBus = new EventBus();
@@ -440,13 +457,16 @@ class TerraViva {
       this._updateKenBurns(elapsed);
 
       // --- Apply character to audio modules ---
-      // Mode controller can override density and volume via _densityOverride
+      // Mode controller can override density and volume via _densityOverride.
+      // In Performance Live i parametri presi in mano dal controller MIDI
+      // (held) restano al performer.
+      const held = this._modeController?.held ?? NOTHING_HELD;
       const modeHasDensityOverride = this._modeController?._densityOverride !== undefined && this._modeController._densityOverride !== null;
       if (this.granularSynth) {
-        this.granularSynth.pitchSpread = character.pitchSpread;
+        if (!held.has('pitchSpread')) this.granularSynth.pitchSpread = character.pitchSpread;
         if (!modeHasDensityOverride) {
-          this.granularSynth.densityOverride = character.granularDensityScale * 40;
-          this.granularSynth.setVolume(character.granularVolume, 0.1);
+          if (!held.has('density')) this.granularSynth.densityOverride = character.granularDensityScale * 40;
+          if (!held.has('mix')) this.granularSynth.setVolume(character.granularVolume, 0.1);
         }
         this.granularSynth.grainDurationScale = character.grainDurationScale;
         this.granularSynth.grainOverlap = character.grainOverlap;
@@ -459,7 +479,7 @@ class TerraViva {
         this.granularSynth.jitter = character.jitter;
       }
 
-      if (this.resonantDrones) {
+      if (this.resonantDrones && !held.has('mix')) {
         this.resonantDrones.setVolume(character.droneVolume, 0.1);
       }
 
@@ -474,7 +494,7 @@ class TerraViva {
         }
       }
 
-      if (this.audioEngine) {
+      if (this.audioEngine && !held.has('reverb')) {
         this.audioEngine.setReverbMix(character.reverbWet, 1.0 - character.reverbWet, 0.1);
       }
 
@@ -489,6 +509,7 @@ class TerraViva {
       // --- Climate data → audio ---
       const climateData = this.timeline.getCurrentClimateData();
       if (climateData && this.dataSonifier) {
+        this.dataSonifier.held = held;
         this.dataSonifier.updateByYear(climateData.year);
       }
 
@@ -788,6 +809,7 @@ class TerraViva {
     this.timeline._sectionProgress = 0;
     this.timeline._isTransitioning = false;
     this.timeline._preTransitionEmitted = false;
+    this.timeline.holdSection = false;
     this.timeline._currentCharacter = { ...Timeline.SECTIONS[0].character };
 
     // Annullare i timer pendenti del completamento (crediti, coda riverbero)

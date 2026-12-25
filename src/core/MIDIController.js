@@ -9,6 +9,8 @@ export class MIDIController {
     this._eventBus = eventBus;
     this._access = null;
     this._deviceName = null;
+    this._disposed = false;
+    this._onMessage = (e) => this._handleMessage(e);
   }
 
   async init() {
@@ -18,34 +20,51 @@ export class MIDIController {
     }
 
     try {
-      this._access = await navigator.requestMIDIAccess();
-
-      for (const input of this._access.inputs.values()) {
-        input.onmidimessage = (e) => this._handleMessage(e);
-        this._deviceName = input.name;
-        console.log(`[MIDI] Connesso: ${input.name}`);
-      }
-
-      this._access.onstatechange = (e) => {
-        if (e.port.type === 'input') {
-          if (e.port.state === 'connected') {
-            e.port.onmidimessage = (ev) => this._handleMessage(ev);
-            this._deviceName = e.port.name;
-            this._eventBus.emit('midi:connected', e.port.name);
-            console.log(`[MIDI] Hot-plug: ${e.port.name}`);
-          } else {
-            this._deviceName = null;
-            this._eventBus.emit('midi:disconnected');
-            console.log(`[MIDI] Disconnesso: ${e.port.name}`);
-          }
-        }
-      };
-
-      return this._access.inputs.size > 0;
+      const access = await navigator.requestMIDIAccess();
+      if (this._disposed) return false; // modalità chiusa durante la richiesta
+      this._access = access;
+      access.onstatechange = () => this._refreshInputs();
+      this._refreshInputs();
+      return access.inputs.size > 0;
     } catch (e) {
       console.warn('[MIDI] Errore inizializzazione:', e.message);
       return false;
     }
+  }
+
+  /**
+   * Ascolta tutti gli ingressi collegati e annuncia il nome quando cambia,
+   * anche per un controller già presente all'avvio.
+   */
+  _refreshInputs() {
+    const inputs = [...this._access.inputs.values()].filter((i) => i.state === 'connected');
+    for (const input of inputs) {
+      if (input.onmidimessage !== this._onMessage || input.connection === 'closed') {
+        input.onmidimessage = this._onMessage;
+      }
+    }
+
+    const name = inputs.map((i) => i.name).join(', ') || null;
+    if (name === this._deviceName) return;
+    this._deviceName = name;
+    if (name) {
+      this._eventBus.emit('midi:connected', name);
+      console.log(`[MIDI] Connesso: ${name}`);
+    } else {
+      this._eventBus.emit('midi:disconnected');
+      console.log('[MIDI] Disconnesso');
+    }
+  }
+
+  dispose() {
+    this._disposed = true;
+    if (!this._access) return;
+    this._access.onstatechange = null;
+    for (const input of this._access.inputs.values()) {
+      input.onmidimessage = null;
+      input.close?.().catch(() => {});
+    }
+    this._access = null;
   }
 
   get deviceName() {

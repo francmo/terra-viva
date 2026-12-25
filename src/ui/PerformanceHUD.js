@@ -13,8 +13,10 @@ export class PerformanceHUD {
 
     this._build();
 
-    this._eventBus.on('midi:connected', (name) => { this._midiDevice = name; });
-    this._eventBus.on('midi:disconnected', () => { this._midiDevice = 'No MIDI'; });
+    this._unsubscribe = [
+      this._eventBus.on('midi:connected', (name) => { this._midiDevice = name; }),
+      this._eventBus.on('midi:disconnected', () => { this._midiDevice = 'No MIDI'; }),
+    ];
   }
 
   _build() {
@@ -69,6 +71,7 @@ export class PerformanceHUD {
   }
 
   dispose() {
+    this._unsubscribe.forEach((off) => off());
     this._el?.remove();
   }
 }

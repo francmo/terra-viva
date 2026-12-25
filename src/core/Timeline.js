@@ -190,6 +190,10 @@ export class Timeline {
 
     // Pre-dissolve flag (fires 2s before section end)
     this._preTransitionEmitted = false;
+
+    // Performance Live: la sezione scelta si svolge fino in fondo e poi resta
+    // lì, il passaggio alla successiva lo decide il performer.
+    this.holdSection = false;
   }
 
   static get SECTIONS() { return SECTIONS; }
@@ -202,6 +206,10 @@ export class Timeline {
     if (!this._isPlaying) return;
 
     this._currentTime += deltaTime;
+    if (this.holdSection) {
+      const end = this._sectionStart(this._sectionIndex) + SECTIONS[this._sectionIndex].duration;
+      this._currentTime = Math.min(this._currentTime, end - 0.001);
+    }
     if (this._currentTime > TOTAL_DURATION) {
       this._currentTime = TOTAL_DURATION;
       this._isPlaying = false;
@@ -228,7 +236,7 @@ export class Timeline {
     this._sectionProgress = Math.min(sectionLocalTime / SECTIONS[newSection].duration, 1);
 
     // Pre-dissolve: emit 2s before section end for early visual transition
-    if (newSection === this._sectionIndex && this._sectionIndex < SECTIONS.length - 1) {
+    if (!this.holdSection && newSection === this._sectionIndex && this._sectionIndex < SECTIONS.length - 1) {
       const timeToEnd = SECTIONS[this._sectionIndex].duration - sectionLocalTime;
       if (timeToEnd <= 2.0 && !this._preTransitionEmitted) {
         this._preTransitionEmitted = true;
@@ -387,13 +395,9 @@ export class Timeline {
     if (index < 0 || index >= SECTIONS.length) return;
     if (index === this._sectionIndex && !this._isTransitioning) return;
 
-    // Compute the absolute time for the start of the target section
-    let targetTime = 0;
-    for (let i = 0; i < index; i++) {
-      targetTime += SECTIONS[i].duration;
-    }
-    this._currentTime = targetTime;
+    this._currentTime = this._sectionStart(index);
     this._sectionProgress = 0;
+    this._preTransitionEmitted = false;
 
     const from = this._sectionIndex;
     this._sectionIndex = index;
@@ -402,10 +406,22 @@ export class Timeline {
   }
 
   /**
+   * Restart from the first second of the composition.
+   */
+  restart() {
+    if (this._sectionIndex !== 0 || this._isTransitioning) this.goToSection(0);
+    this._currentTime = 0;
+    this._sectionProgress = 0;
+    this._preTransitionEmitted = false;
+    this._isPlaying = true;
+  }
+
+  /**
    * Seek by delta seconds (positive or negative).
    */
   seek(deltaSeconds) {
     this._currentTime = Math.max(0, Math.min(TOTAL_DURATION, this._currentTime + deltaSeconds));
+    this._preTransitionEmitted = false;
 
     // Recalculate section from new time
     let accumulated = 0;
@@ -428,6 +444,11 @@ export class Timeline {
   get isPlaying() { return this._isPlaying; }
 
   // ─── Helpers ───────────────────────────────────────────────────
+
+  /** Absolute start time (s) of a section. */
+  _sectionStart(index) {
+    return SECTIONS.slice(0, index).reduce((sum, s) => sum + s.duration, 0);
+  }
 
   _interpolate(dataArray, targetYear) {
     if (!dataArray || dataArray.length === 0) return 0;

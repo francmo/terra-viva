@@ -60,6 +60,17 @@ export class VideoExporter {
     }
   }
 
+  /**
+   * Chiusura della modalità. Al finale dell'opera la registrazione continua
+   * fino a dissolvenza conclusa (8 s, più un secondo di nero), altrimenti si
+   * ferma subito.
+   */
+  close(withFinalFade) {
+    if (!this.isRecording) return;
+    if (withFinalFade) setTimeout(() => this.stopRecording(), 9000);
+    else this.stopRecording();
+  }
+
   onStop(fn) {
     this._onStop = fn;
   }

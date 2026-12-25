@@ -20,6 +20,9 @@ export class DataSonifier {
     this._eventBus = eventBus;
     this._climateData = climateData;
 
+    // Parametri che il performer tiene dal controller MIDI (Performance Live)
+    this.held = new Set();
+
     // Cache last emitted values to avoid redundant events
     this._lastValues = {
       droneBaseFrequency: -1,
@@ -82,7 +85,7 @@ export class DataSonifier {
     const ice = this._interpolate(this._climateData.seaIce.september_mean, currentYear);
     const iceNorm = Math.max(0, Math.min(1, (ice - 3.0) / (7.05 - 3.0)));
     const granVol = 0.1 + (1 - iceNorm) * 0.9;
-    this._emit('audio:granularVolume', 'granularVolume', granVol, 2);
+    if (!this.held.has('mix')) this._emit('audio:granularVolume', 'granularVolume', granVol, 2);
 
     // --- Sea level → reverb wet/dry ---
     // 0mm → dry 0.8 / wet 0.2, 110mm → dry 0.3 / wet 0.7
@@ -90,7 +93,7 @@ export class DataSonifier {
     const seaNorm = Math.max(0, Math.min(1, seaLevel / 110));
     const wet = 0.2 + seaNorm * 0.5;
     const dry = 0.8 - seaNorm * 0.5;
-    this._emitReverbMix(wet, dry);
+    if (!this.held.has('reverb')) this._emitReverbMix(wet, dry);
 
     // --- Temperature → filter cutoff (cold=dark, warm=bright) ---
     // -0.17 → 300Hz (dark), 1.48 → 4000Hz (bright)

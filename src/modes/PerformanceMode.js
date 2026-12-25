@@ -7,7 +7,9 @@ import { Timeline } from '../core/Timeline.js';
 /**
  * Performance Live, modalità interattiva mouse/touch/tastiera con ritmica.
  *
- * Timeline in pausa: il performer cambia sezione manualmente con i tasti 1-5.
+ * Parte in pausa su Equilibrio. Il performer cambia sezione con i tasti 1-5:
+ * ogni sezione si svolge per la sua durata e poi resta lì, in attesa del
+ * prossimo salto o del finale (Esc).
  * L'esplorazione lenta dell'immagine (Ken Burns automatico, già attivo in main.js)
  * fa da scenografia visiva. L'utente con mouse/touch innesca eventi ritmici
  * sul PulseLayer, derivati dal pixel sotto il cursore.
@@ -48,6 +50,12 @@ export class PerformanceMode {
     // Displacement override (Z/X)
     this._displacementOverride = null;
 
+    // Parametri presi in mano dal controller MIDI (CC 3, 5, 7, 11): 'density',
+    // 'pitchSpread', 'mix', 'reverb'. Da quel momento la sezione e i dati
+    // climatici li lasciano al performer, fino all'uscita dalla modalità.
+    this.held = new Set();
+    this._midiUnsubscribe = [];
+
     this._keyHandler = null;
     this._wheelHandler = null;
     this._pointerAbort = null;
@@ -58,18 +66,20 @@ export class PerformanceMode {
 
     // Timeline in pausa: il performer comanda i cambi sezione
     app.timeline.pause();
+    app.timeline.holdSection = true;
 
     // Niente fullscreen forzato (creava attriti su Safari/Firefox)
     document.body.classList.add('performance-mode');
 
-    // MIDI opzionale (se collegato, mappa cc come prima)
-    this._midi = new MIDIController(this._eventBus);
-    await this._midi.init();
-    this._setupMIDI();
-
     // HUD discreto in alto a sinistra (tasto H)
     this._hud = new PerformanceHUD(this._eventBus);
     this._hud.toggle(); // visibile di default
+
+    // MIDI opzionale. La modalità parte senza aspettare la risposta alla
+    // richiesta di permesso del browser; il nome arriva all'HUD via evento.
+    this._setupMIDI();
+    this._midi = new MIDIController(this._eventBus);
+    this._midi.init();
 
     // HUD climate in basso (come Esplora)
     this._climateHud = new ClimateHUD();
@@ -409,47 +419,52 @@ export class PerformanceMode {
 
   _setupMIDI() {
     const app = this._app;
-    const eb = this._eventBus;
+    const { held } = this;
+    const on = (event, cb) => this._midiUnsubscribe.push(this._eventBus.on(event, cb));
 
-    eb.on('midi:cc:scanX', (v) => {
+    on('midi:cc:scanX', (v) => {
       this._scanX = v;
       if (app.granularSynth) app.granularSynth.scanPosition.x = v;
     });
-    eb.on('midi:cc:scanY', (v) => {
+    on('midi:cc:scanY', (v) => {
       this._scanY = v;
       if (app.granularSynth) app.granularSynth.scanPosition.y = v;
     });
-    eb.on('midi:cc:grainDensity', (v) => {
+    on('midi:cc:grainDensity', (v) => {
+      held.add('density');
       if (app.granularSynth) app.granularSynth.densityOverride = v * 40;
     });
-    eb.on('midi:cc:displacementIntensity', (v) => {
+    on('midi:cc:displacementIntensity', (v) => {
       this._displacementOverride = v * 3.0;
     });
-    eb.on('midi:cc:pitchSpread', (v) => {
+    on('midi:cc:pitchSpread', (v) => {
+      held.add('pitchSpread');
       if (app.granularSynth) app.granularSynth.pitchSpread = v * 1200;
     });
-    eb.on('midi:cc:droneMix', (v) => {
+    on('midi:cc:droneMix', (v) => {
+      held.add('mix');
       if (app.resonantDrones) app.resonantDrones.setVolume(1 - v, 0.5);
       if (app.granularSynth) app.granularSynth.setVolume(v, 0.5);
     });
-    eb.on('midi:cc:reverbMix', (v) => {
+    on('midi:cc:reverbMix', (v) => {
+      held.add('reverb');
       if (app.audioEngine) app.audioEngine.setReverbMix(v, 1 - v, 0.5);
     });
-    eb.on('midi:cc:filterCutoff', (v) => {
+    on('midi:cc:filterCutoff', (v) => {
       if (app.resonantDrones) app.resonantDrones.setFilterCutoff(200 + v * 5800, 0.5);
     });
 
     for (let i = 1; i <= 5; i++) {
-      eb.on(`midi:trigger:section${i}`, () => app.timeline.goToSection(i - 1));
+      on(`midi:trigger:section${i}`, () => app.timeline.goToSection(i - 1));
     }
-    eb.on('midi:trigger:dissolveNext', () => {
+    on('midi:trigger:dissolveNext', () => {
       app.satelliteLayer.switchToSet(Timeline.SECTIONS[app.timeline.sectionIndex].imageSet);
       app._animateDissolve();
     });
-    eb.on('midi:trigger:toggleText', () => {
+    on('midi:trigger:toggleText', () => {
       if (app.textScheduler) app.textScheduler.triggerNext();
     });
-    eb.on('midi:trigger:triggerFadeOut', () => app._handleCompletion());
+    on('midi:trigger:triggerFadeOut', () => app._handleCompletion());
   }
 
   // ─── Frame update ───────────────────────────────────────
@@ -496,8 +511,10 @@ export class PerformanceMode {
     }
     if (this._hud) this._hud.dispose();
     if (this._climateHud) this._climateHud.dispose();
-    if (this._videoExporter?.isRecording) this._videoExporter.stopRecording();
-    if (this._midi?.dispose) this._midi.dispose();
+    this._videoExporter?.close(this._app._completionStarted);
+    this._midiUnsubscribe.forEach((off) => off());
+    this._midiUnsubscribe = [];
+    this._midi?.dispose();
     if (this._cursorEl) this._cursorEl.remove();
     if (this._backBtn) this._backBtn.remove();
     document.body.classList.remove('performance-mode');
