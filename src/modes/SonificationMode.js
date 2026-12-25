@@ -220,8 +220,13 @@ export class SonificationMode {
 
   // ─── Image ──────────────────────────────────────────────
 
+  /**
+   * A dissolvenza in corso legge l'immagine che sta entrando, altrimenti quella
+   * a schermo. Con il passaggio di 30 s la dissolvenza (10 s dall'80%) finisce
+   * dopo il ritorno della playhead a sinistra.
+   */
   _analyzeCurrentImage() {
-    const texture = this._app.satelliteLayer.getCurrentTexture();
+    const texture = this._app.satelliteLayer.getNextTexture();
     if (texture?.image) {
       this._analyzer.analyze(texture.image);
       console.log('[SonificationMode] Image analyzed:', this._analyzer.ready);
