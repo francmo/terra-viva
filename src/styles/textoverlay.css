@@ -52,3 +52,30 @@
   display: block;
   font-size: clamp(1.25rem, 2.7vw, 1.75rem);
 }
+
+/* Auto Performance sotto i 1250 px: il pannello dei dati (292 px in basso a
+   sinistra) coprirebbe la didascalia. Tablet e telefono in orizzontale la
+   tengono alla sua destra, il telefono in verticale la porta in alto. */
+@media (max-width: 1249px) {
+  .performance-mode--bilingual .text-overlay {
+    left: 332px;
+    right: 20px;
+    transform: none;
+    max-width: none;
+  }
+}
+@media (max-height: 500px) {
+  .performance-mode--bilingual .text-overlay { bottom: 20px; }
+}
+@media (max-width: 767px) and (min-height: 501px) {
+  .performance-mode--bilingual .text-overlay {
+    left: 16px;
+    right: 16px;
+    top: 64px;
+    bottom: auto;
+  }
+}
+@media (max-width: 767px), (max-height: 500px) {
+  .performance-mode--bilingual .text-overlay__it { font-size: 1.2rem; }
+  .performance-mode--bilingual .text-overlay__en { font-size: 1rem; }
+}
