@@ -91,7 +91,7 @@ The code also contains an optional path that asks the Gemini API for new caption
 - **Side panel** (opened with the menu button) - section name and years, live climate values, a progress bar with click-to-seek, the sound density slider, the latest caption, the Record Video button, a link to the information page, a button back to the start screen and clickable section dots. When the panel is closed the section dots stay visible on their own.
 - **Climate panel** (upper left) - section name in Italian and English, year, temperature anomaly, CO₂, sea-ice extent and sea level.
 - **Full-screen button** and **? button** (the guide, opened in a new tab).
-- **Record Video** - restarts the composition from its first second and records the canvas and the audio output as a WebM file at a target rate of 30 fps. Recording stops when the visitor stops it, or one second after the end of the final fade, and the file is then downloaded. Captions and panels are page elements outside the canvas, so they are left out of the video.
+- **Record Video** - restarts the composition from its first second and records the canvas and the audio output as a WebM file at a target rate of 30 fps. Recording stops when the visitor stops it, or one second after the end of the final fade, and the file is then downloaded. The density slider keeps its position during the recording, and when a recording is started from a later section its reverberation tail can still be heard in the first seconds. Choosing another point of the piece in the half second before the recording starts cancels it. Captions and panels are page elements outside the canvas, so they are left out of the video.
 - **Space** - mute and unmute the audio.
 - **Esc or M** - ask whether to return to the start screen.
 

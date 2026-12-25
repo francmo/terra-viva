@@ -62,7 +62,7 @@ npm run dev
 
 Il server di sviluppo apre l'app nel browser e, come stabilisce `vite.config.js`, è raggiungibile anche dalla rete locale. Si sceglie una modalità, e il suono parte con quel clic.
 
-Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. La build va servita in HTTPS o su localhost, alla radice di un'origine sua, perché l'app usa percorsi dalla radice e il suo aggiornamento cancella i service worker e le cache di quell'origine. Alla prima visita il service worker conserva le pagine, gli script, i dati e le immagini, insieme ai caratteri già a schermo. Prima di un'esecuzione senza rete, si apre la build di produzione con la rete, si avvia la modalità che si userà, poi si prova un ricaricamento senza rete.
+Per la versione di produzione, `npm run build` scrive il sito in `dist/` e `npm run preview` lo serve. La build va servita in HTTPS o su localhost, alla radice di un'origine sua, perché l'app usa percorsi dalla radice e il suo service worker toglie le altre cache di quell'origine quando entra una versione nuova. Alla prima visita il service worker conserva le pagine, gli script, i dati e le immagini, insieme ai caratteri già a schermo. Prima di un'esecuzione senza rete, si apre la build di produzione con la rete, si avvia la modalità che si userà, poi si prova un ricaricamento senza rete.
 
 Per registrare un video serve un browser che registri un canvas in WebM. Per usare un controller MIDI servono un browser con Web MIDI, come Chrome o Edge, un contesto sicuro come localhost o HTTPS e il permesso di accedere al dispositivo.
 
@@ -71,7 +71,7 @@ Per registrare un video serve un browser che registri un canvas in WebM. Per usa
 - In Sonificazione e in Dati climatici il drone comune a 55 Hz e un debole strato granulare restano udibili in sottofondo.
 - La temperatura lascia il filtro passa-basso del drone comune alla sua base di 800 Hz, perché il comando previsto in `src/audio/DataSonifier.js` non parte. Lo muovono solo il suo LFO lento e, in Performance Live, il CC MIDI 74.
 - Al cambio di sezione la mappatura climatica e il carattere della sezione scrivono sugli stessi controlli di volume e di riverbero, quindi in Accelerazione e in Crisi i grani e il riverbero arrivano ai valori della sezione dopo un tempo fra 10 e circa 70 secondi, al posto di cinque.
-- La Performance Live si apre con la pulsazione leggera della sezione Equilibrio, che suona finché il performer non avvia un suo pattern.
+- La prima Performance Live dopo il caricamento della pagina si apre con la pulsazione leggera della sezione Equilibrio, che suona finché il performer non avvia un suo pattern.
 - In Performance Live i tasti Z e X e il CC MIDI 4 comandano lo spostamento dei vertici del piano dell'immagine, in Esplora lo fa la rotella. La camera ortografica rende questo spostamento invisibile.
 - Le serie climatiche contengono gli anni scelti per la composizione. Negli altri anni l'app interpola, quindi il valore a schermo può scostarsi da quello pubblicato, fino a 1,2 milioni di km² per il ghiaccio del 1996.
 

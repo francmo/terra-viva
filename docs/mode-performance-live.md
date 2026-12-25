@@ -72,7 +72,7 @@ Each onset is rendered into a buffer with a raised-cosine attack, an exponential
 | Esc | Start the final fade |
 | M | Ask whether to return to the start screen |
 
-The four user patterns run on a 16th-note grid. Pattern 1 is a steady sub pulse on each beat. Pattern 2 has sub hits on beats one and three, mid hits on beats two and four and high hits on the off-beats. Pattern 3 is a 12-step cycle of sub and mid hits. Pattern 4 is a syncopated figure with all three onset types. When the mode opens, the soft sub pulse of the Equilibrium section is already running, and the first user pattern takes its place.
+The four user patterns run on a 16th-note grid. Pattern 1 is a steady sub pulse on each beat. Pattern 2 has sub hits on beats one and three, mid hits on beats two and four and high hits on the off-beats. Pattern 3 is a 12-step cycle of sub and mid hits. Pattern 4 is a syncopated figure with all three onset types. The first time the mode opens after the page loads, the soft sub pulse of the Equilibrium section is already running, and the first user pattern takes its place.
 
 ---
 

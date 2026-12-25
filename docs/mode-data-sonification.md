@@ -159,7 +159,7 @@ The screen shows
 
 The image stays almost still (a minimal displacement and a slight breathing pan). The colour-shift intensity grows with temperature, up to 0.26 with these data, while the shader's climate inputs keep their 1950 values, so the tint stays faint.
 
-Keys - **Space** pauses the data timeline and fades the mode's main layers out over 1.5 seconds or back in over 1 second (the shared drone carries on). It has no effect during the coda, **Esc or M** asks whether to return to the start screen.
+Keys - **Space** pauses the data timeline and fades the mode's main layers out over 1.5 seconds or back in over 1 second (the shared drone carries on). Space has no effect during the coda. **Esc or M** asks whether to return to the start screen.
 
 ---
 

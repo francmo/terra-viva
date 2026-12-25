@@ -62,7 +62,7 @@ npm run dev
 
 The development server opens the app in the browser and, as set in `vite.config.js`, also listens on your local network. Choose a mode, and the sound starts with that click.
 
-For a production build, `npm run build` writes the site to `dist/` and `npm run preview` serves it. Serve the build over HTTPS or on localhost, at the root of its own origin, since the app uses paths from the root and its update step clears the service workers and caches of that origin. On the first visit the service worker caches the pages, the scripts, the data and the images, together with the typefaces already on screen. Before an offline performance, open the production build online, start the mode you will use, then test an offline reload.
+For a production build, `npm run build` writes the site to `dist/` and `npm run preview` serves it. Serve the build over HTTPS or on localhost, at the root of its own origin, since the app uses paths from the root and its service worker removes the other caches of that origin when a new version takes over. On the first visit the service worker caches the pages, the scripts, the data and the images, together with the typefaces already on screen. Before an offline performance, open the production build online, start the mode you will use, then test an offline reload.
 
 To record video, you need a browser that can record a canvas as WebM. To use a MIDI controller, you need a browser with Web MIDI, such as Chrome or Edge, a secure context such as localhost or HTTPS, and permission to access the device.
 
@@ -71,8 +71,8 @@ To record video, you need a browser that can record a canvas as WebM. To use a M
 - In Sonification and Climate Data the shared 55 Hz drone and a faint granular layer remain audible in the background.
 - Temperature leaves the lowpass filter of the shared drone at its base of 800 Hz, because the command written for it in `src/audio/DataSonifier.js` is never sent. Only the filter's own slow LFO moves it and, in Performance Live, MIDI CC 74.
 - When a section changes, the climate mapping and the section character write to the same level and reverb controls, so in Acceleration and Crisis the grains and the reverb reach the section's values in 10 to about 70 seconds instead of five.
-- Performance Live opens with the soft pulse of the Equilibrium section, which sounds until the performer starts a pattern of their own.
-- In Performance Live the Z and X keys and MIDI CC 4 control the vertex displacement of the image plane, in Explore the mouse wheel does. The orthographic camera makes this displacement invisible.
+- The first Performance Live after the page loads opens with the soft pulse of the Equilibrium section, which sounds until the performer starts a pattern of their own.
+- In Performance Live the Z and X keys and MIDI CC 4 control the vertex displacement of the image plane. In Explore the mouse wheel controls it. The orthographic camera makes this displacement invisible.
 - The climate series hold the years selected for the composition. For the other years the app interpolates, so the value on screen can differ from the published one, up to 1.2 million km² for the sea ice of 1996.
 
 ## Gemini, optional
