@@ -140,7 +140,7 @@ export class WelcomeScreen {
         <h3 style="font-size: 1rem; color: rgba(168,197,214,0.6); margin: 24px 0 12px; letter-spacing: 0.05em;">MODALITÀ</h3>
 
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
-          <strong style="color: rgba(168,197,214,0.8);">Esplora</strong>: Composizione interattiva di 5 minuti. L'utente esplora le immagini satellitari con il mouse, il suono cambia in base ai pixel. Timeline automatica con 5 sezioni: Equilibrio (1950-1979), Segnali (1980-1999), Accelerazione (2000-2019), Crisi (2020-2025), Ascolto (2025). Sintesi granulare dove ogni pixel genera un frammento sonoro: luminosità → frequenza, colore → timbro, saturazione → densità.
+          <strong style="color: rgba(168,197,214,0.8);">Esplora</strong>: Composizione interattiva di 5 minuti. L'utente esplora le immagini satellitari con il mouse o con un dito, il suono cambia in base ai pixel. Timeline automatica con 5 sezioni: Equilibrio (1950-1979), Segnali (1980-1999), Accelerazione (2000-2019), Crisi (2020-2025), Ascolto (2025). Sintesi granulare dove ogni pixel genera un frammento sonoro: luminosità → frequenza, tinta → posizione stereo, rosso e verde → timbro, blu → durata.
         </div>
 
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
@@ -186,7 +186,7 @@ export class WelcomeScreen {
           Nell'ambito della collaborazione tra Università di Roma Tor Vergata e Agenzia Spaziale Europea<br>
           Master in Sonic Arts, Prof. Giovanni Costantini<br>
           Sviluppo assistito da Claude (Anthropic)<br>
-          v${this._container.querySelector('.welcome-screen__version')?.textContent || ''}
+          ${this._container.querySelector('.welcome-screen__version')?.textContent || ''}
         </div>
 
         <div style="margin-top: 32px; text-align: center;">
