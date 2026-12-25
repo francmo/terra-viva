@@ -10,7 +10,8 @@ export class MIDIController {
     this._access = null;
     this._deviceName = null;
     this._disposed = false;
-    this._onMessage = (e) => this._handleMessage(e);
+    this._ports = new Set(); // ingressi con il nostro gestore, anche se poi scollegati
+    this._onMessage = (e) => { if (!this._disposed) this._handleMessage(e); };
   }
 
   async init() {
@@ -39,6 +40,7 @@ export class MIDIController {
   _refreshInputs() {
     const inputs = [...this._access.inputs.values()].filter((i) => i.state === 'connected');
     for (const input of inputs) {
+      this._ports.add(input);
       if (input.onmidimessage !== this._onMessage || input.connection === 'closed') {
         input.onmidimessage = this._onMessage;
       }
@@ -60,10 +62,11 @@ export class MIDIController {
     this._disposed = true;
     if (!this._access) return;
     this._access.onstatechange = null;
-    for (const input of this._access.inputs.values()) {
+    for (const input of this._ports) {
       input.onmidimessage = null;
-      input.close?.().catch(() => {});
+      input.close?.()?.catch(() => {});
     }
+    this._ports.clear();
     this._access = null;
   }
 

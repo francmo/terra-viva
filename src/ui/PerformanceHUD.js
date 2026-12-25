@@ -22,7 +22,8 @@ export class PerformanceHUD {
   _build() {
     this._el = document.createElement('pre');
     this._el.style.cssText = `
-      position: fixed; top: 16px; left: 16px; z-index: 80;
+      position: fixed; bottom: 16px; left: 16px; z-index: 80;
+      max-width: calc(100vw - 32px); white-space: pre-wrap;
       font-family: var(--font-data); font-size: 11px;
       color: var(--color-data); opacity: 0;
       pointer-events: none; line-height: 1.6;

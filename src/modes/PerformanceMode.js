@@ -71,7 +71,7 @@ export class PerformanceMode {
     // Niente fullscreen forzato (creava attriti su Safari/Firefox)
     document.body.classList.add('performance-mode');
 
-    // HUD discreto in alto a sinistra (tasto H)
+    // HUD discreto in basso a sinistra (tasto H), sotto il pannello climatico
     this._hud = new PerformanceHUD(this._eventBus);
     this._hud.toggle(); // visibile di default
 
@@ -517,6 +517,7 @@ export class PerformanceMode {
     this._midi?.dispose();
     if (this._cursorEl) this._cursorEl.remove();
     if (this._backBtn) this._backBtn.remove();
-    document.body.classList.remove('performance-mode');
+    // Nel finale la didascalia in corso resta in italiano, la classe la toglie il ritorno all'inizio
+    if (!this._app._completionStarted) document.body.classList.remove('performance-mode');
   }
 }
