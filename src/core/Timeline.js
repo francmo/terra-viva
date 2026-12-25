@@ -206,9 +206,11 @@ export class Timeline {
     if (!this._isPlaying) return;
 
     this._currentTime += deltaTime;
+    let held = false;
     if (this.holdSection) {
       const end = this._sectionStart(this._sectionIndex) + SECTIONS[this._sectionIndex].duration;
-      this._currentTime = Math.min(this._currentTime, end - 0.001);
+      held = this._currentTime >= end - 0.001;
+      if (held) this._currentTime = end - 0.001;
     }
     if (this._currentTime > TOTAL_DURATION) {
       this._currentTime = TOTAL_DURATION;
@@ -233,7 +235,7 @@ export class Timeline {
       }
     }
 
-    this._sectionProgress = Math.min(sectionLocalTime / SECTIONS[newSection].duration, 1);
+    this._sectionProgress = held ? 1 : Math.min(sectionLocalTime / SECTIONS[newSection].duration, 1);
 
     // Pre-dissolve: emit 2s before section end for early visual transition
     if (!this.holdSection && newSection === this._sectionIndex && this._sectionIndex < SECTIONS.length - 1) {
@@ -406,14 +408,19 @@ export class Timeline {
   }
 
   /**
-   * Restart from the first second of the composition.
+   * Back to the first instant, paused, with no transition pending.
    */
-  restart() {
-    if (this._sectionIndex !== 0 || this._isTransitioning) this.goToSection(0);
+  reset() {
+    this._isPlaying = false;
     this._currentTime = 0;
+    this._sectionIndex = 0;
     this._sectionProgress = 0;
+    this._isTransitioning = false;
+    this._transitionElapsed = 0;
+    this._pitchSpreadArc = 0;
     this._preTransitionEmitted = false;
-    this._isPlaying = true;
+    this.holdSection = false;
+    this._currentCharacter = { ...SECTIONS[0].character };
   }
 
   /**

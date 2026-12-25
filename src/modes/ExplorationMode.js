@@ -135,6 +135,9 @@ export class ExplorationMode {
 
       this._lastInteractionTime = performance.now() / 1000;
 
+      // Subito, altrimenti la spirale coprirebbe un gesto breve
+      if (this._isAutoScanning) this._stopAutoScan();
+
       if (app.granularSynth) {
         app.granularSynth.scanPosition.x = x;
         app.granularSynth.scanPosition.y = y;
@@ -186,8 +189,9 @@ export class ExplorationMode {
     window.addEventListener('keydown', this._keyHandler);
   }
 
-  _handleRecord() {
+  async _handleRecord() {
     const app = this._app;
+    if (this._recordPending) return;
 
     if (this._videoExporter.isRecording) {
       this._videoExporter.stopRecording();
@@ -198,8 +202,11 @@ export class ExplorationMode {
       return;
     }
 
-    // Reset timeline to beginning
-    app.timeline.restart();
+    // Dal primo istante dell'opera, a stato d'apertura raggiunto
+    this._recordPending = true;
+    const ready = await app.restartComposition();
+    this._recordPending = false;
+    if (!ready) return;
 
     this._recordStartTime = performance.now();
     this._videoExporter.startRecording();
@@ -250,9 +257,13 @@ export class ExplorationMode {
       }
       app.granularSynth.scanSpeed = character.scanSpeed;
     } else if (this._isAutoScanning) {
-      this._isAutoScanning = false;
-      app.granularSynth.scanSpeed = 0;
+      this._stopAutoScan();
     }
+  }
+
+  _stopAutoScan() {
+    this._isAutoScanning = false;
+    if (this._app.granularSynth) this._app.granularSynth.scanSpeed = 0;
   }
 
   dispose() {

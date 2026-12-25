@@ -10,6 +10,7 @@ export class VideoExporter {
     this._chunks = [];
     this.isRecording = false;
     this._onStop = null;
+    this._closeTimer = null;
   }
 
   startRecording() {
@@ -54,7 +55,9 @@ export class VideoExporter {
   }
 
   stopRecording() {
-    if (this._recorder && this.isRecording) {
+    clearTimeout(this._closeTimer);
+    this._closeTimer = null;
+    if (this._recorder && this.isRecording && this._recorder.state !== 'inactive') {
       this._recorder.stop();
       console.log('[VideoExporter] Recording stopped');
     }
@@ -67,8 +70,8 @@ export class VideoExporter {
    */
   close(withFinalFade) {
     if (!this.isRecording) return;
-    if (withFinalFade) setTimeout(() => this.stopRecording(), 9000);
-    else this.stopRecording();
+    if (!withFinalFade) this.stopRecording();
+    else if (!this._closeTimer) this._closeTimer = setTimeout(() => this.stopRecording(), 9000);
   }
 
   onStop(fn) {

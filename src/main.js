@@ -366,22 +366,15 @@ class TerraViva {
   _setupTimelineEvents() {
     // Pre-dissolve: start dissolve 2s before section change
     this.eventBus.on('timeline:preTransition', ({ toSection, dissolveDirection }) => {
-      const section = Timeline.SECTIONS[toSection];
-      this.satelliteLayer.switchToSet(section.imageSet);
-      this.shaderProcessor.mainUniforms.uDissolveDirection.value = dissolveDirection;
-      this._animateDissolve();
+      this._dissolveTo(Timeline.SECTIONS[toSection].imageSet, dissolveDirection);
     });
 
     this.eventBus.on('timeline:sectionChange', ({ fromSection, toSection, dissolveDirection }) => {
       const section = Timeline.SECTIONS[toSection];
       console.log(`[Terra Viva] Section ${toSection + 1}: ${section.name}`);
 
-      // Only start dissolve if pre-dissolve didn't already (manual section jumps)
-      if (!this._dissolveInProgress) {
-        this.satelliteLayer.switchToSet(section.imageSet);
-        this.shaderProcessor.mainUniforms.uDissolveDirection.value = dissolveDirection;
-        this._animateDissolve();
-      }
+      // Already running if the pre-dissolve started it (manual jumps start it here)
+      this._dissolveTo(section.imageSet, dissolveDirection);
       this.spatialMixer.applySectionMix(toSection, 5);
       this._applyPulsePattern(toSection);
 
@@ -617,6 +610,34 @@ class TerraViva {
 
   // ─── Visual transitions ────────────────────────────────
 
+  /**
+   * Dissolvenza verso un set di immagini. Se ne corre già una verso un altro
+   * set (due salti ravvicinati), prima di metà cambia destinazione, dopo si
+   * conclude e parte quella nuova.
+   */
+  _dissolveTo(imageSet, direction) {
+    const uniforms = this.shaderProcessor.mainUniforms;
+    if (this._dissolveInProgress) {
+      if (this.satelliteLayer.targetSet === imageSet) return;
+      if (uniforms.uDissolveProgress.value >= 0.5) {
+        this.satelliteLayer.completeTransition();
+        this._stopDissolve();
+      }
+    }
+    this.satelliteLayer.switchToSet(imageSet);
+    if (!this._dissolveInProgress) {
+      if (direction !== undefined) uniforms.uDissolveDirection.value = direction;
+      this._animateDissolve();
+    }
+  }
+
+  /** Ferma l'animazione in corso, l'immagine corrente resta a schermo. */
+  _stopDissolve() {
+    this._dissolveId++;
+    this._dissolveInProgress = false;
+    this.shaderProcessor.mainUniforms.uDissolveProgress.value = 0;
+  }
+
   _animateDissolve() {
     if (this._dissolveInProgress) return;
     this._dissolveInProgress = true;
@@ -693,6 +714,7 @@ class TerraViva {
   _handleCompletion() {
     if (this._completionStarted) return;
     this._completionStarted = true;
+    this._dismissConfirmOverlay(); // il finale chiude una domanda di uscita rimasta aperta
     console.log('[Terra Viva] Composition complete, starting fade out');
 
     // Timer registrati per poterli annullare in resetToWelcome
@@ -794,54 +816,88 @@ class TerraViva {
     setTimeout(() => el.remove(), 400);
   }
 
+  /** Prima immagine dell'opera, subito e senza dissolvenza. */
+  _showFirstImage() {
+    this._stopDissolve();
+    this.shaderProcessor.mainUniforms.uDissolveDirection.value = 0;
+    this.shaderProcessor.mainUniforms.uTransitionStyle.value = 0;
+    this.satelliteLayer.cancelTransition();
+    this.satelliteLayer.switchToSet('ice', 0);
+    this.satelliteLayer.completeTransition();
+    this._updateGranularImageSource();
+  }
+
+  /**
+   * Suoni allo stato d'apertura (1950), con rampe di mezzo secondo.
+   * La cache del DataSonifier riceve i valori del drone appena impostati: se
+   * restasse vuota, il primo fotogramma sostituirebbe queste rampe con le sue
+   * da 4 secondi e l'esecuzione dopo ripartirebbe con un glissando.
+   */
+  _resetSound() {
+    this.pulseLayer?.setPattern(null);
+    this.pulseLayer?.setIntensity(0.6);
+
+    this.resonantDrones?.setBaseFrequency(CONFIG.DRONE_BASE_FREQ_MIN, 0.5);
+    this.resonantDrones?.setActiveHarmonics(2, 0.5);
+    this.resonantDrones?.setFilterCutoff(800, 0.5);
+    if (this.dataSonifier) {
+      const last = this.dataSonifier._lastValues;
+      for (const k of Object.keys(last)) last[k] = -1;
+      last.droneBaseFrequency = CONFIG.DRONE_BASE_FREQ_MIN;
+      last.droneHarmonics = 2;
+    }
+
+    if (this.granularSynth) {
+      this.granularSynth.droneBaseFrequency = CONFIG.DRONE_BASE_FREQ_MIN;
+      this.granularSynth.scanSpeed = 0;
+      this.granularSynth.scanPattern = 'linear';
+      this.granularSynth._scanAngle = 0;
+      this.granularSynth.scanPosition.x = 0.5;
+      this.granularSynth.scanPosition.y = 0.5;
+    }
+  }
+
+  /**
+   * Riporta l'opera al primo istante, per una registrazione intera. La
+   * timeline riparte quando i suoni sono arrivati allo stato d'apertura.
+   * @returns {Promise<boolean>} false se nel frattempo si è usciti
+   */
+  async restartComposition() {
+    const mode = this._modeController;
+    this.timeline.reset();
+    this._showFirstImage();
+    this._resetSound();
+    this.spatialMixer.applySectionMix(0, 0.5);
+
+    await new Promise((r) => setTimeout(r, 600));
+    if (this._resetting || this._modeController !== mode) return false;
+
+    this._applyPulsePattern(0);
+    this.textScheduler.reset(this.sceneManager.clock.elapsedTime);
+    this.timeline.play();
+    return true;
+  }
+
   async resetToWelcome() {
     if (this._resetting) return;
     this._resetting = true;
-
-    // Stop timeline
-    this.timeline.pause();
 
     // Azzerare SUBITO la timeline (non dopo la scelta del modo): il render
     // loop continua a girare durante tutto il reset e, con la timeline ancora
     // alla fine, (a) il check di completamento rifarebbe scattare
     // _handleCompletion appena _completionStarted torna false (crediti
     // fantasma 11 s dopo, canvas in fade sopra la nuova esecuzione),
-    // (b) il DataSonifier riporterebbe il drone ai valori 2025 (220 Hz)
+    // (b) il DataSonifier riporterebbe il drone ai valori del 2025
     // disfacendo il reset, con glissando discendente udibile alla ripartenza.
-    this.timeline._currentTime = 0;
-    this.timeline._sectionIndex = 0;
-    this.timeline._sectionProgress = 0;
-    this.timeline._isTransitioning = false;
-    this.timeline._preTransitionEmitted = false;
-    this.timeline.holdSection = false;
-    this.timeline._currentCharacter = { ...Timeline.SECTIONS[0].character };
+    this.timeline.reset();
 
     // Annullare i timer pendenti del completamento (crediti, coda riverbero)
     (this._completionTimers || []).forEach((t) => clearTimeout(t));
     this._completionTimers = [];
 
-    // Ferma pattern ritmici in corso (bus aux), il decay del singolo onset
-    // continua dentro l'AudioBuffer ed è già click-free.
-    if (this.pulseLayer) {
-      this.pulseLayer.setPattern(null);
-      this.pulseLayer.setVolume(0, 0.5);
-    }
-
-    // Reset drone to opening state (55 Hz, 2 harmonics, dark filter).
-    // Without this, on next start the oscillators carry over the previous
-    // run's frequency (e.g. 220 Hz at end of section 5) and only ramp back
-    // down once DataSonifier emits the year-1950 value, which sounds like
-    // the audio resuming at the wrong pitch.
-    if (this.resonantDrones) {
-      this.resonantDrones.setBaseFrequency(CONFIG.DRONE_BASE_FREQ_MIN, 0.5);
-      this.resonantDrones.setActiveHarmonics(2, 0.5);
-      this.resonantDrones.setFilterCutoff(800, 0.5);
-    }
-    if (this.dataSonifier) {
-      for (const k of Object.keys(this.dataSonifier._lastValues)) {
-        this.dataSonifier._lastValues[k] = -1;
-      }
-    }
+    // Il decay del singolo onset continua dentro l'AudioBuffer ed è già click-free.
+    this.pulseLayer?.setVolume(0, 0.5);
+    this._resetSound();
 
     // Fade out audio (1s)
     const ctx = this.audioEngine?.context;
@@ -864,13 +920,9 @@ class TerraViva {
     }
 
     // Reset visual state
-    this.shaderProcessor.mainUniforms.uDissolveProgress.value = 0;
-    this.shaderProcessor.mainUniforms.uTransitionStyle.value = 0;
+    this._stopDissolve();
     this._completionStarted = false;
-    this._fadeStartTime = null;
-    this._dissolveId++;
-    this._dissolveInProgress = false;
-    this.satelliteLayer.cancelTransition();
+    document.body.classList.remove('performance-mode', 'performance-mode--bilingual');
 
     // Remove credits overlay and any lingering overlays
     document.querySelectorAll('[style*="z-index: 100"]').forEach(el => el.remove());
@@ -904,7 +956,13 @@ class TerraViva {
 
     // Show WelcomeScreen (resources already loaded)
     const welcomeScreen = new WelcomeScreen({ skipLoading: true });
-    const mode = await welcomeScreen.show();
+    const choice = welcomeScreen.show();
+
+    // Dietro la schermata iniziale il canvas torna alla prima immagine
+    this._fadeStartTime = null;
+    this._showFirstImage();
+
+    const mode = await choice;
     this.state.set('mode', mode);
 
     // Resume AudioContext and restore gain
@@ -926,19 +984,8 @@ class TerraViva {
     this.granularSynth._nextGrainTime = this.audioEngine.context.currentTime;
     this.granularSynth.setVolume(0.08, 0.5);
 
-    // Punto di ascolto e didascalie come alla prima esecuzione
-    this.granularSynth.scanSpeed = 0;
-    this.granularSynth.scanPattern = 'linear';
-    this.granularSynth.scanPosition.x = 0.5;
-    this.granularSynth.scanPosition.y = 0.5;
     this.textScheduler.reset(this.sceneManager.clock.elapsedTime);
-
-    // Reset satellite to initial image
-    this.satelliteLayer.switchToSet('ice', 0);
-    setTimeout(() => {
-      this.satelliteLayer.completeTransition();
-      this._updateGranularImageSource();
-    }, 200);
+    this.state.set('interactionLevel', 0);
 
     // Initialize chosen mode
     if (mode === 'performance') {
@@ -952,9 +999,11 @@ class TerraViva {
     } else {
       this._modeController = new ExplorationMode(this);
     }
-    await this._modeController.init();
-
-    this._resetting = false;
+    try {
+      await this._modeController.init();
+    } finally {
+      this._resetting = false;
+    }
     console.log(`[Terra Viva] Restarted, ${mode} mode`);
   }
 

@@ -353,6 +353,11 @@ export class SatelliteLayer {
     }
   }
 
+  /** Set of the last requested image (destination of a running dissolve). */
+  get targetSet() {
+    return this._currentSetName;
+  }
+
   /** Drop a pending transition and keep the image on screen. */
   cancelTransition() {
     this._nextTexture = null;
