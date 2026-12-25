@@ -126,7 +126,10 @@ self.addEventListener('fetch', (event) => {
 
   // Static assets, images, JS, CSS: cache-first (Vite gives them hashed filenames)
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    // ignoreVary: gli script con crossorigin mandano Origin, la copia salvata
+    // all'installazione no, e con un server che risponde Vary: Origin la
+    // ricerca andrebbe a vuoto.
+    caches.match(event.request, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
 
       return fetch(event.request).then((response) => {
