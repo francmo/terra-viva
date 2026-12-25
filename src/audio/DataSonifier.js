@@ -62,7 +62,8 @@ export class DataSonifier {
 
   _updateForYear(currentYear, sectionIndex) {
     // --- Temperature → drone base frequency ---
-    // Baseline 1950 ≈ -0.17 → 55Hz, current 2025 ≈ 1.48 → 220Hz
+    // Scala della mappatura: -0,17 °C → 55 Hz, +1,48 °C → 220 Hz. Con GISTEMP v4 il
+    // valore più alto della serie è +1,28 °C (2024), cioè 200 Hz.
     const temp = this._interpolate(this._climateData.temperature.yearly, currentYear);
     const tempNorm = Math.max(0, Math.min(1, (temp - (-0.17)) / (1.48 - (-0.17))));
     const droneFreq = CONFIG.DRONE_BASE_FREQ_MIN +
@@ -77,8 +78,8 @@ export class DataSonifier {
     this._emit('audio:droneHarmonics', 'droneHarmonics', Math.round(harmonics), 0.5);
 
     // --- Sea ice → granular volume (inverted) ---
-    // 7.05 M km² → volume 0.1 (quiet), 3.0 M km² → volume 1.0 (loud)
-    const ice = this._interpolate(this._climateData.seaIce.september_minimum, currentYear);
+    // Media di settembre: 7.05 M km² → volume 0.1 (quiet), 3.0 M km² → volume 1.0 (loud)
+    const ice = this._interpolate(this._climateData.seaIce.september_mean, currentYear);
     const iceNorm = Math.max(0, Math.min(1, (ice - 3.0) / (7.05 - 3.0)));
     const granVol = 0.1 + (1 - iceNorm) * 0.9;
     this._emit('audio:granularVolume', 'granularVolume', granVol, 2);

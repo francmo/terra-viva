@@ -376,7 +376,7 @@ export class DataSonificationMode {
     // === Read climate data ===
     const temp = this._interpolate(this._climateData.temperature?.yearly, year);
     const co2 = this._interpolate(this._climateData.co2?.yearly, year);
-    const ice = this._interpolate(this._climateData.seaIce?.september_minimum, year);
+    const ice = this._interpolate(this._climateData.seaIce?.september_mean, year);
     const seaLevel = this._interpolate(this._climateData.seaLevel?.yearly, year);
 
     this._currentTemp = temp;

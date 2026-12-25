@@ -172,10 +172,10 @@ export class WelcomeScreen {
 
         <div style="font-size: 0.8rem; color: rgba(168,197,214,0.4); line-height: 1.8;">
           Immagini: ESA Copernicus Sentinel-2 e Sentinel-3<br>
-          Temperatura: NASA GISS Surface Temperature Analysis<br>
-          CO₂: NOAA Global Monitoring Laboratory, Mauna Loa<br>
-          Ghiacci: NSIDC Sea Ice Index<br>
-          Livello mare: Copernicus Marine Service<br>
+          Temperatura: NASA GISS Surface Temperature Analysis (GISTEMP v4), media annua, base 1951-1980<br>
+          CO₂: NOAA Global Monitoring Laboratory, Mauna Loa, media annua<br>
+          Ghiacci artici: NSIDC Sea Ice Index v4, estensione media di settembre<br>
+          Livello del mare: NOAA Laboratory for Satellite Altimetry (STAR), media annua rispetto al 1993, serie fino al 2024<br>
           Risonanza Schumann: Schumann W.O. (1952), Nickolaenko & Hayakawa (2002)
         </div>
 
