@@ -156,7 +156,7 @@ export class WelcomeScreen {
         </div>
 
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
-          <strong style="color: rgba(168,197,214,0.8);">Performance Live</strong>: Esplorazione lenta dell'immagine satellitare con reazione audio immediata. Mouse o tocco innescano onset ritmici sui pixel sotto il cursore. Tasti A/S/D/F per pattern ritmici a BPM regolabile (Q/W), 1-5 per cambio sezione, spazio per avviare o fermare il pattern. Pensata per esecuzioni dal vivo, supporta anche controller MIDI esterno.
+          <strong style="color: rgba(168,197,214,0.8);">Performance Live</strong>: Esplorazione lenta dell'immagine satellitare con reazione audio immediata. Mouse o tocco innescano onset ritmici sui pixel del punto d'ascolto, che segue il cursore. Tasti A/S/D/F per pattern ritmici a BPM regolabile (Q/W), 1-5 per cambio sezione, spazio per avviare o fermare il pattern scelto. Pensata per esecuzioni dal vivo, supporta anche controller MIDI esterno.
         </div>
 
         <h3 style="font-size: 1rem; color: rgba(168,197,214,0.6); margin: 28px 0 12px; letter-spacing: 0.05em;">RISONANZA DI SCHUMANN</h3>
@@ -171,7 +171,7 @@ export class WelcomeScreen {
         <h3 style="font-size: 1rem; color: rgba(168,197,214,0.6); margin: 28px 0 12px; letter-spacing: 0.05em;">FONTI DATI</h3>
 
         <div style="font-size: 0.8rem; color: rgba(168,197,214,0.4); line-height: 1.8;">
-          Immagini: Copernicus Sentinel, ESA, EUMETSAT, NASA, Airbus DS e GEOSAT<br>
+          Immagini: Copernicus Sentinel, ESA, EUMETSAT, NASA, Cities at Night, Airbus DS e GEOSAT<br>
           Temperatura: NASA GISS Surface Temperature Analysis (GISTEMP v4), media annua, base 1951-1980<br>
           CO₂: NOAA Global Monitoring Laboratory, Mauna Loa, media annua<br>
           Ghiacci artici: NSIDC Sea Ice Index v4, estensione media di settembre<br>
