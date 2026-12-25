@@ -140,7 +140,7 @@ export class WelcomeScreen {
         <h3 style="font-size: 1rem; color: rgba(168,197,214,0.6); margin: 24px 0 12px; letter-spacing: 0.05em;">MODALITÀ</h3>
 
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
-          <strong style="color: rgba(168,197,214,0.8);">Esplora</strong>: Composizione interattiva di 5 minuti. L'utente esplora le immagini satellitari con il mouse o con un dito, il suono cambia in base ai pixel. Timeline automatica con 5 sezioni: Equilibrio (1950-1979), Segnali (1980-1999), Accelerazione (2000-2019), Crisi (2020-2025), Ascolto (2025). Sintesi granulare dove ogni pixel genera un frammento sonoro: luminosità → frequenza, tinta → posizione stereo, rosso e verde → timbro, blu → durata.
+          <strong style="color: rgba(168,197,214,0.8);">Esplora</strong>: Composizione interattiva di 5 minuti. L'utente esplora le immagini satellitari con il mouse o con un dito, il suono cambia in base ai pixel. Timeline automatica con 5 sezioni: Equilibrio (1950-1979), Segnali (1980-1999), Accelerazione (2000-2019), Crisi (2020-2025), Ascolto (2025). Nella sintesi granulare ogni pixel campionato genera un frammento sonoro. La luminosità ne determina la frequenza, la tinta la posizione stereo, il rosso e il verde il timbro, il blu la durata.
         </div>
 
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
@@ -152,11 +152,11 @@ export class WelcomeScreen {
         </div>
 
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
-          <strong style="color: rgba(168,197,214,0.8);">Dati Climatici</strong>: Viaggio sonoro dal 1950 al 2025 in 4 minuti. Quattro variabili climatiche guidano direttamente l'audio: temperatura → frequenza drone (55→220 Hz), CO₂ → densità armonica, ghiacci artici → texture cristallina, livello del mare → profondità riverbero. Coda finale con la risonanza di Schumann (62,64 Hz).
+          <strong style="color: rgba(168,197,214,0.8);">Dati Climatici</strong>: Viaggio sonoro dal 1950 al 2025 in 4 minuti. Quattro variabili climatiche guidano direttamente l'audio: temperatura → frequenza drone (da 55 a 200 Hz), CO₂ → densità armonica, ghiacci artici → texture cristallina, livello del mare → profondità riverbero. Coda finale con la risonanza di Schumann (62,64 Hz).
         </div>
 
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
-          <strong style="color: rgba(168,197,214,0.8);">Performance Live</strong>: Esplorazione lenta dell'immagine satellitare con reazione audio immediata. Mouse o tocco innescano onset ritmici sui pixel sotto il cursore. Tasti A/S/D/F per pattern ritmici a BPM regolabile (Q/W), 1-5 per cambio sezione, spazio per play/pausa. Pensata per esecuzioni dal vivo, supporta anche controller MIDI esterno.
+          <strong style="color: rgba(168,197,214,0.8);">Performance Live</strong>: Esplorazione lenta dell'immagine satellitare con reazione audio immediata. Mouse o tocco innescano onset ritmici sui pixel sotto il cursore. Tasti A/S/D/F per pattern ritmici a BPM regolabile (Q/W), 1-5 per cambio sezione, spazio per avviare o fermare il pattern. Pensata per esecuzioni dal vivo, supporta anche controller MIDI esterno.
         </div>
 
         <h3 style="font-size: 1rem; color: rgba(168,197,214,0.6); margin: 28px 0 12px; letter-spacing: 0.05em;">RISONANZA DI SCHUMANN</h3>
@@ -165,13 +165,13 @@ export class WelcomeScreen {
           La frequenza elettromagnetica naturale della cavità Terra-ionosfera è 7,83 Hz (W.O. Schumann, 1952). È l'unica frequenza con significato fisico rigoroso quando si parla di "frequenza della Terra": onde stazionarie eccitate dai ~50 fulmini al secondo su scala globale.
         </div>
         <div style="font-size: 0.85rem; margin-bottom: 8px;">
-          In Terra Viva, la Schumann è integrata come fondamento del sistema audio: le frequenze di vibrato dei droni derivano dalle armoniche Schumann (7.83, 14.3, 20.8, 27.3, 33.8 Hz). Nella modalità Dati Climatici, un LFO a 7,83 Hz modula il filtro del drone, e la coda finale suona la prima trasposizione udibile (62,64 Hz = 7,83 × 8).
+          In Terra Viva, la Schumann è integrata come fondamento del sistema audio: le frequenze di vibrato dei droni derivano dalle armoniche Schumann (7.83, 14.3, 20.8, 27.3 Hz). Nella modalità Dati Climatici, un LFO a 7,83 Hz modula il filtro del drone, e la coda finale suona la prima trasposizione udibile (62,64 Hz = 7,83 × 8).
         </div>
 
         <h3 style="font-size: 1rem; color: rgba(168,197,214,0.6); margin: 28px 0 12px; letter-spacing: 0.05em;">FONTI DATI</h3>
 
         <div style="font-size: 0.8rem; color: rgba(168,197,214,0.4); line-height: 1.8;">
-          Immagini: ESA Copernicus Sentinel-2 e Sentinel-3<br>
+          Immagini: Copernicus Sentinel, ESA, EUMETSAT, NASA, Airbus DS e GEOSAT<br>
           Temperatura: NASA GISS Surface Temperature Analysis (GISTEMP v4), media annua, base 1951-1980<br>
           CO₂: NOAA Global Monitoring Laboratory, Mauna Loa, media annua<br>
           Ghiacci artici: NSIDC Sea Ice Index v4, estensione media di settembre<br>
