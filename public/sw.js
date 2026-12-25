@@ -1,11 +1,13 @@
 const CACHE_VERSION = 'terra-viva-v1.3.2';
+const VERSION = CACHE_VERSION.replace('terra-viva-v', '');
 
 const STATIC_ASSETS = [
   '/index.html',
   '/info.html',
   '/manifest.json',
-  '/data/climate-data.json',
-  '/data/fallback-texts.json',
+  // Con la versione nell'indirizzo (come in main.js) un codice nuovo non riceve mai dati vecchi
+  `/data/climate-data.json?v=${VERSION}`,
+  `/data/fallback-texts.json?v=${VERSION}`,
   '/icons/favicon.svg',
   '/icons/icon-192.svg',
   '/icons/icon-512.svg',
@@ -118,8 +120,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Pagine: network-first (così lo script di cache-bust vede sempre l'ultima
-  // versione). Senza rete si legge la copia salvata all'installazione, ogni
+  // Pagine: network-first, chi apre l'opera con la rete trova sempre l'ultima
+  // versione. Senza rete si legge la copia salvata all'installazione, ogni
   // pagina sotto il suo indirizzo ('/' e '/index.html' sono la stessa). Le
   // visite online non la riscrivono, così l'index in cache e i suoi script
   // restano della stessa versione. Un indirizzo sconosciuto ricade sull'app.

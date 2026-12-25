@@ -12,18 +12,15 @@ echo "Aggiornamento: $OLD → $NEW"
 
 # package.json
 sed -i '' "s/\"version\": \"$OLD\"/\"version\": \"$NEW\"/" package.json
+npm version "$NEW" --no-git-tag-version --allow-same-version > /dev/null  # package-lock.json
 
 # WelcomeScreen
 sed -i '' "s/v$OLD/v$NEW/g" src/ui/WelcomeScreen.js
-
-# index.html (cache bust)
-sed -i '' "s/APP_VERSION = '$OLD'/APP_VERSION = '$NEW'/" index.html
 
 # Service Worker
 sed -i '' "s/terra-viva-v$OLD/terra-viva-v$NEW/" public/sw.js
 
 echo "Versione aggiornata a $NEW in:"
-echo "  - package.json"
+echo "  - package.json e package-lock.json"
 echo "  - src/ui/WelcomeScreen.js"
-echo "  - index.html"
 echo "  - public/sw.js"

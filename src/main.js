@@ -4,6 +4,7 @@
  * ESA / Università di Roma Tor Vergata, June 2026
  */
 
+import { version } from '../package.json';
 import { CONFIG } from './config.js';
 import { EventBus } from './core/EventBus.js';
 import { StateManager } from './core/StateManager.js';
@@ -286,8 +287,8 @@ class TerraViva {
   async _loadData() {
     try {
       const [climateRes, textsRes] = await Promise.all([
-        fetch('/data/climate-data.json'),
-        fetch('/data/fallback-texts.json'),
+        fetch(`/data/climate-data.json?v=${version}`),
+        fetch(`/data/fallback-texts.json?v=${version}`),
       ]);
       this.climateData = await climateRes.json();
       this.fallbackTexts = await textsRes.json();
@@ -1067,7 +1068,8 @@ if (import.meta.env?.DEV) {
 // Tre livelli di garanzia che chi ha il link veda sempre l'ultima versione:
 // 1. index.html e sw.js viaggiano con no-cache (vercel.json) e la navigazione
 //    è network-first nel SW: a ogni apertura l'index è fresco.
-// 2. Il cache-bust in index.html ripulisce SW e cache su cambio di versione.
+// 2. Script e stili hanno l'hash nel nome e i dati la versione nell'indirizzo:
+//    un codice nuovo non riceve mai file della versione prima.
 // 3. Se un aggiornamento arriva mentre la pagina è aperta: in welcome si
 //    applica da solo (reload trasparente), durante la performance compare un
 //    invito discreto e il reload avviene solo su click. Ricontrollo ogni
@@ -1075,12 +1077,21 @@ if (import.meta.env?.DEV) {
 if ('serviceWorker' in navigator) {
   let reloadingForUpdate = false;
 
-  const applyUpdate = (reg) => {
+  // Schermata iniziale aperta e modalità ancora da scegliere: nulla da interrompere
+  const isChoosing = () => !!document.querySelector('.welcome-screen:not(.welcome-screen--hidden)');
+
+  const reload = () => {
+    if (reloadingForUpdate) return;
+    reloadingForUpdate = true;
+    location.reload();
+  };
+
+  const applyUpdate = (reg, { accepted }) => {
     if (!reg.waiting) return;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (reloadingForUpdate) return;
-      reloadingForUpdate = true;
-      location.reload();
+      // Se nel frattempo è partita un'esecuzione, il ricaricamento aspetta un clic
+      if (accepted || isChoosing()) reload();
+      else showUpdateToast(reload);
     }, { once: true });
     reg.waiting.postMessage({ type: 'SKIP_WAITING' });
   };
@@ -1106,11 +1117,10 @@ if ('serviceWorker' in navigator) {
   };
 
   const onUpdateReady = (reg) => {
-    // Alla schermata iniziale non c'è nulla da interrompere
-    if (document.querySelector('.welcome-screen')) {
-      applyUpdate(reg);
+    if (isChoosing()) {
+      applyUpdate(reg, { accepted: false });
     } else {
-      showUpdateToast(() => applyUpdate(reg));
+      showUpdateToast(() => applyUpdate(reg, { accepted: true }));
     }
   };
 

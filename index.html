@@ -25,40 +25,6 @@
 </head>
 <body>
   <div id="app" role="img" aria-label="Opera audiovisiva interattiva Terra Viva: immagini satellitari trasformate in suono"></div>
-  <script>
-    // Force cache bust: unregister old service workers and clear caches on version change.
-    // Il reload attende il completamento della pulizia (unregister e delete sono
-    // asincroni: senza attesa il reload poteva partire con il vecchio SW ancora attivo).
-    (function() {
-      var APP_VERSION = '1.3.2';
-      var storedVersion = localStorage.getItem('tv_version');
-      // Senza rete si tiene ciò che c'è: la pulizia aspetta la prossima visita online.
-      if (storedVersion && storedVersion !== APP_VERSION && navigator.onLine !== false) {
-        var cacheKeys = window.caches ? caches.keys() : Promise.resolve([]);
-        cacheKeys.then(function(keys) {
-          localStorage.setItem('tv_version', APP_VERSION);
-          // Il service worker nuovo è già attivo e ha tolto le cache vecchie: niente da pulire
-          var current = 'terra-viva-v' + APP_VERSION;
-          if (keys.length && keys.every(function(k) { return k === current; })) return;
-          console.log('[CacheBust] Version changed ' + storedVersion + ' → ' + APP_VERSION + ', clearing all caches');
-          var cleanups = keys.map(function(k) { return caches.delete(k); });
-          if ('serviceWorker' in navigator) {
-            cleanups.push(
-              navigator.serviceWorker.getRegistrations().then(function(regs) {
-                return Promise.all(regs.map(function(r) { return r.unregister(); }));
-              })
-            );
-          }
-          return Promise.all(cleanups).catch(function() {}).then(function() {
-            location.reload();
-          });
-        });
-        return;
-      }
-      if (storedVersion && storedVersion !== APP_VERSION) return;
-      localStorage.setItem('tv_version', APP_VERSION);
-    })();
-  </script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
